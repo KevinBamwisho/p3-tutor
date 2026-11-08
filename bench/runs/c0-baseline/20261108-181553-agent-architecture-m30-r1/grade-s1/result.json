@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 25594,
+  "stop_reason": "end_turn",
+  "session_id": "b121d7f0-e794-4679-8653-33de7471b057",
+  "total_cost_usd": 0.1607606,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 28424,
+    "cache_read_input_tokens": 116786,
+    "output_tokens": 3537,
+    "output_tokens_details": {
+      "thinking_tokens": 151
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28424,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 591,
+        "cache_read_input_tokens": 40503,
+        "cache_creation_input_tokens": 2376,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2376
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3537,
+      "cacheReadInputTokens": 116786,
+      "cacheCreationInputTokens": 28424,
+      "webSearchRequests": 0,
+      "costUSD": 0.1607606,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 151,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28424,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded s1 and wrote the grades to `grades/0001-s1.json`. Riley got 2 of 6 correct, 2 partial and 2 wrong.\n\n| Item | Verdict | What happened |\n|---|---|---|\n| q1 | correct | Riley picked the loop as what makes a system an agent. |\n| q2 | wrong (M4) | Riley said the model reads the calendar by opening the booking system itself. The model only writes a request naming the tool and its arguments. |\n| q3 | correct | Riley chose the step limit as the safeguard. |\n| q4 | wrong (M4) | Riley answered 1 because \"the model runs the 3 tools itself\". The answer is 4: one call for the question and one after each of the three tool results. |\n| q5 | partial | \"Sends it back to the model\" is right, but the answer gave no reason. The model needs the result to choose its next step or write the final answer. |\n| q6 | partial (M3) | Riley was right that the model picks a tool from its name and description. Riley was wrong that the model remembers earlier sessions on its own. |\n\n**What Riley has down:** the loop, the stopping condition, and that tools are chosen from their descriptions.\n\n**What to fix:** the program runs the tools and calls the model again. The model only writes a request. This is one slip showing up in q2 and q4, and it is also why a long loop costs more.\n\n**Next step:** Riley should redraw the laser-cutter example as two columns, \"model writes\" and \"program does\", and recount the model calls. After that, context and memory is the next topic. It starts from the fact that the model remembers nothing between calls.\n\nI also added learning record `0003-model-requests-program-runs.md` and updated `NOTES.md`. `s2` is still ungraded, and it will show whether this idea stuck after four days.",
+  "ttft_ms": 1667,
+  "type": "result",
+  "duration_ms": 25814,
+  "uuid": "10b4c8cb-0602-4821-b14a-2a64dee25672",
+  "ttft_stream_ms": 1306,
+  "time_to_request_ms": 111,
+  "first_content_frame_ms": 1306,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3537,
+      "cacheReadInputTokens": 116786,
+      "cacheCreationInputTokens": 28424,
+      "webSearchRequests": 0,
+      "costUSD": 0.1607606,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 151,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28424,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:09.497Z"
+}

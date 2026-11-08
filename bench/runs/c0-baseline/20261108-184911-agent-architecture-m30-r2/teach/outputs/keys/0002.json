@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between requests; a new session starts with only what the program sends. The fact must be saved and reloaded, or fetched by a tool. Options a, c and d each assume the model remembers on its own (M1).",
+      "distractors": {"a": "M1", "c": "M1", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": 10950,
+      "tolerance": 0.5,
+      "rationale": "Call 1: 2,000 + 100 = 2,100. Call 2: 2,100 + 50 + 1,500 = 3,650. Call 3: 3,650 + 50 + 1,500 = 5,200. Total 2,100 + 3,650 + 5,200 = 10,950. Answers of 5,200 or 3,300 show the history not being re-sent each call (M2); 5,200 is only the last call."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "600,000 tokens fits in a 1,000,000-token window, but accuracy and recall degrade as the context grows (context rot), so the model may miss the right page. A bigger window does not make more context better (M3).",
+      "distractors": {"a": "M3", "b": "M1"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The memory tool is client-side: the model requests the file operation and the application runs it against storage the developer controls. Option b is the program-runs-the-tool misconception (M4); option d confuses the context window with saved storage.",
+      "distractors": {"b": "M4", "c": "M1"}
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Embeddings can miss exact identifiers; keyword (BM25) search matches exact strings, so combining them finds the page naming the part number. A bigger window, more chunks or larger chunks do not fix what the search returns and add cost and context rot (M3).",
+      "distractors": {"a": "M3", "b": "M3"}
+    }
+  ]
+}

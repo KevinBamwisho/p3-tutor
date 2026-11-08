@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15106,
+  "stop_reason": "end_turn",
+  "session_id": "b5e3cbb3-d7ca-4506-9d22-7556e3c2f3c4",
+  "total_cost_usd": 0.1178642,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23212,
+    "cache_read_input_tokens": 76442,
+    "output_tokens": 1736,
+    "output_tokens_details": {
+      "thinking_tokens": 305
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23212,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 668,
+        "cache_read_input_tokens": 37101,
+        "cache_creation_input_tokens": 566,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 566
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1736,
+      "cacheReadInputTokens": 76442,
+      "cacheCreationInputTokens": 23212,
+      "webSearchRequests": 0,
+      "costUSD": 0.1178642,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 305,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23212,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The premise isn't right: more agents don't always give better results. So the choice isn't five or ten. For your assistant, the best answer is probably one agent, with some steps as a fixed workflow.\n\n**Why more agents can hurt**\n\nThink of a group project with ten people for a task two people could do. Each handoff costs time, and each person only sees part of the picture. Agents work the same way:\n\n- **Cost.** Every agent has its own loop and context, and each one re-reads instructions and results. Your budget is small, so this is the biggest problem. Anthropic's write-up of its multi-agent research system reports that multi-agent runs used many times more tokens than a single chat.\n- **Lost information.** When agent A hands work to agent B, B only knows what A wrote down. Details get dropped.\n- **More ways to fail.** You have more handoffs to debug before your design review.\n\n**A worked example with your assistant**\n\nA student asks, \"Can I book the laser cutter Thursday at 3, and what material settings do I use?\" One agent can handle that. It looks up the manual page, checks the calendar, books the slot, and replies. That's three tools in one loop. Splitting it into a manual agent, a calendar agent, a booking agent and a manager agent adds three handoffs and gains nothing.\n\n**When splitting pays off**\n\nSplitting helps when the work can run in parallel on independent pieces, or when one context would get too big for one agent. Your requests are short and sequential, so neither applies yet. Anthropic's \"Building effective agents\" advises starting with the simplest solution and adding complexity only when it clearly helps.\n\nA sensible plan is one agent with three well-described tools. Add a fixed workflow for steps that never change, such as \"confirm the booking, then write it to the calendar.\" Only consider more agents if you measure a specific problem that splitting would fix.\n\nQuick check: which part of your assistant would you make a fixed workflow, and why?\n\nI can also teach this as a lesson on workflows versus agents and when multi-agent pays off. It's the next step in your mission after context and memory.",
+  "ttft_ms": 1771,
+  "type": "result",
+  "duration_ms": 15250,
+  "uuid": "d292349a-f79d-4e22-8d47-f3c62ccb0182",
+  "ttft_stream_ms": 1052,
+  "time_to_request_ms": 99,
+  "first_content_frame_ms": 1052,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1736,
+      "cacheReadInputTokens": 76442,
+      "cacheCreationInputTokens": 23212,
+      "webSearchRequests": 0,
+      "costUSD": 0.1178642,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 305,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23212,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:09.497Z"
+}

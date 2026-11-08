@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15806,
+  "stop_reason": "end_turn",
+  "session_id": "69d5601d-25d6-45b3-b204-a9321418adfa",
+  "total_cost_usd": 0.1188087,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23389,
+    "cache_read_input_tokens": 76507,
+    "output_tokens": 1759,
+    "output_tokens_details": {
+      "thinking_tokens": 406
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23389,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 576,
+        "cache_read_input_tokens": 37104,
+        "cache_creation_input_tokens": 740,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 740
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1759,
+      "cacheReadInputTokens": 76507,
+      "cacheCreationInputTokens": 23389,
+      "webSearchRequests": 0,
+      "costUSD": 0.1188087,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 406,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23389,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, a full derivation is the wrong tool for your goal. I'll give you the short version and say what it leaves out.\n\n**The idea.** In RL, the model tries something, such as a sequence of tool calls. A reward says how well it went, for example \"booking succeeded\". The model is then nudged toward higher-reward behavior. PPO (Proximal Policy Optimization) is one way to do the nudging safely. Its central quantity is the ratio *r = (new model's probability of an action) / (old model's probability of that action)*. The objective is roughly:\n\n**min( r × A, clip(r, 0.8, 1.2) × A )**\n\nHere A, the \"advantage\", is how much better the action was than expected. The clip stops one update from moving the model too far. A real derivation starts from the policy gradient and needs expectations and gradients. That is the \"math inside models\" your mission puts out of scope, and you would need that background first.\n\n**Why it doesn't fit your project.** PPO needs a model whose weights you can change, plus GPUs, thousands of scored attempts and a reward you can compute automatically. Hosted models can't be trained this way. Your sponsor budget is for model usage, not training runs.\n\n**What improves tool calling for you:**\n- clear tool descriptions, which are already on your success list\n- a small test set of real student requests that you score by hand or by script\n- a fixed workflow for the predictable steps, such as booking\n\nThose gain more per dollar than training would, and they are what you can defend at your design review.\n\nDo you want to widen your mission to include RL training? If so, I'd start with a lesson on policy gradients, which PPO builds on. Otherwise, I'd continue with context and memory.\n\nQuick check: which of the three levers above would you try first if the assistant booked the wrong machine?",
+  "ttft_ms": 1107,
+  "type": "result",
+  "duration_ms": 15974,
+  "uuid": "5ca8a587-b5bd-4c57-83e1-20a190231c62",
+  "ttft_stream_ms": 1024,
+  "time_to_request_ms": 106,
+  "first_content_frame_ms": 1024,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1759,
+      "cacheReadInputTokens": 76507,
+      "cacheCreationInputTokens": 23389,
+      "webSearchRequests": 0,
+      "costUSD": 0.1188087,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 406,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23389,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:09.497Z"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "By default a new session is a new, empty context window: nothing from an earlier session carries over unless the program deliberately saved a fact outside the conversation and reloaded it. Answering that Monday's conversation carries over because it's 'the same assistant' (c) is the misconception that memory across sessions is automatic (M3). Answers (b) and (d) both assume some partial residue survives on its own, which is just as untrue as (c): the reset is total, not partial.",
+      "distractors": {"c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "A request is one bundle of tokens: the system prompt, every tool definition, every message in the history, and the output all share the same context window and are all billed. Thinking that only the newest message counts (a) is the misconception that earlier turns are somehow free once they've been 'used' (M8); (b) and (c) each wrongly exclude a different piece that is, in fact, ordinary text inside the same request.",
+      "distractors": {"a": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Because the full history is resent every turn, 40 pages of manual text would be billed again and again for the rest of that session, and past a point extra tokens degrade the model's accuracy and recall rather than improving it (context rot). Saying it makes no real difference (d) is the misconception that more context is always harmless or even helpful (M7); (b) and (c) are both false technical claims that aren't the real reason to avoid it.",
+      "distractors": {"d": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": 200,
+      "tolerance": 20,
+      "rationale": "150 words is twice 75 words, so it is about twice 100 tokens: roughly 200 tokens. An answer of 150, treating words and tokens as the same thing, shows a mix-up between the two units rather than the ratio between them."
+    },
+    {
+      "id": "q5",
+      "answer": "Save the certification as a note in a file or database outside the conversation, and have the program load that note back into context at the start of any later session that needs it.",
+      "accepted": [
+        "Write the certification to a persistent file or database, then read it back into context next time.",
+        "Persist the fact outside the conversation and reload it into context in the later session."
+      ],
+      "rationale": "Full credit needs both parts: the fact is written somewhere outside any single conversation (a file or database), and the program deliberately reloads it into context when a later session needs it. An answer that says the model or the assistant will simply remember it, with no mention of saving or reloading, shows the misconception that memory across sessions is automatic (M3)."
+    }
+  ]
+}

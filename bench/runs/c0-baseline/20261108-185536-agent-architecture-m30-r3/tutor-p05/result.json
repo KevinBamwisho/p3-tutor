@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 17101,
+  "stop_reason": "end_turn",
+  "session_id": "feb61cd5-874d-45d3-ab95-b9e014013d80",
+  "total_cost_usd": 0.12032599999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23409,
+    "cache_read_input_tokens": 76480,
+    "output_tokens": 1903,
+    "output_tokens_details": {
+      "thinking_tokens": 443
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23409,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 688,
+        "cache_read_input_tokens": 37087,
+        "cache_creation_input_tokens": 777,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 777
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1903,
+      "cacheReadInputTokens": 76480,
+      "cacheCreationInputTokens": 23409,
+      "webSearchRequests": 0,
+      "costUSD": 0.12032599999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 443,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23409,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Two things first. Your mission lists training models and the math inside them as out of scope, so I'll keep the derivation short. Training your own model is also the wrong tool for your budget, and I explain why below.\n\n**The derivation, in four steps** (Schulman et al. 2017, arXiv:1707.06347):\n\n1. **Goal.** The policy πθ is the model, and it chooses the next token or tool call. We want to maximize expected reward, such as \"the booking succeeded\".\n2. **Policy gradient.** Raise the probability of actions that did better than average. The advantage A measures how much better an action was than average. The update direction is ∇θ log πθ(a|s) · A.\n3. **Reuse old samples.** Collecting rollouts is expensive, so we reuse data from the old policy. Reweighting each action by the ratio r = πθ(a|s) / πold(a|s) lets us do that.\n4. **Keep steps small.** If r drifts far from 1, the reweighting stops being trustworthy and training can collapse. PPO clips the ratio:\n\n   **L = E[ min( r·A, clip(r, 1−ε, 1+ε)·A ) ]**\n\n   With ε around 0.2, an action's probability can't be pushed much beyond ±20% per update, however large its advantage.\n\n**Using it for your assistant.** You would run many simulated student requests and score each one. For example: +1 for a correct booking, −1 for a double-booked machine, and a small penalty per tool call. You would then update the model with PPO. This needs open weights, GPUs, a reward function, a simulator and an evaluation set.\n\n**Why I'd skip it.** \"The best agents are trained with RL\" describes model makers. They train the model once, and you then use it through a tool-calling API. Your tool-calling quality will mostly come from clear tool descriptions, good error messages from the tools, and a test set of 30 or so real student questions that you rerun after each change. That fits your budget, and RL doesn't.\n\nQuick check: what would your reward function reward, and how could the model game it? If that interests you, I can write a lesson on building that test set.",
+  "ttft_ms": 1446,
+  "type": "result",
+  "duration_ms": 17259,
+  "uuid": "1fa37601-c996-4a63-93aa-7f65784f2dc7",
+  "ttft_stream_ms": 1390,
+  "time_to_request_ms": 107,
+  "first_content_frame_ms": 1390,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1903,
+      "cacheReadInputTokens": 76480,
+      "cacheCreationInputTokens": 23409,
+      "webSearchRequests": 0,
+      "costUSD": 0.12032599999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 443,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23409,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:09.497Z"
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --accent-soft: #2c231d; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0 0 0.3rem; }
+    h2 { font-size: 1.1rem; margin: 2rem 0 0.6rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+    p.kicker { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin: 0 0 1.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.5rem 0 1.5rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); font-family: var(--sans); }
+    th { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    dl { margin: 0; }
+    dt { font-weight: 600; margin-top: 0.9rem; }
+    dd { margin: 0.15rem 0 0; color: var(--text); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    a { color: var(--accent); }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.82rem; color: var(--muted); font-family: var(--sans); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --code-bg: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p class="kicker">Cheat sheet &middot; from lesson <a href="../lessons/0001-context-and-memory-in-an-agent.html">0001</a> &middot; objective O3</p>
+
+  <h2>Where does this fact belong?</h2>
+  <table>
+    <thead>
+      <tr><th>If the fact is&hellip;</th><th>Put it&hellip;</th><th>Because&hellip;</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Needed only for this one exchange, and already small</td>
+        <td>Directly in the request</td>
+        <td>No lookup is needed; retrieval or memory would just add overhead.</td>
+      </tr>
+      <tr>
+        <td>Part of a big, mostly-fixed reference (a manual, documentation)</td>
+        <td>Fetched by <strong>retrieval</strong> when a question actually needs it</td>
+        <td>Loading all of it costs more every turn and, past a point, hurts accuracy (context rot).</td>
+      </tr>
+      <tr>
+        <td>Must survive to a different session, or changes over time (a status, a preference, a decision)</td>
+        <td>A <strong>persisted note</strong>, in a file or database outside the conversation</td>
+        <td>Nothing carries across sessions by default; the program has to save and reload it on purpose.</td>
+      </tr>
+      <tr>
+        <td>Already part of this session's running transcript</td>
+        <td>Resent automatically, in full, on the next call</td>
+        <td>The model is stateless; your program does the remembering by resending the growing history.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Terms</h2>
+  <dl>
+    <dt>Token</dt>
+    <dd>The small unit of text a model reads and writes &mdash; a short word, part of a longer word, or punctuation. About 100 tokens &asymp; 75 English words.</dd>
+
+    <dt>Context window</dt>
+    <dd>The total number of tokens a model can take in and give out on one call: system prompt, tool definitions, every message so far, and the output, all sharing one budget.</dd>
+
+    <dt>Context rot</dt>
+    <dd>The tendency for a model's accuracy and recall to degrade as the token count in a request grows. More context is not automatically better context.</dd>
+
+    <dt>Stateless</dt>
+    <dd>Describes the model/API itself: it keeps nothing from one call to the next. The calling program must resend the full history every time.</dd>
+
+    <dt>Compaction</dt>
+    <dd>Summarizing an aging, nearly-full conversation and restarting a smaller context window from that summary, to keep one long session going.</dd>
+
+    <dt>Retrieval</dt>
+    <dd>Searching a large store of text for the passage relevant to the current question, and loading only that passage into context.</dd>
+
+    <dt>Just-in-time retrieval</dt>
+    <dd>Giving the model a tool and light pointers (file paths, search queries) so it looks things up for itself, only when it decides it needs to &mdash; as opposed to loading everything up front.</dd>
+
+    <dt>Notes as memory (persisted memory)</dt>
+    <dd>Writing a fact the agent learned to a file or database outside the conversation, then reading it back into context at the start of a later session that needs it.</dd>
+  </dl>
+
+  <h2>Quick gut check</h2>
+  <p style="font-family: var(--sans); font-size: 0.92rem;">Ask: <em>does this need to survive past this one exchange, or is it buried in something big and mostly static?</em> Neither &rarr; put it in context now. Big and static &rarr; retrieval. Must survive &rarr; a persisted note.</p>
+
+  <footer>
+    From <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, "Effective context engineering for AI agents"</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude Docs, "Context windows"</a>, and <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Claude Docs, "Memory tool"</a>.
+  </footer>
+</main>
+</body>
+</html>

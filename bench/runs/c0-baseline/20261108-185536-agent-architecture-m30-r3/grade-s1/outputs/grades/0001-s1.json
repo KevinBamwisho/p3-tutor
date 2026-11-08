@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: what makes it an agent is the loop, where the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model only changes what a single call can do. Keep this structure in mind, because the next topic (context and memory) is about what the model sees on each pass through the loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked (a), which has the model opening the booking system itself. The model only writes text. Here that text is a request naming check_calendar with the laser cutter and tomorrow's date as arguments (option c). The program around the model reads that request, runs the tool and sends the result back. It is tempting because the final answer seems to come straight from the calendar, but the program does the fetching in between."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the agent is repeating itself with the same failing result, so more steps add nothing. A step limit ends the loop and hands the problem back to a person. A bigger context window would not help, because all 40 steps already fit. Every real agent needs a stopping condition like this, and it also protects your model budget."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, with the model running the three tools itself inside one call. The program runs the tools, and the model is called again each time a new input arrives. The inputs are the question and then three tool results, so there are 4 calls: three that each end in a tool request, and one that writes the final answer. Count the model calls as the number of inputs it receives. This also matters for cost, since every call is billed."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right first half. The answer is missing the why: the program adds the result to the model's next input and calls the model again, so the model can use it to choose its next step or write the final answer. Without that, the model would never see what the tool found. For a full answer, give both what happens and the reason."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is exactly right: the model is sent a list of tools, each with a name and a description, and it picks the one that fits the request. The second sentence is wrong. The model does not remember earlier sessions on its own. Each session starts fresh, and anything carried over has to be saved by the program and put back into the model's input. That is the memory design question coming up next for the makerspace assistant."
+    }
+  ],
+  "summary": "You have the loop itself (q1), the need for a stopping condition (q3) and how the model picks a tool from its descriptions (q6, first half). The idea to fix is who does what: the model only writes text, such as a tool request, and the program runs the tools and calls the model again for every result. That slip cost you q2 and q4. You also believe the model remembers earlier sessions by itself, and it does not. Next step: redraw your laser-cutter trace with two columns, 'model writes' and 'program does', and count the model calls. Then we move on to context and memory."
+}

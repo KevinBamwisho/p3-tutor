@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model changes what one call can do, but it doesn't change that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked the option where the model reads the calendar by opening the booking system itself. The model can only write text. Here, that text is a request naming check_calendar, with the laser cutter and tomorrow's date as arguments (option c). The program around the model reads that request, runs the tool and sends the calendar entries back. It's tempting to think the model does the action, because the whole system looks like one assistant from outside."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent keeps getting the same failing result, so more steps or more context won't help. A step limit is a stopping condition that ends the loop and reports back to a person. For our assistant, it also caps how much a stuck request can cost."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. You wrote that the model runs the 3 tools itself inside one call. It doesn't. Each call ends with one tool request or the final answer, and the program runs the tool between calls. The three tool requests take three calls and the final answer takes a fourth. Another way to count: one call for the question and one for each of the three tool results."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the what: the result goes back to the model. The answer is missing the why. The program adds the result to the model's next input and calls the model again so the model can use it to pick its next step or write the final answer. Without that, the model never learns what the tool found."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model is sent a list of tools, each with a name and a description, and picks the one that fits the request. The second half is wrong. The model doesn't remember on its own which tool it picked in earlier sessions. Each session starts fresh unless the program saves something and puts it back into the context. Memory is something we have to design for the makerspace assistant, and it's our next topic."
+    }
+  ],
+  "summary": "You have the loop itself (q1), the stopping condition (q3) and how tool descriptions guide the choice (q6, first half). The one idea to fix is who does what: the model only writes text, such as a tool request, and the program runs the tool, returns the result and calls the model again. That is why q2 and q4 went wrong, and why q5 needed the reason. Also note that the model doesn't remember across sessions by itself. Next step: trace the 'laser cutter at 3 pm and training' request again, labelling each step 'model call' or 'program action', and count the model calls."
+}

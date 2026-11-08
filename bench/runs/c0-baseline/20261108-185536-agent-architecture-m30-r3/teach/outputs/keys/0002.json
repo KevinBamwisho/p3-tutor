@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls. The program holds the message list and sends the whole history in every call. Answer a treats the model as having memory of its own."
+    },
+    {
+      "id": "q2",
+      "answer": 4550,
+      "tolerance": 0.5,
+      "rationale": "Call 1: 1,000. Call 2: 1,000 + 50 + 400 = 1,450. Call 3: 1,450 + 50 + 600 = 2,100. Total 1,000 + 1,450 + 2,100 = 4,550. An answer of 2,100 counts only the last call and forgets that every call is billed in full."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Retrieval puts only the few relevant chunks into the context, which limits cost and context rot. Pasting all manuals, once per call or once per session, still fills the window and is resent in every call."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Only information stored outside the context window survives a new session; the program must load it back in. The old message list is gone, a bigger window does not reach across sessions, and the model is not trained by your data."
+    },
+    {
+      "id": "q5",
+      "answer": "context rot",
+      "accepted": ["context rot", "Context rot", "the context rot"],
+      "rationale": "Anthropic's documentation calls the decline in accuracy and recall as token count grows context rot."
+    }
+  ]
+}

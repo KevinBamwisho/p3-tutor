@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps no state between calls, so the program sends the whole bundle (instructions, tool descriptions and the full message list with every result so far) on every call. Options a and d assume the model remembers on its own (M3); option c describes compaction, which is a choice the program makes, not the default.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 8400,
+      "tolerance": 0,
+      "rationale": "Call 1 sees 1,200. Call 2 sees 1,200 + 2,000 = 3,200. Call 3 sees 3,200 + 800 = 4,000. Total 1,200 + 3,200 + 4,000 = 8,400. An answer of 4,000 counts the final context once and misses that each call re-sends everything (M8)."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Anything that must survive a session has to be stored outside the model, by the program, and loaded into the next session's context. A big window (a) only holds what is sent in the current call, an instruction to remember (b) has nothing to store it in, and the model has no internal memory between calls (c) (M3).",
+      "distractors": {"a": "M7", "b": "M3", "c": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "It costs input tokens on every call, and a very long context can make the model less accurate at finding the relevant passage; retrieve only the relevant pages instead.",
+      "accepted": [
+        "It is expensive, because every call re-sends all the manual text.",
+        "Too many tokens: cost, and context rot makes the model worse at using the right page.",
+        "It wastes tokens and lowers accuracy; retrieval of only the relevant chunks is better.",
+        "It would be too costly and slow, and the relevant information gets lost among the irrelevant text."
+      ],
+      "rationale": "Full credit for either valid reason: cost (the pasted text is billed on every call) or quality (accuracy drops as context grows, so the key page is harder for the model to use). Saying it only needs the right page, without a reason, is partial. Saying it is fine as long as it fits the window shows M7."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "A saved note has no effect until the program loads it into the context of a call, either at session start or through a tool the model requests and the program runs. The file does not make the model aware of it (b, d), but saved notes can be used in later sessions (c) when loaded (M3).",
+      "distractors": {"b": "M3", "c": "M3", "d": "M3"}
+    }
+  ]
+}

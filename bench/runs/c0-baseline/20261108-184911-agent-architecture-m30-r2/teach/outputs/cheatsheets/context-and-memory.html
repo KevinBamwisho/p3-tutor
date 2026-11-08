@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory in an agent</title>
+<style>
+  body { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.6rem; }
+  table { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<h1>Context and memory in an agent</h1>
+<p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 1</a>.</p>
+<h2>Where does a fact live?</h2>
+<table>
+  <tr><th>Kind of fact</th><th>Home</th><th>Makerspace example</th></tr>
+  <tr><td>This request</td><td>Context window</td><td>The student's question</td></tr>
+  <tr><td>Live, shared, must be right</td><td>Lookup tool</td><td>Calendar, training record</td></tr>
+  <tr><td>Long reference text</td><td>Retrieval tool</td><td>Machine manuals</td></tr>
+  <tr><td>Small, personal, from past sessions</td><td>Saved notes</td><td>Prefers evening slots</td></tr>
+</table>
+<h2>Rules of thumb</h2>
+<ul>
+  <li>The model keeps nothing between calls; your program re-sends the whole history every call.</li>
+  <li>Input tokens add up: each step pays for all earlier steps again.</li>
+  <li>A bigger window does not mean more is better: recall can degrade as context grows (context rot).</li>
+  <li>Between sessions only saved and reloaded data exists.</li>
+  <li>Retrieval: chunk, index by keywords and embeddings, return a few chunks with machine and section labels.</li>
+  <li>Memory tool: the model requests file operations; your application runs them.</li>
+  <li>Long runs: clear old tool results, compact, or hand work to a sub-agent.</li>
+</ul>
+</body>
+</html>

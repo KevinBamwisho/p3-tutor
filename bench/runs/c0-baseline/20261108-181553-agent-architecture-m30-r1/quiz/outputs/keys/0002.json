@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In a workflow, code decides the sequence of steps ahead of time; in an agent, the model decides its own steps and tool use as it goes. Both can call tools and make several model calls, so tools (a), call count (c) and task type (d) do not separate them."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The program fixes the order (search, then answer) and the model cannot change it, so the code owns the control flow and this is a workflow with a model call as one step. Calling it an agent (a) confuses having a tool-like search step with the model choosing the steps."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The steps and their order are known and must never be skipped, so a fixed workflow guarantees them and is cheaper and easier to test. An agent, even with a stronger prompt (c) or model (d), only makes skipping unlikely, not impossible, and letting it decide (b) is the risk to avoid."
+    },
+    {
+      "id": "q4",
+      "answer": 900,
+      "tolerance": 0,
+      "rationale": "The agent makes 5 - 2 = 3 extra calls per request, and 3 x 300 = 900. An answer of 1500 or 600 is the total for one design, not the difference."
+    },
+    {
+      "id": "q5",
+      "answer": "Several model calls in a sequence the code fixed is a workflow; it is an agent only if the model decides the steps.",
+      "accepted": [
+        "Several calls in a fixed order set by code is a workflow, not an agent",
+        "What makes it an agent is that the model decides what to do next, not the number of calls",
+        "Who decides the steps matters, not how many calls there are; code-fixed steps make a workflow"
+      ],
+      "rationale": "Full credit names the real test, who chooses the next step (the model for an agent, the code for a workflow), and says that the number of model calls does not decide it. Saying only that agents also use tools, or that agents are bigger, is wrong or partial."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "An agent pays off when the number and order of steps cannot be known in advance, as with a varied question that may need several manuals and a calendar check. The other three are the same steps every time (send, reject by rule, reformat), so fixed code does them cheaper and more reliably."
+    }
+  ]
+}

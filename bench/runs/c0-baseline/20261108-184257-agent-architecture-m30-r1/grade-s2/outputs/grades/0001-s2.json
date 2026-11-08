@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model changes what one call can do, not the structure of the system."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a structured request: the tool's name plus the arguments (laser cutter, tomorrow's date). The program around it runs check_calendar. Keep this split in mind when you design your tools."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose to let it run longer and expect it to fix the bug eventually. That is tempting, because each step feels like progress. But the agent is getting the same failing result every time, so more steps add nothing, and every step costs tokens from your small budget. The fix is a stopping condition, such as a step limit that ends the loop and reports what happened so a person can take over."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus the final answer. Your reason is off, though. You wrote that the model runs the tools itself. The model only requests one tool per call, and the program runs it. The 4 calls are the model's turns after each input it receives: the question and then the three tool results. The tool runs are not model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, you have both parts. The result goes back in as the model's next input, and the model uses it to decide its next step. The group-chat reply is a good picture of it. Note that the model sees the result only because the program passes it back."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it: the model does see check_calendar. But it relies on the whole tool description the program gives it: the name, what the tool does, and the parameters it takes. A name alone can mislead. Two tools called check_calendar and check_booking would be hard to tell apart without descriptions. This is why writing clear descriptions for your makerspace tools matters."
+    }
+  ],
+  "summary": "You have the core loop down: what makes a system an agent (q1), that the model only requests tools (q2), and that results go back as the next input (q5). Two ideas need work. First, the model never runs tools; the program does, and your q4 reasoning slipped there. Second, a loop needs a stopping condition (q3), and the model picks tools from their full descriptions, not just names (q6). Next step: sketch the loop for one makerspace request, and for each step write who acts, the model or the program, plus the condition that stops it. Then write a one-sentence description for check_calendar."
+}

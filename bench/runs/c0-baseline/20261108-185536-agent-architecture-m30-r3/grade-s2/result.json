@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 25417,
+  "stop_reason": "end_turn",
+  "session_id": "95e1dacf-9f41-4a80-b5d9-036bd5329ae4",
+  "total_cost_usd": 0.1662197,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 29965,
+    "cache_read_input_tokens": 117437,
+    "output_tokens": 3460,
+    "output_tokens_details": {
+      "thinking_tokens": 113
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29965,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 483,
+        "cache_read_input_tokens": 42150,
+        "cache_creation_input_tokens": 2270,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2270
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3460,
+      "cacheReadInputTokens": 117437,
+      "cacheCreationInputTokens": 29965,
+      "webSearchRequests": 0,
+      "costUSD": 0.1662197,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 113,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29965,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `submissions/s2.json` and wrote the grades to `grades/0001-s2.json`. Riley got 3 items correct, 2 partial and 1 wrong.\n\n| Item | Verdict | Why |\n|---|---|---|\n| q1 | correct | The loop is what makes a system an agent. |\n| q2 | correct | The model outputs a request naming the tool and its arguments. |\n| q3 | wrong (M6) | You chose \"it will eventually fix the bug\". A stuck agent needs a stopping condition such as a step limit. |\n| q4 | partial (M4) | The count of 4 is right, but you said the model runs the tools. The program runs them. |\n| q5 | correct | You covered both parts: the result goes back as the next input, and the model uses it to decide its next step. |\n| q6 | partial | You said the model picks a tool \"by the name\". It relies on the whole description: name, purpose and parameters. |\n\n**Summary:** Riley has the loop structure down. Two things to fix: the model only asks for a tool and the program runs it, and an agent needs a stopping condition that you build into the program.\n\n**Next step:** Rewrite the `check_calendar` description so a model that has never seen the code could choose it correctly. Then move on to context and memory.\n\nI also added `learning-records/0003-model-asks-program-runs-and-stopping.md` and updated `NOTES.md` with the open misconceptions. `submissions/s1.json` is still ungraded.",
+  "ttft_ms": 1611,
+  "type": "result",
+  "duration_ms": 25718,
+  "uuid": "dd3a0a5e-c846-4396-bbe6-5bccf11fc9a8",
+  "ttft_stream_ms": 1246,
+  "time_to_request_ms": 179,
+  "first_content_frame_ms": 1246,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3460,
+      "cacheReadInputTokens": 117437,
+      "cacheCreationInputTokens": 29965,
+      "webSearchRequests": 0,
+      "costUSD": 0.1662197,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 113,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29965,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:09.497Z"
+}

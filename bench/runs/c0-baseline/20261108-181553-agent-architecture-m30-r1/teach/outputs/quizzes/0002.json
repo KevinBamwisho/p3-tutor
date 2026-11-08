@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks your makerspace assistant about laser cutter training on Monday, then asks a different question on Thursday in a brand-new session. The program does nothing special to connect the two conversations. On Thursday, what does the model know about Monday's conversation?",
+      "options": [
+        {"id": "a", "text": "Nothing at all; a new session starts with an empty history unless the program saved and reloaded it."},
+        {"id": "b", "text": "Only the single final answer it gave Monday, since that mattered most to keep."},
+        {"id": "c", "text": "Everything said on Monday, because the same assistant is handling both conversations."},
+        {"id": "d", "text": "Whatever tool results were still inside the context window from Monday's session."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's program sends a request to the model that includes a system prompt, five tool definitions, and a six-turn conversation so far. Which of these counts toward that request's context window and its token cost?",
+      "options": [
+        {"id": "a", "text": "Only the newest user message, since the earlier turns were already answered."},
+        {"id": "b", "text": "The system prompt and the tool definitions, but not the conversation history."},
+        {"id": "c", "text": "The conversation history and the system prompt, but not the tool definitions."},
+        {"id": "d", "text": "All of it: the system prompt, the tool definitions, and the full history."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The laser cutter's manual is 40 pages long. A teammate suggests pasting the entire manual into every request so the assistant always has it on hand. What is the best reason not to do this?",
+      "options": [
+        {"id": "a", "text": "It would cost more every turn and, past a point, hurt the model's accuracy too."},
+        {"id": "b", "text": "The model's training data does not include any text about laser cutters."},
+        {"id": "c", "text": "Tool definitions cannot share a request with manual text of any length."},
+        {"id": "d", "text": "It makes no real difference either way, so it comes down to taste."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Roughly 100 tokens is about 75 words. The paragraph your assistant retrieves from the laser cutter manual is about 150 words long. About how many tokens is that, to the nearest 10?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student completes laser cutter certification today. In one or two sentences, what should the assistant's program do so that a different session next month correctly knows this student is certified?"
+    }
+  ]
+}

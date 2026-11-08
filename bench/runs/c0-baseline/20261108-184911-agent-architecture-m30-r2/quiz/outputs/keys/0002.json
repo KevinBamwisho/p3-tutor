@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The difference is who owns the control flow: in a workflow, developer-written code fixes the sequence of steps; in an agent, the model decides its own steps and tool use. Number of calls (a) and having tools (c) do not separate them, and (d) reverses the definition."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The steps are known in advance and never change, so code can run them in order: cheaper, faster and predictable. Letting the model choose the steps (a, b) or skip them (d) adds cost and risk, such as skipping the training check, for no benefit."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The model only produces a label; the program's code decides which predefined path runs, so the program owns the control flow and this is a workflow (routing). Using a model (a) does not make a system an agent; an agent's model directs its own steps and tool use, not just one label."
+    },
+    {
+      "id": "q4",
+      "answer": 900,
+      "tolerance": 0,
+      "rationale": "The agent makes 5 - 2 = 3 extra calls per question, and 3 x 300 = 900 extra calls. An answer of 600 or 1500 is the workflow's or agent's total alone, not the difference."
+    },
+    {
+      "id": "q5",
+      "answer": "Its steps are fixed in code, so it makes a known, small number of model calls with no loop of extra steps, which keeps cost and behavior predictable.",
+      "accepted": [
+        "It makes fewer model calls because the steps are set in advance, so cost is predictable.",
+        "The code decides the steps, so there are no extra loop iterations and the number of calls is known.",
+        "A fixed path means a known number of model calls, whereas an agent may loop an unknown number of times."
+      ],
+      "rationale": "Full credit names the fixed, known sequence and ties it to fewer or a known number of model calls (cost) or predictable behavior. Saying only that workflows are simpler, with no link to calls or predictability, is partial."
+    },
+    {
+      "id": "q6",
+      "answer": "A task whose steps cannot be known in advance, because they depend on what each tool result shows, so the model must decide the path as it goes.",
+      "accepted": [
+        "An open-ended task where the number and order of steps varies by request and can't be predefined.",
+        "A task needing flexibility and model-driven decisions because the steps can't be hardcoded.",
+        "When the steps are unpredictable and depend on intermediate results."
+      ],
+      "rationale": "Agents earn their extra cost when the path is unpredictable and cannot be fixed in code ahead of time. Answers like 'important' or 'complex' tasks with a known sequence are wrong, since a workflow can handle those."
+    }
+  ]
+}

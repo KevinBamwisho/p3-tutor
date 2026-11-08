@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "What is the difference between a workflow and an agent, when both use a language model and tools?",
+      "options": [
+        {"id": "a", "text": "A workflow uses one model call and an agent always uses several calls"},
+        {"id": "b", "text": "In a workflow the code sets the steps; in an agent the model does"},
+        {"id": "c", "text": "A workflow has no tools and an agent is the only one allowed any"},
+        {"id": "d", "text": "In a workflow the model sets the steps; in an agent the code does"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant gets this request: \"Book the 3D printer for me tomorrow at 2 pm.\" Every booking must go through the same four steps in the same order: verify the training record, check the slot is free, create the booking, send a confirmation. Which design fits this part best?",
+      "options": [
+        {"id": "a", "text": "An agent that picks its own steps, because bookings are important"},
+        {"id": "b", "text": "An agent that gets more tools, because bookings need many tools"},
+        {"id": "c", "text": "A fixed workflow that runs the four steps in code, in that order"},
+        {"id": "d", "text": "A fixed workflow that lets the model skip steps it judges useless"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A program sends each student message to a model that returns one label, \"manual question\" or \"booking\". The program's own code then sends the message down the manual-question path or the booking path, and each path is a fixed set of steps. Who owns the control flow, and what is this system?",
+      "options": [
+        {"id": "a", "text": "The model owns it, so this is an agent, because a model is involved"},
+        {"id": "b", "text": "The model owns it, so this is an agent, because it picks the path"},
+        {"id": "c", "text": "The program owns it, so this is a workflow, because code sets the paths"},
+        {"id": "d", "text": "The student owns it, so this is a workflow, because they choose the topic"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "For a manual question, a fixed workflow always makes 2 model calls (search the manuals, then write the answer). An agent on the same question averages 5 model calls, because it decides how many tool results to read. Over 300 questions, how many more model calls does the agent make than the workflow, in total?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your sponsor gave you a small model budget. In one or two sentences, give one reason a fixed workflow is usually cheaper and more predictable per request than an agent."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, what kind of task is a good reason to choose an agent over a fixed workflow?"
+    }
+  ]
+}

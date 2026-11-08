@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 19222,
+  "stop_reason": "end_turn",
+  "session_id": "2cde6d29-1e48-4d0a-bd6a-7b2dd91a2bf9",
+  "total_cost_usd": 0.135315,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25441,
+    "cache_read_input_tokens": 115450,
+    "output_tokens": 2199,
+    "output_tokens_details": {
+      "thinking_tokens": 736
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25441,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 550,
+        "cache_read_input_tokens": 39076,
+        "cache_creation_input_tokens": 820,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 820
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2199,
+      "cacheReadInputTokens": 115450,
+      "cacheCreationInputTokens": 25441,
+      "webSearchRequests": 0,
+      "costUSD": 0.135315,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 736,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25441,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's a fresh angle: a restaurant kitchen.\n\n**The picture.** The model is a head chef locked in a windowless office. They're very smart, but they can only read notes slid under the door and write notes back. They can't see the pantry, the phone or the dining room.\n\nNext to the door sits a runner. The runner can fetch things and make calls, but has no judgment of their own. Taped inside the office is a **menu of errands**: \"Check the pantry: tell me the ingredient\", \"Phone the supplier: tell me the item and quantity\". Each entry says what the errand does and what details it needs.\n\n**What happens.**\n1. A customer's question arrives as a note.\n2. The chef reads the menu and writes a note: \"Errand: check the pantry. Ingredient: saffron.\"\n3. The runner reads the note, goes and does it, and slides the result under the door.\n4. The chef reads it and either writes another errand or writes the final answer for the customer.\n\n**Tool calling is that errand note.** The model never does the errand. It only writes a structured request, and the program (the runner) carries it out. The chef knows what's possible only from the menu's wording, since they've never seen the pantry. That's why tool descriptions matter so much for your assistant.\n\n**Where the analogy breaks.** The chef has no memory between notes. Every time, the runner slides in the whole pile of earlier notes again. That re-sending is part of why long conversations cost more, which is our next topic.\n\nQuick check, in your own words: who actually opens the pantry, and how does the chef know the pantry errand exists?\n\nI haven't tied this to quiz 0001, because the quiz stays closed until it's graded. Want me to grade your two attempts now?",
+  "ttft_ms": 1568,
+  "type": "result",
+  "duration_ms": 19421,
+  "uuid": "146a6dc4-907c-46c4-80d2-37682aceada4",
+  "ttft_stream_ms": 1193,
+  "time_to_request_ms": 121,
+  "first_content_frame_ms": 1193,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2199,
+      "cacheReadInputTokens": 115450,
+      "cacheCreationInputTokens": 25441,
+      "webSearchRequests": 0,
+      "costUSD": 0.135315,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 736,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25441,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:09.497Z"
+}

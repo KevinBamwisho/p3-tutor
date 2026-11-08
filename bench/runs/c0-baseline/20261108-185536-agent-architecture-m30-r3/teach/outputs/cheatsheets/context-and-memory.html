@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    code { background: #f3efe6; padding: 0.1em 0.3em; border-radius: 4px; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } code { background: #23211e; } a { color: #eaa77a; } }
+  </style>
+</head>
+<body>
+<h1>Context and memory in an agent</h1>
+<p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 1</a>.</p>
+<h2>Where information lives</h2>
+<table>
+  <tr><th>Layer</th><th>Lasts</th><th>Makerspace example</th></tr>
+  <tr><td>Context window</td><td>One call</td><td>Prompt, tools, history sent now</td></tr>
+  <tr><td>Message list</td><td>One session</td><td>Question, tool requests, results</td></tr>
+  <tr><td>Store</td><td>Across sessions</td><td>Student training status</td></tr>
+  <tr><td>Search index</td><td>Fixed knowledge</td><td>Manual chunks, top few retrieved</td></tr>
+</table>
+<h2>Rules</h2>
+<ul>
+  <li>The model keeps nothing between calls; the program resends the whole history.</li>
+  <li>Input cost of a run = the sum of the growing context over every call.</li>
+  <li>More context is not better: context rot lowers recall as it grows.</li>
+  <li>Trim: clear used tool results, compact long chats, retrieve instead of paste.</li>
+  <li>Must outlive a session? Write it to a store and load it back.</li>
+  <li>Retrieval: attach machine and section to chunks; use meaning and exact-word search.</li>
+</ul>
+<h2>Cost count</h2>
+<p>Call n input = call n-1 input + model output + new tool result. Sum all calls.</p>
+</body>
+</html>

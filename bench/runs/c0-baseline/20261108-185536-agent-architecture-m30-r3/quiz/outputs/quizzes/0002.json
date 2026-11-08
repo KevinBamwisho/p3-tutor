@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a workflow, as opposed to an agent, who decides the order of the steps?",
+      "options": [
+        {"id": "a", "text": "The model decides each next step by choosing which tool to call"},
+        {"id": "b", "text": "Code written by the developer fixes the order of steps in advance"},
+        {"id": "c", "text": "The user decides each step by typing a command at every stage"},
+        {"id": "d", "text": "The model writes its own plan, and the program must then follow it"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace program always runs these steps in this order: (1) one model call pulls the machine and date out of the student's message, (2) code calls check_calendar, (3) one model call writes a reply from the result. The model never chooses which step comes next. What is this system?",
+      "options": [
+        {"id": "a", "text": "An agent, because it calls a language model more than once"},
+        {"id": "b", "text": "An agent, because it uses a tool to read the booking calendar"},
+        {"id": "c", "text": "A workflow, because code fixes the steps and the order of them"},
+        {"id": "d", "text": "A workflow, because it does not use a language model at all"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, what single question tells you whether a system is a workflow or an agent?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking equipment time always follows the same four steps: check the calendar, confirm the slot with the student, write the booking, send a confirmation. Which design is the better choice for this part of the assistant, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because a model choosing each step adapts to any request"},
+        {"id": "b", "text": "An agent, because extra model calls make the booking more reliable"},
+        {"id": "c", "text": "A workflow, because a model is unable to call any booking tools"},
+        {"id": "d", "text": "A workflow, because fixed steps are cheaper, faster and predictable"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "On the same booking requests, a fixed workflow uses 2 model calls per request, and an agent averages 5 model calls per request. Assume every model call costs $0.01. For 200 requests, how many more dollars does the agent cost than the workflow?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks, \"Why does my 3D print keep warping, and what should I change?\" Which manual pages are needed, and how many lookups, cannot be known before the first result is read. Which design fits this question best?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model picks each next search from what it just found"},
+        {"id": "b", "text": "A workflow, because every question needs the same three searches in order"},
+        {"id": "c", "text": "A workflow, because a workflow can be given only one tool to call"},
+        {"id": "d", "text": "An agent, because an agent always costs less than any workflow does"}
+      ]
+    }
+  ]
+}

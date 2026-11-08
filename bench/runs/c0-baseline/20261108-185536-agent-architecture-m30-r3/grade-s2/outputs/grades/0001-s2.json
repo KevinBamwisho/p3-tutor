@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger context window makes one call more capable, but it does not change the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model's output is only a structured request: the tool's name plus the arguments (laser cutter, tomorrow's date). The program around it does the actual calendar lookup."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'left to run longer, it will eventually fix the bug'. That is tempting, but this agent is repeating the same edit and getting the same failing test. More steps will only produce more of the same, and it costs money on every step, which matters on your budget. The fix is a stopping condition in the program, such as a step limit that ends the loop and reports back to a person. The agent loop you described earlier ends only when the model answers or a limit is hit, so you have to build that limit."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, and so is the breakdown of three tool requests plus a final answer. The reason is off, though: the model does not run any tool. Each call ends with a request for one tool, the program runs it, and the result goes into the next call. Count model calls by counting inputs the model receives: the question plus three tool results gives 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, you covered both parts. The result goes back in as the model's next input, and the model needs it in front of it to choose its next step or write the answer. Your group-chat comparison works: the model only knows what is in the conversation it is handed."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, and you are right that the model never sees the code. But the model relies on the whole tool description the program gives it: the name, what the tool does, and the parameters it takes. A name alone can mislead. For example, check_calendar does not say whether it handles one machine or the whole makerspace. Writing clear descriptions is a skill on your mission list, so this is worth practising."
+    }
+  ],
+  "summary": "You have the agent loop down: q1, q2 and q5 were correct, and your count of model calls in q4 was right. Two things to fix. First, the model never runs a tool. It only asks, and the program runs it. You said otherwise in q4's reasoning. Second, an agent needs a stopping condition that you build, such as a step limit, and it will not fix itself by running longer (q3). Next, move on to context and memory. Before you do, rewrite the description for your check_calendar tool so that a model that has never seen the code could choose it correctly."
+}

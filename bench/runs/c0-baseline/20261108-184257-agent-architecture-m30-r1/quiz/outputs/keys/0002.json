@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In a workflow, code written ahead of time fixes the path through the steps; in an agent, the model decides its own next step and tool use. Workflows can call models and tools and can have several model calls (a, b, d are wrong), and the difference is who controls the flow, not model size or call count."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The code fixes the order: extract, check the calendar, confirm. The model is used inside steps but never chooses what happens next, so this is a workflow even though it calls a model twice and uses a tool. Choosing b or c confuses 'the model produces content' with 'the model controls the flow'.",
+      "distractors": {"b": "M4", "c": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Booking has the same known steps every time, so fixed code gives predictable, cheap, testable behavior. The other three have unpredictable steps that depend on what turns up along the way, which is where an agent's flexibility pays off."
+    },
+    {
+      "id": "q4",
+      "answer": 300,
+      "tolerance": 0,
+      "rationale": "The agent makes 4 tool-request calls plus 1 final-answer call: 5 calls per request. The workflow makes 2. The difference is 3 per request, so 3 x 100 = 300 more calls. Answering 500 or 200 gives the agent's or workflow's total instead of the difference; answering 400 forgets the final-answer call."
+    },
+    {
+      "id": "q5",
+      "answer": "Because the steps are fixed in code, it makes only the few model calls needed and never loops or wanders, so its cost per request is lower and predictable.",
+      "accepted": [
+        "It makes fewer model calls because there is no loop and the model does not decide steps, so cost is predictable.",
+        "A workflow uses a set number of model calls, while an agent may take extra steps, so the workflow costs less and is predictable.",
+        "No extra calls are spent on deciding what to do next, so it is cheaper."
+      ],
+      "rationale": "Full credit names the cost mechanism: a fixed number of model calls with no model-driven looping or deciding, so fewer calls and predictable cost. Saying only that workflows are 'simpler' or 'better' with no link to calls or cost is partial."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Use a fixed workflow where the steps are known (booking: cheaper, predictable, easier to test) and an agent only where the path cannot be known ahead (open-ended manual questions). Workflows can call models and tools (d), agents can be given step limits (a), and agents are not always cheaper; they usually cost more calls (c)."
+    }
+  ]
+}

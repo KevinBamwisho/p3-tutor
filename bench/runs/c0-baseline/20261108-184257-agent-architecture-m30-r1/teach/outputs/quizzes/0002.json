@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant is partway through a loop and is about to make its next model call. Which description of the model's input for that call is correct?",
+      "options": [
+        {"id": "a", "text": "Only the newest tool result, since the model keeps its earlier inputs itself"},
+        {"id": "b", "text": "The instructions, tools, and all messages and results so far, sent again in full"},
+        {"id": "c", "text": "A short summary the model wrote of the steps so far, plus the newest result"},
+        {"id": "d", "text": "The student's question plus whatever the model chose to remember from before"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request starts with 1,200 tokens of instructions, tool descriptions and question. The model requests a tool whose result is 2,000 tokens, then a second tool whose result is 800 tokens, and then writes its final answer: three model calls in all. Nothing is ever removed from the context, and you ignore the model's own output tokens. How many input tokens are sent across the three calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Students must not have to repeat their equipment training status each time they chat with the assistant. Which design makes the assistant know it in a brand-new session?",
+      "options": [
+        {"id": "a", "text": "Use a model whose context window is large enough to keep every past chat"},
+        {"id": "b", "text": "Tell the model in the system prompt to remember what students say"},
+        {"id": "c", "text": "Let the model keep each student's status in its own internal memory"},
+        {"id": "d", "text": "Store the status in a database and load it into each new session's context"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate proposes pasting all 400 pages of the machine manuals into the context of every request. Give one reason this is a poor design, other than a model's window being too small."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "At the end of a session your program saves the note \"Student 2210: wants to book the CNC router on Friday\" to a file. In the next session, when will the model be able to use that note?",
+      "options": [
+        {"id": "a", "text": "Only if the program reads the note and puts it into the context"},
+        {"id": "b", "text": "Always, because the file is stored on the same server as the model"},
+        {"id": "c", "text": "Never, because a model cannot use anything written in an earlier session"},
+        {"id": "d", "text": "Whenever the model decides it needs it, without any tool or program step"}
+      ]
+    }
+  ]
+}

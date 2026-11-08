@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In a workflow, the developer's code owns the control flow: the steps and their order are fixed in advance, even if some steps are model calls. In an agent, the model owns it. Picking a or d describes an agent, where the model chooses or plans the steps."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The test is who owns the control flow, not whether a model or a tool is used. Here code fixes the order of steps and the model only fills in single steps, so it is a workflow. Multiple model calls (a) or a tool (b) do not make an agent, and the system does use a model, so d is wrong."
+    },
+    {
+      "id": "q3",
+      "answer": "Who decides the order of steps: the developer's code (workflow) or the model (agent)?",
+      "accepted": [
+        "Who owns the control flow: fixed code or the model?",
+        "Who controls what happens next, the code or the model?",
+        "Does the model or the code decide which step comes next?",
+        "who decides the next step"
+      ],
+      "rationale": "Full credit names who owns or decides the control flow (the sequence of steps), with code or the developer on the workflow side and the model on the agent side. Answers about the number of model calls, the use of tools or the size of the model are wrong: they do not separate the two."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "When the steps are known and always the same, a fixed workflow does the job with fewer model calls, lower cost, lower latency and more predictable behaviour. An agent (a, b) adds cost and variability without a benefit here, and more model calls do not make a fixed task more reliable. Option c is false: a workflow can call tools through its code."
+    },
+    {
+      "id": "q5",
+      "answer": 6,
+      "tolerance": 0.05,
+      "rationale": "The agent uses 5 - 2 = 3 extra calls per request. 3 calls x $0.01 x 200 requests = $6. An answer of 3 or 0.03 is the extra cost for one request or the wrong scale; 14 is the whole cost of the agent, not the difference."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "When the steps cannot be listed in advance because each one depends on the last result, the model has to own the control flow, so an agent fits. A fixed sequence (b) would waste calls or miss the answer. Workflows can use several tools (c), and agents usually cost more than workflows, not less (d)."
+    }
+  ]
+}

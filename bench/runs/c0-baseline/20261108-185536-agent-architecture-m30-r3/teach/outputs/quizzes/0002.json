@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent loop makes a second call to the model after running a tool. Where does the model get the earlier steps of this run, such as the user's question and the tool's result?",
+      "options": [
+        {"id": "a", "text": "From its own memory of the first call it handled"},
+        {"id": "b", "text": "From the text the program sends again in this call"},
+        {"id": "c", "text": "From the tool, which keeps a log of every request"},
+        {"id": "d", "text": "From training, which includes the current user's chat"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent run makes three model calls. The first call's input (system prompt, tools and question) is 1,000 tokens. After call 1 the model writes a 50-token tool request and the tool returns 400 tokens. After call 2 the model writes another 50-token request and the tool returns 600 tokens. Call 3 writes the final answer. The program resends the full history each time. How many input tokens are sent across all three calls in total?",
+      "unit": "input tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must answer questions from a 300-page set of machine manuals, and each student question needs only a few paragraphs of it. Which design best fits a small model budget?",
+      "options": [
+        {"id": "a", "text": "Paste all manuals into the system prompt of every call"},
+        {"id": "b", "text": "Paste all manuals once, at the start of each session"},
+        {"id": "c", "text": "Give a search tool that returns only the best few chunks"},
+        {"id": "d", "text": "Ask students to name the page, then paste that page"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student's training status must still be known when they return in three weeks, in a brand-new session. Which approach makes that work?",
+      "options": [
+        {"id": "a", "text": "Keep the old session's message list open in the program"},
+        {"id": "b", "text": "Write the status to a database and load it at the start"},
+        {"id": "c", "text": "Choose a model with a larger window and ask it to recall"},
+        {"id": "d", "text": "Add the status to the model's training before each session"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Give the two-word name for the decline in a model's accuracy and recall as its context grows long, even before the window is full."
+    }
+  ]
+}

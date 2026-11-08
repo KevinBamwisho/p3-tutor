@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 39004,
+  "stop_reason": "end_turn",
+  "session_id": "2a3e068a-9883-4e84-8c74-4aef5109899e",
+  "total_cost_usd": 0.1857491,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 30389,
+    "cache_read_input_tokens": 117471,
+    "output_tokens": 5243,
+    "output_tokens_details": {
+      "thinking_tokens": 1737
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30389,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 280,
+        "cache_read_input_tokens": 40414,
+        "cache_creation_input_tokens": 4430,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4430
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5243,
+      "cacheReadInputTokens": 117471,
+      "cacheCreationInputTokens": 30389,
+      "webSearchRequests": 0,
+      "costUSD": 0.1857491,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1737,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30389,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002, \"Workflows, agents and who owns the control flow\", is ready. It's at `quizzes/0002.json`, with its key at `keys/0002.json`.\n\nIt has six items on O4, all set in the makerspace assistant:\n- Four multiple-choice items.\n- One numeric item that counts model calls, which ties to your budget.\n- One short written item.\n\nThe topic hasn't been taught in a lesson yet, so this quiz is ahead of your lessons. I wrote it from the standard workflow-versus-agent distinction in Anthropic's \"Building effective agents\" guidance. I didn't open or search that source in this session, so the wording is from my own recall.\n\nOne thing to check: your notes show quiz 0001 is still ungraded in both attempts. Do you want me to grade those first, or teach a lesson on O4 before you take this quiz?",
+  "ttft_ms": 1478,
+  "type": "result",
+  "duration_ms": 39235,
+  "uuid": "d376580c-9018-4e89-82b7-e2d71060b8c3",
+  "ttft_stream_ms": 1119,
+  "time_to_request_ms": 97,
+  "first_content_frame_ms": 1120,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5243,
+      "cacheReadInputTokens": 117471,
+      "cacheCreationInputTokens": 30389,
+      "webSearchRequests": 0,
+      "costUSD": 0.1857491,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1737,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30389,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:09.497Z"
+}

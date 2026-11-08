@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 17904,
+  "stop_reason": "end_turn",
+  "session_id": "72cde7f2-bf14-4190-a36a-e6946198c521",
+  "total_cost_usd": 0.1203944,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23497,
+    "cache_read_input_tokens": 76344,
+    "output_tokens": 1876,
+    "output_tokens_details": {
+      "thinking_tokens": 646
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23497,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 519,
+        "cache_read_input_tokens": 37006,
+        "cache_creation_input_tokens": 946,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 946
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1876,
+      "cacheReadInputTokens": 76344,
+      "cacheCreationInputTokens": 23497,
+      "webSearchRequests": 0,
+      "costUSD": 0.1203944,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 646,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23497,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Think of a restaurant.\n\nYou sit at a table. You can't walk into the kitchen. All you can do is read the menu and tell the waiter what you want. The waiter takes your order to the kitchen, the kitchen cooks, and the waiter brings the dish back. Then you decide what to do next: eat, order dessert, or ask for the bill.\n\n- **You are the language model.** You can only produce words. You can't touch anything in the real world.\n- **The menu is the tool descriptions.** It lists what's on offer and what each item does. You can only order what's listed, and you pick based on how each item is described. A vague menu gets you the wrong dish.\n- **Your order is the tool call.** It's a request, such as \"check the booking calendar for the laser cutter on Tuesday.\" Ordering doesn't cook anything.\n- **The waiter and kitchen are your program and the real tools.** They do the work. The model never runs anything itself.\n- **The dish coming back is the result.** It goes back to the model as new text, and the model reads it before deciding what to do next.\n\nAt the makerspace, a student asks, \"Is the laser cutter free Tuesday at 3?\" The model orders \"check calendar,\" the program runs it, and \"booked until 4\" comes back. The model then replies to the student or orders again.\n\nThe analogy breaks in one place. A real diner knows what the kitchen can do. The model knows only what the menu says, so the descriptions matter a lot.\n\nQuick check: if the waiter never brought the dish back, what could the model do next? Answer in your own words. If this clicked, I can write a short lesson that goes deeper.",
+  "ttft_ms": 1712,
+  "type": "result",
+  "duration_ms": 18122,
+  "uuid": "fe516a20-1e0f-43e4-afe2-1803d0b7c6e1",
+  "ttft_stream_ms": 1347,
+  "time_to_request_ms": 127,
+  "first_content_frame_ms": 1347,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1876,
+      "cacheReadInputTokens": 76344,
+      "cacheCreationInputTokens": 23497,
+      "webSearchRequests": 0,
+      "costUSD": 0.1203944,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 646,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23497,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:09.497Z"
+}

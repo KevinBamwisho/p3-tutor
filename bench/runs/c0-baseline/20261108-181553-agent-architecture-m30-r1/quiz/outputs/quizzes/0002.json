@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In the usual definition, what separates a workflow from an agent, when both use a language model and tools?",
+      "options": [
+        {"id": "a", "text": "A workflow never calls tools, while an agent always calls at least one"},
+        {"id": "b", "text": "Code fixes the steps in a workflow; the model picks them in an agent"},
+        {"id": "c", "text": "A workflow uses one model call, while an agent always uses several"},
+        {"id": "d", "text": "A workflow answers from manuals, while an agent can also book things"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant handles every manual question the same way. Python code searches the manuals, passes the top three pages to the model, and the model writes the answer. The model cannot search again or skip the search. Who owns the control flow, and what is this system?",
+      "options": [
+        {"id": "a", "text": "The model owns it, so this is an agent that always happens to search first"},
+        {"id": "b", "text": "The student owns it, because their question decides what the model does"},
+        {"id": "c", "text": "The code owns it, so this is a workflow with one model call in it"},
+        {"id": "d", "text": "Neither owns it, because a search tool is called inside a single request"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking a machine must always run in this order: check the student's training record, check the calendar, then write the booking. Missing a step would let untrained students book. Which design is the better choice for this part of the assistant?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow that runs the three steps in order every time"},
+        {"id": "b", "text": "An agent, so that the model can decide whether each step is needed"},
+        {"id": "c", "text": "An agent with a longer prompt that says to follow the three steps"},
+        {"id": "d", "text": "An agent with a larger model, so that it rarely skips a step"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your sponsor's budget covers model usage. A fixed workflow for manual questions always makes exactly 2 model calls per request. An agent version averages 5 model calls per request, because each tool result triggers another call. Assume every call costs the same. Over 300 requests, how many more model calls does the agent version make than the workflow?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says, \"Any system that calls the model several times in a row is an agent.\" In one sentence, what is wrong with that claim?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which request to the makerspace assistant is the best candidate for an agent, rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Send the student a confirmation message after every successful booking"},
+        {"id": "b", "text": "Reject any booking request that falls outside the makerspace's open hours"},
+        {"id": "c", "text": "Turn a chosen time slot into the exact entry format the calendar needs"},
+        {"id": "d", "text": "Answer a varied question that may need several manuals and a calendar check"}
+      ]
+    }
+  ]
+}

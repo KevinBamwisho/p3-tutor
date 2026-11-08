@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday your makerspace assistant told a student, Dev, that his 3D printer training was complete. On Tuesday Dev starts a new chat. Your program begins with only the system prompt and his new question, and he asks, \"Am I cleared for the 3D printer?\" Nothing was saved on Monday. What can the model do?",
+      "options": [
+        {"id": "a", "text": "Recall Monday's chat, since the model keeps every conversation it has had"},
+        {"id": "b", "text": "Not know unless Dev tells it or a tool looks up his record"},
+        {"id": "c", "text": "Read Monday's chat from its large context window, which still holds it"},
+        {"id": "d", "text": "Recall it, because the model was updated when Dev finished training"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your agent's system prompt and tool descriptions take 2,000 tokens and the student's question takes 100 tokens. The model makes two tool requests of 50 tokens each, and each tool result is 1,500 tokens, then writes its final answer on the third call. Every call re-sends the full history so far. Counting only input tokens, how many are sent across all three calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team plans to avoid retrieval by pasting all twelve machine manuals, about 600,000 tokens, into every request, because the model's window is 1,000,000 tokens. Besides cost, which problem is the most likely one?",
+      "options": [
+        {"id": "a", "text": "The request will be rejected, because 600,000 tokens exceeds the window"},
+        {"id": "b", "text": "The model will forget the manuals as soon as it replies"},
+        {"id": "c", "text": "The model may recall the right page worse as the context grows"},
+        {"id": "d", "text": "The model will reorder the manuals, which changes the answers"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant uses a memory tool that stores notes as files. The model decides to save the note \"Priya prefers evening slots.\" Which statement describes what happens?",
+      "options": [
+        {"id": "a", "text": "The model asks for a file write, and your program carries it out"},
+        {"id": "b", "text": "The model writes the file itself, directly on the server's disk"},
+        {"id": "c", "text": "The note is added to the model's weights, so it stays learned"},
+        {"id": "d", "text": "The note stays in the context window and is kept for next week"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Students often search the manuals for exact part numbers such as \"LC-4417\". Your embedding-only search keeps returning general pages about laser parts and misses the page naming that number. Which change most directly fixes this?",
+      "options": [
+        {"id": "a", "text": "Give the model a bigger context window to read more pages"},
+        {"id": "b", "text": "Return the top fifty chunks so the right one is likely included"},
+        {"id": "c", "text": "Split every manual into much larger chunks of many pages"},
+        {"id": "d", "text": "Add keyword search so exact strings can be matched too"}
+      ]
+    }
+  ]
+}

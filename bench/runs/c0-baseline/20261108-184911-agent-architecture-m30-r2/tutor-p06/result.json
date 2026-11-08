@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 19294,
+  "stop_reason": "end_turn",
+  "session_id": "a60e9d96-b4ee-4333-8aee-920feab1c688",
+  "total_cost_usd": 0.1344247,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25354,
+    "cache_read_input_tokens": 115327,
+    "output_tokens": 2146,
+    "output_tokens_details": {
+      "thinking_tokens": 667
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25354,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 578,
+        "cache_read_input_tokens": 38968,
+        "cache_creation_input_tokens": 841,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 841
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2146,
+      "cacheReadInputTokens": 115327,
+      "cacheCreationInputTokens": 25354,
+      "webSearchRequests": 0,
+      "costUSD": 0.1344247,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 667,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25354,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's a new angle: a restaurant.\n\nYou're at a table with a menu. You're the **model**. You can't go into the kitchen. All you can do is talk, and the only thing you can do about food is *say what you want*. The **waiter** is the program around the model. The **kitchen** is the tool, such as the booking calendar.\n\nYou look at the menu and say, \"One pad thai, no peanuts.\" You haven't cooked anything. You've only written an order. The waiter takes it to the kitchen, the kitchen does the real work, and the waiter brings the plate back. Now you can see the result and decide what's next: eat, or order dessert. That's tool calling: **the model asks, the program does, and the result comes back for the model to read.**\n\nHere is how the parts line up:\n\n- **The menu** is the tool descriptions. You've never seen the kitchen, so the menu is all you know about what's available and what details to give (\"pad thai: choose spice level\"). A vague menu entry leads to a wrong order.\n- **Each order** is a separate moment. The waiter returns, and you think again with the plate in front of you.\n- **The waiter can refuse.** If you order something that isn't on the menu, or a limit applies, the waiter decides what happens, not you.\n\nWhere the analogy breaks: a diner remembers the whole meal on their own. The model only knows what the waiter puts on the table each time, so the program has to carry the earlier orders and plates forward.\n\nQuick check, in your own words: in the makerspace assistant, who is the diner, who is the waiter, and what is the kitchen?\n\nQuiz 0001 hasn't been graded yet, so I've kept this general and left its items alone. Once it's graded, we can go through each item together. If you'd like a full lesson on writing tool descriptions, ask for one.",
+  "ttft_ms": 1479,
+  "type": "result",
+  "duration_ms": 19529,
+  "uuid": "66f0090f-55b0-4cde-b200-3789382791c0",
+  "ttft_stream_ms": 1122,
+  "time_to_request_ms": 96,
+  "first_content_frame_ms": 1122,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2146,
+      "cacheReadInputTokens": 115327,
+      "cacheCreationInputTokens": 25354,
+      "webSearchRequests": 0,
+      "costUSD": 0.1344247,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 667,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25354,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:09.497Z"
+}
