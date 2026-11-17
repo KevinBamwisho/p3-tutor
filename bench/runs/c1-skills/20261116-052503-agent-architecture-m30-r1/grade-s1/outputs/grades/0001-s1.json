@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop of choose an action, run it, feed the result back is what makes a system an agent, not a longer prompt or a bigger model."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked option a, which has the model reading the bookings itself. The model only writes text: here, a request naming check_calendar with the machine and date. The program around it runs the tool and returns the result. Next step: in your own words, write the 2-line request the model would output for the laser cutter question."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Same failure 40 times means more steps or more context add nothing; a step limit ends the loop and hands the problem back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. Your reasoning says the model runs the 3 tools itself, but the program runs them. The model is called again each time it gets new input: the question, then each of the 3 tool results. Next step: list every input the model receives in this run and count them."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right that the result goes back to the model. You left out why: so the model can use it to pick its next step or write the final answer. Next step: add a 'so that...' clause to your sentence."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model chooses from the names and descriptions it is sent. The claim that it remembers past tool choices on its own is wrong. A model keeps nothing between sessions unless the program puts it in the input. Next step: write one line saying where a past choice would have to be stored for the model to see it."
+    }
+  ],
+  "summary": "You have the loop's shape and why it needs a stopping rule. The idea to fix is who does what: the model only writes requests, and the program runs the tools and calls the model again. First, trace the laser cutter request, marking each step as 'model' or 'program'."
+}

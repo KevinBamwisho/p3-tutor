@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In a workflow the code fixes the steps and their order and the model is used inside steps; here the sequence never changes, so the code owns the control flow. Counting model calls or tools (a) or who writes the final text (b) does not decide it, and having no booking tools (d) is irrelevant to who controls the flow.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Only in (a) does the model choose the next action after each result, with the program merely executing it; that model-owned loop is what makes it an agent. In (b), (c) and (d) the model contributes a label, text or a score, but the code decides what runs next, so they are workflows.",
+      "distractors": {"b": "M10", "c": "M7", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "When the path is known and the same every time, a fixed workflow gives the same result with fewer model calls (lower cost) and is easier to test and predict. Different inputs do not make the path unknown (a), an agent is not simply better (b), and the two designs differ in cost and predictability, not only in code layout (c).",
+      "distractors": {"a": "M9", "b": "M8", "c": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "An agent, because the next step depends on what each result shows, so the steps cannot be fixed in advance.",
+      "accepted": [
+        "Agent, because the path is not known ahead of time and depends on the results of earlier checks",
+        "An agent, since which check to run next can only be decided from earlier results",
+        "Agent: the steps are open-ended and have to be chosen as it goes"
+      ],
+      "rationale": "Full credit needs the choice (agent) and the reason: the sequence of steps cannot be written in advance because it depends on intermediate results. Saying 'agent' because it is smarter or more advanced gives the right choice for the wrong reason and is partial; choosing a workflow shows M9 or M8 only if the reasoning is about input variety or lack of capability."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Use code for the part with a known path (cheaper, predictable) and an agent only where the path cannot be known, with a step limit to bound cost. One agent for everything (a) pays agent cost for booking, a workflow with a branch for every problem (c) cannot cover open-ended diagnosis, and giving the model control because booking matters (d) reverses the logic: risk argues for more fixed control, not less.",
+      "distractors": {"a": "M8", "c": "M9", "d": "M10"}
+    },
+    {
+      "id": "q6",
+      "answer": "No: the model only picks one of the branches the code defined in advance, and the code decides what runs next, so the code owns the control flow and this is a workflow.",
+      "accepted": [
+        "I disagree; the code owns the control flow, since the model just chooses among paths the code already set, which is a routing workflow",
+        "No, it's a workflow: the model's label selects a hard-wired sequence and the code runs it, so the model does not direct the process"
+      ],
+      "rationale": "Control-flow ownership is about who decides the path: here the possible paths are fixed by the code and the model only selects among them, so it is a workflow (a routing one). Agreeing that it is an agent because the model made a decision shows M10; the model decides in every workflow step, but an agent chooses open-ended next actions and keeps going.",
+      "distractors": {}
+    }
+  ]
+}

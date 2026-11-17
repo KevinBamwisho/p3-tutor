@@ -1,0 +1,2 @@
+# More agents are not automatically better
+Riley believed more agents always give better results and asked whether to split the makerspace assistant into five or ten. Corrected: each agent adds model calls, cost and handoff errors, so splitting pays off only when a job needs separate context or tools, or can run in parallel. Next, teach when to split and when a single agent or fixed workflow wins.

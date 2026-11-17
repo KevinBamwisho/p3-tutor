@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: where information goes in an agent</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.55; background: #fffdf8; color: #1f1d1a; }
+    h1 { font-size: 1.6rem; }
+    table { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    code { font-family: ui-monospace, Consolas, monospace; background: #f3efe6; padding: 0.1em 0.3em; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } code { background: #23211e; } }
+  </style>
+</head>
+<body>
+  <h1>Where information goes in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">Lesson 1: Context and memory</a>.</p>
+  <table>
+    <thead><tr><th>Place</th><th>Use for</th><th>Cost and risk</th></tr></thead>
+    <tbody>
+      <tr><td>Context</td><td>What this request needs now</td><td>The whole context is resent on every call</td></tr>
+      <tr><td>Retrieval</td><td>Large documents such as manuals</td><td>Only the returned pages are added</td></tr>
+      <tr><td>Notes</td><td>Small facts that stay true across sessions</td><td>Copies go stale</td></tr>
+      <tr><td>Live tool lookup</td><td>Facts that change (bookings, training status)</td><td>One tool call each time</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Three questions:</strong> What changes it? How big is it? Does the next session need it?</p>
+  <p><strong>Total tokens read</strong> = the sum of the context size at each call. Each tool result is read again in every later call.</p>
+  <p><strong>Levers:</strong> smaller tool results, retrieve only relevant pages, clear or summarize old results.</p>
+</body>
+</html>

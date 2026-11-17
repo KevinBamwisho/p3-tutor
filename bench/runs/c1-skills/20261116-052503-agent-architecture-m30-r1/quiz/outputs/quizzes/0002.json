@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who decides what happens next",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team writes a Python function for the makerspace assistant. For every question it runs the same three steps in the same order: it searches the machine manuals, it calls the model to draft an answer from the pages found, and it calls the model again to check the draft against those pages. Then it returns the answer. How should the team describe this design?",
+      "options": [
+        {"id": "a", "text": "An agent, because it calls the model more than once and uses a search tool"},
+        {"id": "b", "text": "An agent, because the model writes the answer that the student finally reads"},
+        {"id": "c", "text": "A workflow, because the code fixes the steps and their order, and the model only fills in each step"},
+        {"id": "d", "text": "A workflow, because it answers manual questions only and has no booking tools"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Four teams each describe their makerspace assistant. In which one does the model, rather than the code, decide what happens next at each step?",
+      "options": [
+        {"id": "a", "text": "The model gets a goal and three tools; after each tool result it picks another tool or writes the final answer, and the program just runs what it asks for"},
+        {"id": "b", "text": "The model labels each question as 'manual' or 'booking', and the code then runs the matching hard-wired sequence of steps"},
+        {"id": "c", "text": "The code calls the model once per step in a fixed order, and each call returns text that the code passes to the next step"},
+        {"id": "d", "text": "The model scores three drafted answers, and the code returns the one with the highest score"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Confirming a booking always goes the same way: check the calendar for the slot, check the student's training record, create the booking, then send a confirmation message. A teammate proposes making this an agent. Students and machines differ from request to request, and the sponsor's model budget is small. What is the strongest argument in this design review?",
+      "options": [
+        {"id": "a", "text": "Use an agent, because students and machines differ each time and only a model can handle inputs that vary"},
+        {"id": "b", "text": "Use an agent, because it is the more capable design, and a booking is worth the best one available"},
+        {"id": "c", "text": "Either one; they run the same steps, so the choice only changes how the code is organized"},
+        {"id": "d", "text": "Use a fixed workflow, because the steps and their order are known in advance, so code can run them with fewer model calls and be tested step by step"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student writes, \"My 3D print keeps failing and I don't know why.\" The cause could be the filament, the bed temperature, the machine's maintenance state or the student's settings, and which check comes next depends on what the previous one shows. Should this part of the assistant be a fixed workflow or an agent? Answer in one sentence that gives the reason."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The assistant must do two jobs: confirm bookings (the same four steps every time) and help students diagnose open-ended problems with a machine. The team wants to keep cost per request low. Which design do you recommend?",
+      "options": [
+        {"id": "a", "text": "One agent with all the tools for both jobs, so there is a single design to build and maintain"},
+        {"id": "b", "text": "A fixed workflow for booking and an agent, with a step limit, for diagnosis"},
+        {"id": "c", "text": "A fixed workflow for both jobs, with a branch in the code for every kind of problem the team can think of"},
+        {"id": "d", "text": "An agent for booking, because it changes the calendar and needs judgment, and a fixed workflow for diagnosis"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says: \"Our pipeline's first model call reads the question and answers 'manual', 'booking' or 'other'. The code then runs the sequence of steps written for that label. Since the model makes that decision, the model is in control, so this is an agent.\" In one or two sentences, do you agree? Say who owns the control flow and why."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 20844,
+  "stop_reason": "end_turn",
+  "session_id": "ea84a575-b3f8-436c-91b9-0210c4cd8848",
+  "total_cost_usd": 0.140118,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25146,
+    "cache_read_input_tokens": 107580,
+    "output_tokens": 2876,
+    "output_tokens_details": {
+      "thinking_tokens": 204
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25146,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 167,
+        "cache_read_input_tokens": 37344,
+        "cache_creation_input_tokens": 2247,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2247
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2876,
+      "cacheReadInputTokens": 107580,
+      "cacheCreationInputTokens": 25146,
+      "webSearchRequests": 0,
+      "costUSD": 0.140118,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 204,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25146,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "4 of 6 correct.\n\nYou now see that the program runs the tools and that each step is a separate model call. The gap is when a loop must stop: a looping agent needs a limit, not more time.\n\n**Next step (q3):** Write the few lines of a Python loop that stops after 10 steps and prints what happened.\n\nQ6 was partial. The model picks a tool from its full description and parameters, not just its name.\n\nI wrote `grades/0001-s2.json`, added learning record 0003, and updated `NOTES.md`.",
+  "ttft_ms": 2317,
+  "type": "result",
+  "duration_ms": 22024,
+  "uuid": "72158d0a-d9cb-42c3-ad32-63f9c48e4e63",
+  "ttft_stream_ms": 1942,
+  "time_to_request_ms": 880,
+  "first_content_frame_ms": 1942,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2876,
+      "cacheReadInputTokens": 107580,
+      "cacheCreationInputTokens": 25146,
+      "webSearchRequests": 0,
+      "costUSD": 0.140118,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 204,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25146,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

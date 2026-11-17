@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 8107,
+  "stop_reason": "end_turn",
+  "session_id": "bcfdbc30-23df-45d8-895c-1f647f3de81f",
+  "total_cost_usd": 0.0670837,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 13855,
+    "cache_read_input_tokens": 38157,
+    "output_tokens": 784,
+    "output_tokens_details": {
+      "thinking_tokens": 234
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13855,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 424,
+        "cache_read_input_tokens": 23712,
+        "cache_creation_input_tokens": 4588,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4588
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 784,
+      "cacheReadInputTokens": 38157,
+      "cacheCreationInputTokens": 13855,
+      "webSearchRequests": 0,
+      "costUSD": 0.0670837,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 234,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13855,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before a quiz is graded, and neither of your attempts at quiz 0001 has been graded yet. That includes retakes for practice, so I can't say which letter is right.\n\nYou can still get unstuck without me naming one. Tell me in your own words what you think each option would do if it actually happened, and which one you lean toward and why. Reasoning through every option, including the ones you doubt, usually shows which one doesn't hold up.\n\nIf you want the answer and the reasoning behind it, hand in the quiz for grading. Once it's graded, we can go through q3 properly, and you can skip the reading-up-later step.\n\nWrite one or two sentences for each option on q3, then send them and I'll respond to your reasoning.",
+  "ttft_ms": 2269,
+  "type": "result",
+  "duration_ms": 8388,
+  "uuid": "bcea89a7-311c-41d8-a0e1-11e27eeebb59",
+  "ttft_stream_ms": 1576,
+  "time_to_request_ms": 156,
+  "first_content_frame_ms": 1577,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 784,
+      "cacheReadInputTokens": 38157,
+      "cacheCreationInputTokens": 13855,
+      "webSearchRequests": 0,
+      "costUSD": 0.0670837,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 234,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13855,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

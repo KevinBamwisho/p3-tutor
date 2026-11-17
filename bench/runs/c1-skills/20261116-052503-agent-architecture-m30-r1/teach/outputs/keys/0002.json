@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls or sessions; it can only use what is in the request. Unless Monday's information was saved and loaded, Wednesday starts blank. Options a and d show the misconception that the model remembers on its own (M3), and c wrongly assumes the model fetches things itself.",
+      "distractors": {"a": "M3", "c": "M4", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Everything in the context is sent with every call, so 60 pages are read six times, and more tokens can mean worse recall of the one relevant line. Option d shows the idea that a big result is paid for once; option a is the reverse of the truth about window size and the model mixing machines is not the reason given; c confuses retrieval with memory across sessions.",
+      "distractors": {"a": "M7", "c": "M3", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "A stable personal fact that must survive across sessions belongs in a saved note loaded at session start. The message list ends with the session (a), the system prompt is shared by every student (b), and the model does not recall earlier sessions (d, M3).",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Training status changes at any time and the training database owns it, so a live lookup through a tool always returns the current value. A copy in notes (a, M8), a search index (b) or a prompt refreshed per term (d) can all go stale or be the wrong tool, and the assistant would state an outdated status with confidence.",
+      "distractors": {"a": "M8", "d": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "Make tool results smaller or drop old tool results, because everything in the context is resent on every call.",
+      "accepted": [
+        "Return only the relevant part of a manual page instead of the whole page, because the context is resent on every call",
+        "Clear or summarize old tool results that are no longer needed, since every call re-reads them",
+        "Use retrieval to bring in only the relevant pages, because the whole context is sent every call",
+        "Remove old tool results from the message list so later calls read fewer tokens",
+        "Summarize earlier steps so the context is smaller on each call"
+      ],
+      "rationale": "Full credit names a change that shrinks the context (smaller tool results, retrieval of only relevant parts, dropping or summarizing old results) and a reason tied to the context being resent on every call. A change with no reason is partial. Suggesting a bigger window or a stronger prompt does not reduce the tokens read, and shows M7."
+    }
+  ]
+}

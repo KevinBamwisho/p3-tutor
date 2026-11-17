@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop of choosing an action, running it and feeding the result back is what makes a system an agent; a longer prompt or a bigger model still makes only one call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only outputs a request naming the tool and its arguments; the program around it runs check_calendar."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change; it will eventually fix the bug'. That is tempting, but the agent is repeating the same edit and getting the same failure, so more steps add nothing. The fix is a stopping condition, such as a step limit, that ends the loop and reports back to a person. Next: write the two or three lines of a loop in Python that stop after 10 steps and print what happened."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, 4 calls, and your reason is right: each call ends in one tool request or the final answer, so three tool requests plus the answer make four."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. You gave both parts: the result goes back in as the next input, and the model uses it to decide its next step."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right that the name helps, but the name alone is not enough. The model is given each tool's description (what it does) and its parameters, and picks the one that fits. A name like check_calendar can mislead, for example if the tool really checks only machine bookings. Next: write a description for search_manuals in one sentence, plus its parameters, as if the model had never seen it."
+    }
+  ],
+  "summary": "You now see that the program runs the tools and that each step is a separate model call. The gap is when a loop must stop: a looping agent needs a limit, not more time. First, write a 10-step limit into a small Python loop."
+}

@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student booked the 3D printer through your assistant and mentioned that she is printing parts for a class project. On Wednesday she opens a fresh session and asks, \"What was I printing again?\" Your program sends the model only the system prompt and her new question. What does the assistant do?",
+      "options": [
+        {"id": "a", "text": "It answers from Monday's chat, which the model keeps for returning students"},
+        {"id": "b", "text": "It cannot know, because nothing from Monday is in the request it was sent"},
+        {"id": "c", "text": "It reads Monday's chat back out of the booking system by itself"},
+        {"id": "d", "text": "It answers correctly because the project details were in the model's training"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team's 3D printer manual is 60 pages. A teammate proposes putting every page in the system prompt, since the model's window is large enough to hold it. A typical request takes six model calls. What is the strongest argument against this design?",
+      "options": [
+        {"id": "a", "text": "Extra pages give the model more to work from, so it will mix up the machines"},
+        {"id": "b", "text": "The 60 pages are resent on all six calls, so cost rises and recall can drop"},
+        {"id": "c", "text": "A search over the pages would also let the model remember them next week"},
+        {"id": "d", "text": "The model would read the manual once, so later calls would be unaffected"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student tells the assistant she can only come in after her 4 pm lab on Tuesdays and Thursdays, and she wants the assistant to remember that on her visits over the next month. What is the best way to build that?",
+      "options": [
+        {"id": "a", "text": "Keep it in the message list, which carries over to her later visits"},
+        {"id": "b", "text": "Add it to the system prompt that every student's session receives"},
+        {"id": "c", "text": "Save a short note for her and load it when each new session starts"},
+        {"id": "d", "text": "Rely on the model to recall it when she returns in a later session"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team wants the assistant to know whether the student in front of it has finished the CNC router safety course. Students can pass the course any day, and the training office updates its database as soon as they do. Which design is best?",
+      "options": [
+        {"id": "a", "text": "Copy each student's status into their notes file and trust the note"},
+        {"id": "b", "text": "Add every student's status to the manuals search so it can be found"},
+        {"id": "c", "text": "Give the assistant a tool that looks up the status when needed"},
+        {"id": "d", "text": "Put the status list in the system prompt and refresh it each term"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long run of your assistant has made 30 model calls, and cost per call keeps climbing even though the student's question has not changed. Name one change to what sits in the context that would reduce the cost, and say why it helps."
+    }
+  ]
+}

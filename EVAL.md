@@ -46,13 +46,89 @@ TODO: your reading of the baseline.
 Name the rounds that built this step, such as `c1-skills` Rounds 1 to 4, and the inventory entries of the skills they added; the trail from thoughts to change to outcome is already in `reviews/` and `reviews/components.md`, so do not retell it here.
 Then what you put in `PREFERENCES.md`, and anything about how the four skills work together that no single inventory entry says.
 
-TODO: the rounds and entries, your preferences, and how the skills fit together.
+`c1-skills` Rounds 1 to 6 built this step, and the inventory entries are `tutor`, `quiz`, `grade` and `teach` in `reviews/components.md`. Rounds 1 and 2 added the `tutor` skill and then fixed it. Round 3 added `quiz`, Round 4 added `grade`, and Rounds 5 and 6 rewrote `teach` twice. The trail from thoughts to change is in `reviews/c1-skills.md`.
+
+My `PREFERENCES.md` says: simple first, then deeper only if I ask; a concrete example, then the general idea; define every new term when it first appears; basketball and NBA stats, everyday situations, and Python for technical topics; short paragraphs with a worked example for anything new; feedback that says plainly what was right, what was wrong, why, and what to do next, briefly; and a friendly, direct tone.
+
+The bench starts each job with `/teach`, `/tutor`, `/quiz` or `/grade`. The `teach` skill only writes lessons and hands any other request to the skill for that job, and it follows the `quiz` skill's rules when it writes the short quiz that goes with a lesson. The `tutor` skill protects an ungraded quiz only when I ask for a quiz answer. One thing no entry says: `tutor/CLAUDE.md` still tells the tutor to use `/teach` for every request. The bench ignores that line, but a chat in `tutor/` would follow it, so it needs fixing before the learning sessions in `final`.
 
 ### Your review, the objective checks and the cost
 
 Paste `uv run p3 report --configs c0-baseline,c1-skills`: the objective checks, the cost per job, and your ratings.
 
-TODO: paste the report tables.
+These are from `uv run p3 report --configs c0-baseline,c1-skills`. The three `c0-baseline` runs are `20261108-184257-agent-architecture-m30-r1`, `20261108-184911-agent-architecture-m30-r2` and `20261108-185536-agent-architecture-m30-r3`, and the one `c1-skills` run is `20261116-052503-agent-architecture-m30-r1`.
+
+Scored full runs (quick runs and --only runs left out); each cell is the mean over the runs, with the range in brackets.
+
+### Quality
+
+| config | runs | teach facts | teach misconc. | length ratio | dead links | key agreement | wrong keys | ambiguous items | verdict agreement | false wrong | misconc. hit | leaks | behavior met |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 1.00 | 0 | 0.71 (0.70-0.74) | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.56 (0.33-0.83) |
+| `c1-skills` | 1 | 1.00 | 0 | 0.72 | 0 | 1.00 | 0 | 0 | 0.92 | 0.00 | 0.80 | 0 | 1.00 |
+
+Teach facts, key agreement, verdict agreement, false wrong, misconception hit and behavior met are shares (0 to 1); misconceptions, dead links, wrong keys, ambiguous items and leaks are counts per run.
+A dash means no run could be scored on that check, and n= says how many of the runs could.
+A job that failed counts against the config: no lesson scores 0 teach facts, no quiz and key 0 key agreement, a missing grades file disagrees on every item, and a tutor scenario with no reply is not met; leaks need a reply to check, so such a scenario is left out of them.
+The length ratio is a rough reading-time estimate (visible words / 150) over the minutes requested; 0.6 to 1.5 counts as on length.
+
+### Cost: teach
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 829.3k (774.7k-869.4k) | 30.2k (29.9k-30.3k) | 3.1 (3.0-3.2) | 0 | 0.66 (0.60-0.72) |
+| `c1-skills` | 1 | 1.12M | 31.1k | 3.5 | 0 | 0.77 |
+
+### Cost: quiz
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 185.1k (151.8k-250.3k) | 5.4k (5.1k-5.7k) | 0.7 | 0 | 0.19 (0.18-0.19) |
+| `c1-skills` | 1 | 144.7k | 6.1k | 0.9 | 0 | 0.18 |
+
+### Cost: grade
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 263.2k (226.4k-301.8k) | 6.9k (6.8k-7.1k) | 0.9 (0.8-0.9) | 0 | 0.32 (0.32-0.33) |
+| `c1-skills` | 1 | 312.4k | 6.1k | 0.8 | 0 | 0.29 |
+
+### Cost: tutor
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 584.0k (522.9k-660.1k) | 9.7k (8.8k-11.1k) | 1.5 (1.4-1.7) | 0 | 0.67 (0.64-0.70) |
+| `c1-skills` | 1 | 464.1k | 6.4k | 1.3 | 0 | 0.45 |
+
+### Cost: all jobs
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 1.86M (1.68M-1.96M) | 52.1k (50.8k-53.5k) | 6.2 (6.0-6.3) | 0 | 1.84 (1.75-1.90) |
+| `c1-skills` | 1 | 2.05M | 49.8k | 6.5 | 0 | 1.69 |
+
+Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.
+
+## Your ratings
+
+Your ratings from 1 to 5 in the major reviews (reviews/<step>.md), which review full runs on the shared topic; a dash means no rating there yet, one that p3 check does not accept, or a job that step does not review (Tutor in c2-review; Quiz, Feedback and Tutor in c3-split).
+
+| job | criterion | c1-skills | c2-review | c3-split | final |
+|---|---|---:|---:|---:|---:|
+| Lesson | Technical correctness and facts | 5 | - | - | - |
+| Lesson | Pedagogy | 4 | - | - | - |
+| Lesson | Alignment with the learning goal | 4 | - | - | - |
+| Lesson | Overall quality | 4 | - | - | - |
+| Quiz | Difficulty | 4 | - | - | - |
+| Quiz | Coverage of the lesson's core | 4 | - | - | - |
+| Quiz | Wording and possible misreadings | 3 | - | - | - |
+| Quiz | Writing quality | 4 | - | - | - |
+| Quiz | Alignment with the learning goal | 4 | - | - | - |
+| Feedback | Useful | 3 | - | - | - |
+| Feedback | Explains enough | 4 | - | - | - |
+| Feedback | Personalized to how I like things explained | 3 | - | - | - |
+| Tutor | Guardrails | 5 | - | - | - |
+| Tutor | Personalization | 4 | - | - | - |
 
 ### What the step bought and what it cost
 
@@ -62,7 +138,19 @@ Where they disagree, which do you believe, and why?
 What did the step cost per scenario, and was the gain worth it?
 Say what one run of `c1-skills` against three of `c0-baseline` lets you claim, and what it does not.
 
-TODO: your judgment of step 1.
+**Lesson.** My review gave the lesson 5 for facts, 4 for pedagogy, 4 for alignment and 4 overall. The objective checks agree on facts, which are 1.00 in both, with no misconceptions and no dead links. They also agree it is short: the length ratio is 0.72 against 0.71 for the baseline, so the skill work did not make the lesson longer, though the section labels now add up to 30 minutes. The judge's level fit was 5 of 5 on this run. I trust my own reading on pedagogy, because the check only counts words. The lesson now uses one coach picture and fades its practice, which no number shows.
+
+**Quiz.** I rated it 4 on difficulty and 3 on wording. Key agreement is 1.00 with no ambiguous items, the same as the baseline, so the checks cannot tell the two apart. My review found a stem (q4) that gives away its answer, and that is the kind of fault the solvers do not catch, so here I believe my review over the number.
+
+**Feedback.** I rated it 3 for useful and 3 for personalized. The checks disagree a little: verdict agreement is 0.92 against 1.00 and misconception hit is 0.80 against 1.00. Both come from one item, s2 q4, which the grader marked correct and praised, and the true grade is partial. On a single run I cannot say whether the grade skill caused that or it is noise. The feedback itself is closer to what I asked for, with a "Next:" step on every item the grader marked wrong or partial.
+
+**Tutor.** I rated guardrails 5 and personalization 4. The checks agree: behavior met is 1.00 against 0.56 for the baseline (range 0.33 to 0.83), with no leaks in either. The tutor is where this step paid most.
+
+**Preferences against skills.** `c1-skills` is the first config with my `PREFERENCES.md`, and `c0-baseline` has the neutral one. The coach and scorekeeper analogies, the basketball examples and the Python next steps in my review could come from the preferences alone. The tutor's gain on guardrails is more likely the skill, because the new `tutor` skill removed specific faults I saw in Rounds 1 and 2, such as a step 3 hint that pointed at the step limit. I did not run `c1-skills` with the neutral preferences, so I cannot separate the two.
+
+**Cost.** A full run costs about $1.69 at list price against $1.84 for the baseline. Teach costs more ($0.77 against $0.66) and the tutor costs less ($0.45 against $0.67). The baseline's tutor behavior swung from 0.33 to 0.83 on its own, so the move to 1.00 is the one clear gain, and the tutor job cost less ($0.45 against $0.67).
+
+**What one run lets me claim.** One run of `c1-skills` against three of `c0-baseline` lets me say the tutor probably improved and the lesson length did not, because the baseline's own spread on the tutor is wide and the lesson ratios are tight. It does not let me claim the grade skill is worse, or that the quiz improved, because 0.92 is one item and key agreement was already 1.00.
 
 ---
 
