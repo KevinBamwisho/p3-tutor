@@ -1,0 +1,54 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student, Priya, finishes laser cutter safety training and tells the assistant. On Friday she opens a new session and asks to book the cutter. A teammate says the assistant should simply remember Tuesday's chat. What must be true for the assistant to know her training status on Friday?",
+      "options": [
+        {"id": "a", "text": "The model keeps each student's earlier chats as long as the same account is used"},
+        {"id": "b", "text": "The context window is large enough to hold a whole week of conversation"},
+        {"id": "c", "text": "The program saved her status and loaded it into the context at session start"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The assistant's rules and tool list take 500 tokens and the student's question takes 30. The model makes two tool requests of 50 tokens each, and each tool result is 2,000 tokens. The model then writes its answer on a third call. Counting only input, how many tokens does the program send across all three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks about the drill press, and the assistant answers fluently from a page of the band saw manual. Which step of the system went wrong, in a few words?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks, \"Am I trained on the 3D printer, and what is the maximum bed temperature?\" The team wants the cheapest design that answers correctly across many visits. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Paste the whole manual and every student record into the rules at the start"},
+        {"id": "b", "text": "Save each retrieved manual page into the student's notes for the next visit"},
+        {"id": "c", "text": "Rely on the model's training for the manual and ask the student for their status"},
+        {"id": "d", "text": "Load the student's note at session start and retrieve the manual page on demand"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Retrieval returns two pages of a 120-page laser manual. The detail the student needs is on page 87, which was not returned. On what can the model base its answer?",
+      "options": [
+        {"id": "a", "text": "The two returned pages and page 87, which it fetches by itself"},
+        {"id": "b", "text": "The two returned pages and patterns from its training, since page 87 never reached the context"},
+        {"id": "c", "text": "The full manual, which stays available to it after the search step"}
+      ]
+    }
+  ]
+}

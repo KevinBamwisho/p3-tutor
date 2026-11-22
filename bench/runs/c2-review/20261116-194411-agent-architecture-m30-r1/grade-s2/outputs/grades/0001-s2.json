@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop of choosing an action, running it and feeding the result back is what makes a system an agent. A longer prompt or a bigger model still gives you one call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model only outputs a request naming the tool and its arguments. The program around it runs the tool."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'left to run longer, it will eventually fix the bug'. That is tempting, but this agent gets the same failing result every step and repeats the same edit, so more steps add nothing. It needs a stopping condition, such as a step limit, that ends the loop and reports back. Next: write one line of Python that stops a while loop after 10 passes."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus the final answer. But the reason says the model runs the tools itself. The program runs each tool; the model only asks for it, and each call ends with that request or the answer. Next: rewrite your explanation in one sentence, saying who runs check_calendar."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the result goes back in as the model's next input, and the model uses it to decide its next step. Your group-chat reply comparison fits."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but the model is given the whole tool description: the name, what the tool does and its parameters. A name alone can mislead, for example a tool called check_calendar that also checks room bookings. Next: write a two-line description for check_calendar(machine, date) that a model could choose it from."
+    }
+  ],
+  "summary": "You have the loop, what the model outputs for a tool call, and how to count calls. Work on who does what: the program runs tools and stops loops, the model only asks. Sketch the loop as a few lines, labelling each 'model' or 'program'."
+}

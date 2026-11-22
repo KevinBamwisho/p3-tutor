@@ -53,3 +53,30 @@ An example of a finished entry:
 - With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with)
 - Review: Behavior met went 0.50 (Round 1, without), 0.67 (Round 2, with), 1.00 (Round 3) and 1.00 in the full run, against a baseline mean of 0.56 (range 0.33 to 0.83), with no leaks. The Round 2 fix was needed because the first version protected an ungraded quiz even when I only asked for an analogy. It was the clearest gain of the step, for a lower cost, $0.45 for the tutor against $0.67.
 - Kept in final: yes
+
+### quiz-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Purpose: TODO
+- With and without: reviews/c2-review.md, Round 1 (without) and Round 2 (with)
+- Review: TODO
+- Kept in final: yes
+
+### grade-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Purpose: TODO
+- With and without: reviews/c2-review.md, Round 2 (without) and Round 3 (with)
+- Review: TODO
+- Kept in final: yes
+
+### lesson-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Purpose: TODO
+- With and without: reviews/c2-review.md, Round 3 (without) and Round 4 (with)
+- Review: TODO
+- Kept in final: no, because it fixed the length (0.72 to 0.93) but not the density, and it roughly doubled teach's cost ($1.58 against $0.77); c3 splits teach instead.

@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who steers",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate writes the booking part of the makerspace assistant as a Python script. Every time, it runs the same three steps in the same order: (1) a model call pulls the machine and date out of the student's message, (2) the script calls check_calendar, (3) a second model call writes the reply from the result. How should the team classify this design?",
+      "options": [
+        {"id": "a", "text": "An agent, because it calls a tool to get information from the booking system"},
+        {"id": "b", "text": "An agent, because a language model is called more than once in each request"},
+        {"id": "c", "text": "A workflow, because the code, not the model, sets which step runs next"},
+        {"id": "d", "text": "A workflow, because language models are only used in agents, not here"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A different design: after each tool result, a Python loop checks a rule list. If check_calendar returned \"busy\", the loop calls suggest_alternative_slot; otherwise it calls book_slot. The model's only job is to write the final message to the student. Is this a workflow or an agent, and who owns the control flow?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "You build a bot that posts a recap after every NBA game. For each finished game it must fetch the box score, ask a model to write a three-sentence recap, and post it to the team's channel. The steps never change, and the budget is small. Which design is the better choice?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the steps are known in advance and the model is not needed to choose them"},
+        {"id": "b", "text": "An agent, because it can adapt if a game has an unusual box score or an overtime"},
+        {"id": "c", "text": "An agent, because a model that picks its own tools writes better recaps"},
+        {"id": "d", "text": "A fixed workflow, because a workflow can run without any model call at all"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks the makerspace assistant: \"I want to build an enclosure with a 3D-printed base and a laser-cut lid. Which machines, trainings and open time slots do I need?\" Different projects need different machines, so one request may need two lookups and another ten. What is the best reason to let a model steer this request as an agent?",
+      "options": [
+        {"id": "a", "text": "An agent gives a more accurate answer than a workflow for every kind of request"},
+        {"id": "b", "text": "An agent uses fewer model calls, which keeps the cost per request lower"},
+        {"id": "c", "text": "An agent can use tools, and a workflow cannot call tools at all"},
+        {"id": "d", "text": "The number and order of lookups cannot be known in advance, so the model must pick each next step"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "At the design review a teammate proposes making the whole assistant one agent \"so it can handle anything.\" Name the main cost you would raise against doing that for the parts that follow a fixed sequence."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team lists four jobs for the makerspace assistant. Which one is the strongest candidate to build as a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Helping a student plan a multi-machine project from a loose description"},
+        {"id": "b", "text": "Booking a slot once the student confirms: check the calendar, write the booking, send the confirmation"},
+        {"id": "c", "text": "Answering a question that mixes a safety rule, a machine setting and a booking"},
+        {"id": "d", "text": "Working out why a student's laser-cut part keeps coming out burnt, trying fixes in turn"}
+      ]
+    }
+  ]
+}

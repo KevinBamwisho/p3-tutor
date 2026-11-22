@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 53664,
+  "stop_reason": "end_turn",
+  "session_id": "dc55f33c-0e74-48a1-ae81-acd0d6f7e7b5",
+  "total_cost_usd": 0.231474,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 3715,
+    "cache_read_input_tokens": 81904,
+    "output_tokens": 2218,
+    "output_tokens_details": {
+      "thinking_tokens": 167
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3715,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 122,
+        "cache_read_input_tokens": 41569,
+        "cache_creation_input_tokens": 2481,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2481
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 6973,
+      "cacheReadInputTokens": 252725,
+      "cacheCreationInputTokens": 36808,
+      "webSearchRequests": 0,
+      "costUSD": 0.231474,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1579,
+      "cacheCreationEphemeral5mInputTokens": 7203,
+      "cacheCreationEphemeral1hInputTokens": 29605,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwjone24-61efa825"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "3 of 6 correct.\n\nYou have the loop, what the model outputs for a tool call, and how to count calls. Work on who does what: the program runs tools and stops loops, and the model only asks. Your answer to q4 had the right count but said the model runs the tools itself.\n\nNext step: rewrite your q4 explanation in one sentence, saying who runs `check_calendar`.",
+  "ttft_ms": 3214,
+  "type": "result",
+  "duration_ms": 15226,
+  "uuid": "0773931c-0744-4049-9819-b1bc708320fe",
+  "ttft_stream_ms": 1809,
+  "time_to_request_ms": 41,
+  "first_content_frame_ms": 1809,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

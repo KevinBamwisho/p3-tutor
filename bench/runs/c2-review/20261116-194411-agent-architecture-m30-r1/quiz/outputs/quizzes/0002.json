@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who steers",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate writes the booking part of the makerspace assistant as a Python script with three lines: extract = ask_model(student_message); slots = check_calendar(extract); reply = ask_model(slots). Each request runs through it. How should the team classify this design?",
+      "options": [
+        {"id": "a", "text": "An agent, because it calls a tool to get information from the booking system"},
+        {"id": "b", "text": "An agent, because a language model is called more than once per request"},
+        {"id": "c", "text": "A workflow, because the code, not the model, sets which step runs next"},
+        {"id": "d", "text": "A workflow, because it is simple, and agents need many more than three steps"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Another design gives a model the goal \"book this student a slot\" and three tools: check_calendar, suggest_alternative_slot and book_slot. The program only runs whichever tool the model names, returns the result, and repeats until the model says it is done. Is this a workflow or an agent, and who owns the control flow?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "You build a bot that posts a recap after every NBA game. For each finished game it fetches the box score, asks a model to write a three-sentence recap, and posts it to the team's channel. The budget is small. Which design is the better choice?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the steps are known in advance and the model is not needed to choose them"},
+        {"id": "b", "text": "An agent, because it can adapt if a game has an unusual box score or an overtime"},
+        {"id": "c", "text": "An agent, because a model that picks its own tools writes better recaps"},
+        {"id": "d", "text": "An agent, because anything that calls a model to write text counts as an agent"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks the makerspace assistant: \"I want to build an enclosure with a 3D-printed base and a laser-cut lid. Which machines, trainings and open time slots do I need?\" Different projects need different machines and trainings. What is the best reason to let a model steer this request as an agent?",
+      "options": [
+        {"id": "a", "text": "An agent is usually more accurate than a workflow, so it suits any complex request"},
+        {"id": "b", "text": "An agent usually needs fewer model calls, which keeps the cost per request lower"},
+        {"id": "c", "text": "An agent can call tools, which a workflow cannot do at all"},
+        {"id": "d", "text": "Which lookup comes next depends on earlier results, so the model must choose each step"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "At the design review a teammate proposes making the booking confirmation step (check the calendar, write the booking, send the confirmation) an agent \"so it can handle anything.\" Name one cost of that choice compared with a fixed workflow."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team lists four jobs for the makerspace assistant. Which one is the strongest candidate to build as a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Helping a student plan a multi-machine project from a loose description"},
+        {"id": "b", "text": "Booking a slot once the student confirms: check the calendar, write the booking, send the confirmation"},
+        {"id": "c", "text": "Answering a question that mixes a safety rule, a machine setting and a booking"},
+        {"id": "d", "text": "Working out why a student's laser-cut part keeps coming out burnt, trying different settings and checking each result"}
+      ]
+    }
+  ]
+}

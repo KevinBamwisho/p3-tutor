@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A new session starts with an empty context, so Friday's assistant knows only what the program puts in it. The status must have been saved outside the context window and loaded back. A model that keeps chats by itself (a) is the belief that memory is automatic, and a bigger window (b) does not carry anything over between sessions.",
+      "distractors": {"a": "M3", "b": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": 7740,
+      "tolerance": 0,
+      "rationale": "Each call re-sends everything so far. Call 1 input: 500 + 30 = 530. Call 2: 530 + 50 + 2,000 = 2,580. Call 3: 2,580 + 50 + 2,000 = 4,630. Total: 530 + 2,580 + 4,630 = 7,740. An answer of 4,630 counts each piece of text once, which forgets that the whole context is re-sent on every call."
+    },
+    {
+      "id": "q3",
+      "answer": "the retrieval step",
+      "accepted": ["retrieval", "the search", "the search step", "retrieval step", "the retrieval", "the search returned the wrong page", "retrieval returned the wrong page"],
+      "rationale": "The model answers from the pages it is handed. If it was given the band saw page, the search that picked the page failed, and the model wrote a fluent answer from the wrong page. Blaming the model for reading the whole manual and choosing badly shows M8."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Training status must survive between visits, so it is a saved note loaded at session start. The manual is large and mostly irrelevant to any one question, so only the needed page is retrieved. Pasting everything (a) re-pays for it on every call and degrades recall, which is M7. Saving retrieved pages into notes (b) bloats every later context. The model's training holds no knowledge of this makerspace's manual (c).",
+      "distractors": {"a": "M7", "c": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "The model sees only the question and what was put in the context. Page 87 never reached it, so it can only use the two pages and its training, and it may answer fluently but wrongly. The model cannot fetch pages by itself (a) or reach the whole manual after the search step (c); both are M8.",
+      "distractors": {"a": "M8", "c": "M8"}
+    }
+  ]
+}

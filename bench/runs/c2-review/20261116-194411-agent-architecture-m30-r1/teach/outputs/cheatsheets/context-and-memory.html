@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: where does this information live?</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; --code-bg:#f3efe6;
+            --serif: Charter, Cambria, Georgia, serif; --sans: system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; --code-bg:#23211e; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--serif); line-height:1.5; }
+    main { max-width:44rem; margin:0 auto; padding:2rem 1.25rem; }
+    h1 { font-size:1.6rem; margin:0 0 .5rem; }
+    h2 { font-size:1.1rem; margin:1.5rem 0 .4rem; }
+    table { width:100%; border-collapse:collapse; font-family:var(--sans); font-size:.88rem; }
+    th, td { text-align:left; vertical-align:top; padding:.4rem .5rem; border-bottom:1px solid var(--rule); }
+    th { font-size:.75rem; text-transform:uppercase; color:var(--muted); }
+    code { font-family:ui-monospace, Consolas, monospace; background:var(--code-bg); padding:.1em .3em; border-radius:4px; font-size:.85em; }
+    a { color:var(--accent); }
+    @media print { :root { --bg:#fff; --text:#000; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Where does this information live?</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1: context and memory</a>. The model sees only the context window, rebuilt on every call.</p>
+
+  <table>
+    <tr><th>Place</th><th>Use it for</th><th>Example (makerspace)</th></tr>
+    <tr><td>Always in context</td><td>Small, needed on every call, same for everyone</td><td>Rules, tool descriptions, booking rules</td></tr>
+    <tr><td>Saved note, loaded at session start</td><td>True past this session, short, no tool can recompute it</td><td>A student's training status</td></tr>
+    <tr><td>Retrieval</td><td>A large store where one question needs a few pieces</td><td>The page of the laser manual with the acrylic limit</td></tr>
+    <tr><td>Tool call, kept for this request only</td><td>Changes often, a tool already knows it</td><td>Saturday's calendar</td></tr>
+  </table>
+
+  <h2>Two tests before saving a note</h2>
+  <ol>
+    <li>Will it still be true next session?</li>
+    <li>Can a tool tell us again? If yes, do not save it.</li>
+  </ol>
+
+  <h2>Cost rule</h2>
+  <p>Each call re-sends everything so far. Add up the whole context at every call, not the new text once. Check with:</p>
+  <p><code>billed += context; context += request + result</code></p>
+
+  <h2>Warnings</h2>
+  <ul>
+    <li>A bigger window is a ceiling, not a target: more text costs more and recall gets worse.</li>
+    <li>The model keeps nothing between calls. Memory is notes the program saves and loads.</li>
+    <li>Retrieval happens outside the model. A wrong page gives a fluent wrong answer.</li>
+  </ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Control flow belongs to whoever decides the next step. Here the script fixes the order, and the model only does language work inside steps, so it is a workflow. Using a tool or calling a model several times does not make a system an agent.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M11"}
+    },
+    {
+      "id": "q2",
+      "answer": "An agent: the model owns the control flow, choosing each next step.",
+      "accepted": [
+        "agent, the model decides the next step",
+        "agent; the model owns the control flow",
+        "An agent, because the model chooses which tool to call next",
+        "agent, the model steers"
+      ],
+      "rationale": "The model decides which tool runs next and when to stop, so the model owns the control flow and it is an agent. Calling it a workflow because a program runs the tools confuses who executes a step with who chooses it; the program only carries out the model's choices."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The steps are fixed and known, so nothing needs a model to choose them; a workflow is cheaper, faster and more predictable, and the model is still used for the recap. An agent's flexibility has no work to do here and adds cost.",
+      "distractors": {"b": "M8", "c": "M8", "d": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Agents earn their cost when the next step depends on earlier results and cannot be fixed in advance, so the model has to choose each step. Agents are not reliably more accurate (a), usually cost more model calls (b), and workflows can call tools too (c).",
+      "distractors": {"a": "M8", "b": "M10", "c": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": "Higher cost per request (more model calls to choose steps that code could fix).",
+      "accepted": [
+        "higher cost",
+        "more model calls",
+        "slower",
+        "higher latency",
+        "less predictable",
+        "less reliable",
+        "more cost and latency",
+        "it costs more per request",
+        "less predictable behaviour"
+      ],
+      "rationale": "An agent spends model calls choosing steps that are already known, which raises cost and latency and makes behaviour less predictable. Answers about flexibility name a benefit, not a cost (M8)."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Booking after confirmation follows the same known steps every time, so code can own the order. The other three have an unpredictable number or order of steps, so the model needs to steer them.",
+      "distractors": {"a": "M8", "c": "M8", "d": "M8"}
+    }
+  ]
+}

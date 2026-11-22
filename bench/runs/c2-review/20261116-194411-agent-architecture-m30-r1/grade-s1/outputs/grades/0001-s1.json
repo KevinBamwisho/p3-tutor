@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop of choose an action, run it, feed the result back is what makes a system an agent. A longer prompt or bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'a', which has the model opening the booking system itself. A model only writes text, so at this point it outputs a request naming check_calendar with the machine and date as arguments, and the program around it runs the tool. Next step: write the one-line request the model would output for 'Is the 3D printer free on Monday?'"
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the agent repeats itself with the same failing result, so it needs a stopping condition. A step limit ends the loop and hands the problem back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, as if the model runs the three tools itself inside one call. The program runs the tools; the model is called again each time a result comes back. That is one call per input it receives: the question, then three tool results, so 4 calls. Next step: list the inputs the model gets in your own trace of the laser cutter question, and count them."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the 'what': the result goes back to the model, into its next input. The 'why' is missing: the model needs it to decide its next step or write the final answer. Next step: add a 'so that...' clause to your sentence."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right that the model gets a list of tools with names and descriptions and picks the one that fits. But the model does not remember past sessions on its own: each call starts fresh with only what the program sends it. Next step: write what the program would have to include in the input for the model to 'remember' an earlier choice."
+    }
+  ],
+  "summary": "You have the loop, the need for a step limit, and tool choice from descriptions. Work on what the model actually has in each call: only what the program hands it, with no hidden memory and no direct reach into tools. First, sketch one request as two columns: model output, program action."
+}

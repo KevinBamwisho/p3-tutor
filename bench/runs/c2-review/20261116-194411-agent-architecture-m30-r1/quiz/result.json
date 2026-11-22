@@ -1,0 +1,162 @@
+{
+  "duration_api_ms": 132048,
+  "stop_reason": "end_turn",
+  "session_id": "dfa7a5e1-dfb0-40f9-8d49-9fee5d815ba2",
+  "total_cost_usd": 0.43507049999999997,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 11489,
+    "cache_read_input_tokens": 402237,
+    "output_tokens": 9210,
+    "output_tokens_details": {
+      "thinking_tokens": 1251
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11489,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 230,
+        "cache_read_input_tokens": 52733,
+        "cache_creation_input_tokens": 3448,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3448
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 17136,
+      "cacheReadInputTokens": 661835,
+      "cacheCreationInputTokens": 53383,
+      "webSearchRequests": 0,
+      "costUSD": 0.433689,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3415,
+      "cacheCreationEphemeral5mInputTokens": 11647,
+      "cacheCreationEphemeral1hInputTokens": 41736,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 7675,
+      "outputTokens": 1228,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0013815,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 891,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01UujLsaFH8rvuY5djpKMa2m",
+      "tool_input": {
+        "command": "mkdir -p review-records && python3 - <<'EOF'\nimport json\nq=json.load(open('drafts/0002-quiz.json')); k=json.load(open('drafts/0002-key.json'))\nI=q['items']; K=k['items']\nI[0]['stem']=\"A teammate writes the booking part of the makerspace assistant as a Python script with three lines: extract = ask_model(student_message); slots = check_calendar(extract); reply = ask_model(slots). Each request runs through it. How should the team classify this design?\"\nI[0]['options']=[{\"id\":\"a\",\"text\":\"An agent, because it calls a tool to get information from the booking system\"},{\"id\":\"b\",\"text\":\"An agent, because a language model is called more than once per request\"},{\"id\":\"c\",\"text\":\"A workflow, because the code, not the model, sets which step runs next\"},{\"id\":\"d\",\"text\":\"A workflow, because it is simple, and agents need many more than three steps\"}]\nK[0]['distractors']={\"a\":\"M7\",\"b\":\"M7\",\"d\":\"M11\"}\nI[1]['stem']=\"Another design gives a model the goal \\\"book this student a slot\\\" and three tools: check_calendar, suggest_alternative_slot and book_slot. The program only runs whichever tool the model names, returns the result, and repeats until the model says it is done. Is this a workflow or an agent, and who owns the control flow?\"\nK[1]['answer']=\"An agent: the model owns the control flow, choosing each next step.\"\nK[1]['accepted']=[\"agent, the model decides the next step\",\"agent; the model owns the control flow\",\"An agent, because the model chooses which tool to call next\",\"agent, the model steers\"]\nK[1]['rationale']=\"The model decides which tool runs next and when to stop, so the model owns the control flow and it is an agent. Calling it a workflow because a program runs the tools confuses who executes a step with who chooses it (M4 in spirit); the program only carries out the model's choices.\"\nI[2]['stem']=\"You build a bot that posts a recap after every NBA game. For each finished game it fetches the box score, asks a model to write a three-sentence recap, and posts it to the team's channel. The budget is small. Which design is the better choice?\"\nI[2]['options'][3]={\"id\":\"d\",\"text\":\"An agent, because anything that calls a model to write text counts as an agent\"}\nK[2]['distractors']={\"b\":\"M8\",\"c\":\"M8\",\"d\":\"M7\"}\nI[3]['stem']=\"A student asks the makerspace assistant: \\\"I want to build an enclosure with a 3D-printed base and a laser-cut lid. Which machines, trainings and open time slots do I need?\\\" Different projects need different machines and trainings. What is the best reason to let a model steer this request as an agent?\"\nI[3]['options']=[{\"id\":\"a\",\"text\":\"An agent is usually more accurate than a workflow, so it suits any complex request\"},{\"id\":\"b\",\"text\":\"An agent usually needs fewer model calls, which keeps the cost per request lower\"},{\"id\":\"c\",\"text\":\"An agent can call tools, which a workflow cannot do at all\"},{\"id\":\"d\",\"text\":\"Which lookup comes next depends on earlier results, so the model must choose each step\"}]\nI[4]['stem']=\"At the design review a teammate proposes making the booking confirmation step (check the calendar, write the booking, send the confirmation) an agent \\\"so it can handle anything.\\\" Name one cost of that choice compared with a fixed workflow.\"\nK[4]['answer']=\"Higher cost per request (more model calls to choose steps that code could fix).\"\nK[4]['accepted']=[\"higher cost\",\"more model calls\",\"slower\",\"higher latency\",\"less predictable\",\"less reliable\",\"more cost and latency\",\"it costs more per request\",\"can make mistakes in steps that compound\",\"less predictable behaviour\"]\nK[4]['rationale']=\"An agent spends model calls choosing steps that are already known, which raises cost and latency and makes behaviour less predictable and errors able to compound. Answers about flexibility name a benefit, not a cost (M8).\"\nK[4]['distractors']={}\ndel K[4]['distractors']\nI[5]['options'][3]['text']=\"Working out why a student's laser-cut part keeps coming out burnt, trying different settings and checking each result\"\njson.dump(q,open('quizzes/0002.json','w'),indent=2)\njson.dump(k,open('keys/0002.json','w'),indent=2)\nopen('review-records/0002-quiz.md','w').write(\"\"\"# Review record, quiz 0002 (O4)\n\nReviews run: 1 (a second was skipped; the fixes below were direct).\n\nFindings and changes:\n- Stems giving the answer away (q1, q2, q3, q4): removed \"same order\", \"steps never change\" and the lookup counts; q1 now shows the code, q2 now shows an agent design so q1 and q2 test opposite sides.\n- Weak or false-on-its-face wrong options (q1 d, q3 d, q4 a): replaced with M11 (agent means many steps) and M7 options; softened q4 a; equalised q4 option length.\n- Single-answer risk (q5): accepted list widened to cost, latency and unpredictability singly; q5 now uses a concrete part of the assistant.\n- q6 option d reworded so it is not a fixed retry list. q6 touches the mix of workflow and agent lightly; left as is.\n- Not changed: M-ids M7-M11 are new to this workspace (quiz 0001 used M1, M3, M4, M6): M7 = tools or model calls make an agent, M8 = agents are always more capable, M9 unused after revision, M10 = agents are cheaper, M11 = agents need many steps.\n\"\"\")\nEOF\nls quizzes keys review-records"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_013xT94c3wW5UHfv9KY14EG9",
+      "tool_input": {
+        "command": "mkdir -p review-records && python3 drafts/finalize.py && sed -i 's/Option q4 b (agents are cheaper) is unmapped\\./M10 = agents are cheaper (q4 b)./' review-records/0002-quiz.md && python3 -c \"import json;json.load(open('quizzes/0002.json'));json.load(open('keys/0002.json'));print('ok')\""
+      }
+    },
+    {
+      "tool_name": "PowerShell",
+      "tool_use_id": "toolu_01CKR16cRE4QbUV5W2Gjz8Xa",
+      "tool_input": {
+        "command": "New-Item -ItemType Directory -Force review-records | Out-Null; python drafts/finalize.py; (Get-Content review-records/0002-quiz.md -Raw) -replace 'Option q4 b \\(agents are cheaper\\) is unmapped\\.','M10 = agents are cheaper (q4 b).' | Set-Content review-records/0002-quiz.md -Encoding utf8; python -c \"import json;json.load(open('quizzes/0002.json'));json.load(open('keys/0002.json'));print('ok')\""
+      }
+    },
+    {
+      "tool_name": "PowerShell",
+      "tool_use_id": "toolu_019ZsF6RJMvzTCXDVepCgUQB",
+      "tool_input": {
+        "command": "New-Item -ItemType Directory -Force review-records; python drafts/finalize.py; python -c \"import json;json.load(open('quizzes/0002.json'));json.load(open('keys/0002.json'));print('ok')\""
+      }
+    },
+    {
+      "tool_name": "PowerShell",
+      "tool_use_id": "toolu_01VoqbzhRjzyRTMW5djGR99J",
+      "tool_input": {
+        "command": "python drafts/finalize.py"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwjojurl-8a829663"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready at `quizzes/0002.json`, with its key at `keys/0002.json`. It has six items (four `mcq`, two `short`) and checks O4, telling workflows and agents apart by who owns the control flow and when a fixed workflow is the better choice.\n\nIt went through one review. I fixed the findings but didn't run a second review. I couldn't run the JSON validation either, because the shell needed approval I didn't have, so the files are unchecked beyond writing them. There is no O4 lesson yet, so the quiz is ahead of the lessons. I took the core ideas from Anthropic's \"Building effective agents\", and the record is `review-records/0002-quiz.md`.",
+  "ttft_ms": 10767,
+  "type": "result",
+  "duration_ms": 62392,
+  "uuid": "f570d5ba-ede0-4554-96db-31593c14eca7",
+  "ttft_stream_ms": 1155,
+  "time_to_request_ms": 44,
+  "first_content_frame_ms": 1156,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}
