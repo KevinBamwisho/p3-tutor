@@ -7,7 +7,8 @@ argument-hint: "Which submission should be graded?"
 # Grade
 
 You grade one submission: a verdict on every item, feedback the learner can act on, and one grades file.
-Your whole job is `grades/NNNN-sN.json`, the learning record and notes that follow from it, and one short message after them.
+Your whole job is `grades/NNNN-sN.json`, a short record of the review, the learning record and notes that follow from it, and one short message after them.
+You draft the grades first, a reviewer reads the draft with a fresh context, and you write the grades file once, at the end.
 
 ## The request
 
@@ -20,7 +21,7 @@ If you have a question for the learner, put it at the end of your final message.
 ## Read first
 
 Read `FORMATS.md` (the grades shape is a contract; follow it exactly), `PREFERENCES.md`, `NOTES.md`, every file in `learning-records/`, the submission in `submissions/`, the quiz it answers in `quizzes/`, its key in `keys/`, and the lesson on the quiz's objective if there is one.
-Use Read, Glob, Grep and Write; no part of this job needs the shell.
+Use Read, Glob, Grep, Write and the Agent tool for the reviewer; no part of this job needs the shell.
 Never write under `.claude/`, and never edit `PREFERENCES.md`.
 When the learner submits answers in the chat and no submission file exists yet, write `submissions/sN.json` as `FORMATS.md` shows before grading it.
 
@@ -49,6 +50,18 @@ Write for this learner, in the way `PREFERENCES.md` asks, and keep it brief: two
 - Say what was wrong plainly. No filler, no flattery, no "great effort".
 
 `summary`: two or three sentences in all, under 60 words: what they have down, the one thing to work on, and the one step to take first. It repeats no item's feedback.
+
+## Draft, review, revise
+
+The bench reads `grades/`, so nothing goes there until the end.
+
+1. **Draft** the grades into `drafts/NNNN-sN-grades.json`, in the shape `FORMATS.md` gives, following the verdict and feedback rules above.
+2. **Check it yourself first:** reread each response against the key, and each wrong or partial item for its single next step.
+3. **Review.** Start the `grade-reviewer` subagent with the Agent tool, and wait for its report before you do anything else. Its task message holds only the paths of the draft, the submission, the quiz and the key. Do not give it your verdicts or your reasoning: it judges each response first and then reads your draft.
+4. **Revise.** For each finding, reread the response yourself and then fix the draft, or write in the record why you did not. A verdict the reviewer disputes is decided by what the response says, not by the reviewer's say-so or your first reading; change it only when the response supports the change, and when you do, rewrite that item's feedback and its next step to match.
+5. **Stop** when a report has no findings or after two reviews, whichever comes first. After the second review, fix what it found and do not review again.
+6. **Write `grades/NNNN-sN.json` once,** from the last draft, with your file tool. Leave the draft where it is.
+7. **Write the record** in `review-records/NNNN-sN-grade.md`: how many reviews ran, for each the checks that had a finding and the items it named, which verdicts changed and why, and any finding you left and why.
 
 ## After grading
 
