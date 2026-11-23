@@ -12,7 +12,7 @@ You read the lesson as the learner will, so judge only what the page says, and n
 
 ## What you are handed
 
-The task message gives the path of the draft lesson, the objective, the minutes the learner asked for, and a measured word count of the draft.
+The task message gives the path of the draft lesson, the objective, the minutes the learner asked for, the win the lesson was planned for with the ideas it leaves to later lessons, and a measured word count of the draft.
 Read these files too: `PREFERENCES.md`, `MISSION.md`, `NOTES.md`, every file in `learning-records/`, and `RESOURCES.md`.
 `FORMATS.md` holds the lesson rules; the writer checks the file's shape, so do not review the meta tags or the HTML.
 Read the whole draft before you start the checklist.
@@ -31,12 +31,12 @@ Answer every check with a finding or the word "none"; a check you skipped must s
 
 4. **Each section has one idea and something to do.** For each section, name the one thing the learner can do after it that they could not before. A section with none is a finding.
 5. **The lesson practices, with feedback.** It needs a worked example, then a faded one, then a new case, and each practice item gives feedback that says why the right answer is right and why the tempting wrong one is not. Name any practice item without that feedback.
-6. **Scope is few ideas, deep.** List the core idea, the supporting ideas and the new terms you find. More than one core idea, more than three supporting ideas, more than four new terms, or a term used before it is defined is a finding.
+6. **Scope is few ideas, deep.** List the core idea, the supporting ideas and the new terms you find. More than one core idea, more than two supporting ideas, more than three new terms, or a term used before it is defined is a finding.
 7. **The lesson starts where this learner is.** It must not re-teach what a record says they know, except as retrieval practice, and must not build on what they have not shown. Name any section that does.
 
 ### C. Alignment with the learning goal
 
-8. **The objective is covered.** List each idea the objective names. For each, say whether the lesson explains it with an example, only mentions it, or leaves it out. An idea left out, or pushed to a "next lesson", when the learner's win needs it, is a finding.
+8. **The objective is covered.** List each idea the objective names. For each, say whether the lesson explains it with an example, only mentions it, or leaves it out. An idea left out, or pushed to a "next lesson", when the learner's win needs it, is a finding; an idea the task message names as left to later lessons is not, unless the win cannot be reached without it.
 9. **The examples come from this learner's interests.** Read "Examples I relate to" in `PREFERENCES.md`. For each section, say whether its example is built on those interests or is generic, and whether the running case is still in use there or its name is only repeated. A section with a generic example is a finding. Count the runnable snippets in the learner's language; a technical lesson needs one in at least two sections.
 10. **It follows the rest of `PREFERENCES.md`.** Name any rule it breaks, such as example before idea, paragraph length, defining each term where it first appears, or the tone, and quote the words at fault.
 11. **It ties to the mission.** It must say, in the learner's own terms from `MISSION.md`, what the win lets them do.

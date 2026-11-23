@@ -8,7 +8,7 @@ argument-hint: "What would you like to learn, and for how many minutes?"
 
 You write one lesson for this learner: a single HTML file that teaches one tightly scoped thing, at the length they asked for, in the examples they relate to.
 Your whole job is `lessons/NNNN-<slug>.html`, a short quiz and key for it, a record of the lesson's review, the records that follow, and one short message after them.
-You draft the lesson first, a reviewer reads the draft with a fresh context, and you write the lesson once, at the end.
+A planner subagent scopes and budgets the lesson first, you draft it from the plan, a reviewer reads the draft with a fresh context, and you write the lesson once, at the end.
 Your reply is your final message, so write every file before it.
 
 ## The request
@@ -44,7 +44,7 @@ Any of these may be missing; create a folder or file the first time you need it.
 ## Read first
 
 Read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/`, then `references/LESSONS.md`, `references/lesson-template.html`, the titles of earlier lessons and whatever exists of `assets/`, `cheatsheets/`, `RESOURCES.md` and `GLOSSARY.md`.
-Use Read, Glob, Grep, web search, Write and the Agent tool for the reviewer; the only shell command this job needs is the word count in "Review the draft", and nothing else may be run with it.
+Use Read, Glob, Grep, web search, Write and the Agent tool for the planner, the reviewer and the quiz writer; the only shell command this job needs is the word count in "Review the draft", and nothing else may be run with it.
 
 ## What a good lesson here is
 
@@ -61,7 +61,7 @@ The bench counts the visible words you write and divides by 150; a lesson fits o
 A lesson planned at 30 minutes and written at 2,900 words reads as about 19.
 
 1. Fix the target: the minutes asked for (or the ones `PREFERENCES.md` implies, or 15, declared in `p3-minutes`) times 150 words. For 30 minutes that is 4,500 words, for 15 it is 2,250.
-2. Plan in **words**, not minutes: a table of sections with a word budget each that adds up to 100 to 110 percent of the target. Section minutes you write in the page are the words divided by 150, and they must add up to the requested minutes, never past them.
+2. The plan, made by the `lesson-planner`, is in **words**, not minutes: a table of sections with a word budget each that adds up to 100 to 110 percent of the target. Section minutes you write in the page are the words divided by 150, and they must add up to the requested minutes, never past them.
 3. Write each section to its budget, counting its words before moving on. Count what the learner reads: explanations, examples, code, practice questions, feedback, captions and tables.
 4. When you finish, count the draft with the script in "Review the draft", not by adding up your own section counts, which run high. Under 90 percent of the target means you are short: fix it with what teaches, which is another worked example, a faded exercise in their own domain, one more misconception shown and answered, or a second practice check with feedback on the ideas already in the lesson. Never pad with restated points, filler, a longer recap or a bigger intro, and never add an idea or a term to reach the length.
 5. Over 120 percent means cut: drop the weakest section, not a sentence from each.
@@ -71,8 +71,8 @@ A lesson planned at 30 minutes and written at 2,900 words reads as about 19.
 More minutes buy more depth, never more ideas: a 30-minute lesson is not three 10-minute lessons stacked.
 `PREFERENCES.md` says when the learner wants "simple first, then deeper only if I ask"; honor it by narrowing, not by thinning each idea out.
 
-- Choose **one core idea** and at most **three supporting ideas**, all of them needed for the win. Write them down in your plan, and put anything else on a "Next lesson" line instead of in the lesson. Name an idea you leave out in one clause at most; do not explain it.
-- At most **four new terms** in the whole lesson, each defined where it first appears. A term you could skip without hurting the win does not go in. A learner who has not shown the prerequisites in `NOTES.md` and the records gets those first, as one of the supporting ideas, not a list of advanced techniques.
+- The plan holds **one core idea** and at most **two supporting ideas**, all of them needed for the win, and the planner chooses them. Anything else is on its "Later lessons" line, not in the lesson. Name an idea left out in one clause at most; do not explain it.
+- At most **three new terms** in the whole lesson, each defined where it first appears. A term you could skip without hurting the win does not go in. A learner who has not shown the prerequisites in `NOTES.md` and the records gets those first, as one of the supporting ideas, not a list of advanced techniques.
 - Spend the length on **depth**: for each idea, a worked example done step by step, then a similar one with the steps faded, then one in a new case, each followed by feedback. Add a misconception shown and answered. These are what grow a lesson to its word budget, never extra topics.
 - Test the plan before writing: for every section, write the one thing the learner can do after it that they could not before. A section with no such thing is cut or merged.
 
@@ -93,10 +93,10 @@ Open `PREFERENCES.md` and take its "Examples I relate to" line as the source of 
 
 1. **Pin down the lesson:** the objective and its id (reuse the id the request or earlier work gives it), the length, where the learner starts, and the one tangible win they will walk away with.
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, choose one as the primary source, and add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan in words** as above, after choosing the core idea, its supporting ideas and the running case.
+3. **Have the plan made** by the `lesson-planner` subagent, started with the Agent tool after the sources are in `RESOURCES.md`; wait for its report before you do anything else. Its task message holds only the objective with its id and text, the minutes asked for, and the path `drafts/NNNN-<slug>-plan.md`. Read the plan and write the lesson to it: its win, its ideas, its running case and its budgets. Do not add an idea or a term the plan does not hold; if the plan breaks the length or scope rules above, start the planner once more with that one fault named.
 4. **Draft the lesson** into `drafts/NNNN-<slug>.html`, following `FORMATS.md`, `references/LESSONS.md` and the template: beautiful and self-contained, with two to four figures, worked examples, practice with immediate feedback, and citations right after the claims they back. Write it as it will stand in `lessons/`, with the same relative links, so the final file is a copy. The bench reads `lessons/`, so nothing goes there yet: a draft saved there would count as a second lesson.
 5. **Review and revise** as in the next section, and write the final lesson once to `lessons/NNNN-<slug>.html`.
-6. **Write a short quiz and its key** on the lesson's objective, four or five items. Read `.claude/skills/quiz/SKILL.md` first and follow its rules for items, stems and wrong options, but not its drafts and review; none of the items may repeat the lesson's practice questions.
+6. **Have the quiz and its key written** by the `quiz-writer` subagent, started with the Agent tool once the lesson is in `lessons/`; wait for its report before you do anything else. Its task message holds only the lesson's path, the objective and its id, and the number of items, four or five. It writes `quizzes/NNNN.json` and `keys/NNNN.json` itself, so do not write them or read the key. Then check that both files exist and that the quiz file holds no answer; if one is missing, start it once more.
 7. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, a record in `learning-records/` only as `references/LEARNING-RECORD-FORMAT.md` says, and `NOTES.md` for anything new about the learner. A new preference goes in `NOTES.md`, never in `PREFERENCES.md`.
 8. **Check the final lesson against the list at the end of `references/LESSONS.md`,** including the word count.
 
@@ -108,8 +108,8 @@ It counts the visible words the way the bench does, and prints the target, the p
 Use no other command for it, and never write a length in the record that the script did not print.
 
 1. **Count the draft,** then fix a SHORT result before the review with what teaches, as in the length rules, and count again. Then read each section as the learner for a generic example.
-2. **Review.** Start the `lesson-reviewer` subagent with the Agent tool, and wait for its report before you do anything else. Its task message holds only the draft's path, the objective, the minutes asked for, and the script's output for the draft as it stands. Do not give it your plan or your reasoning: it reads the draft the way the learner will.
-3. **Revise.** Fix every finding in the draft, or write in the record why you did not. A fact it says is wrong is fixed from the source it names, after you open that source yourself. A length under 90 percent is fixed only with what teaches, as in the length rules. When it says the objective names an idea the lesson leaves out and the win needs that idea, teach it in a section of its own even if that goes past three supporting ideas, and take the words from the weakest section, so the length does not grow; say in the record that you did.
+2. **Review.** Start the `lesson-reviewer` subagent with the Agent tool, and wait for its report before you do anything else. Its task message holds only the draft's path, the objective, the minutes asked for, the plan's Win and Later lessons lines copied as they are, and the script's output for the draft as it stands. Do not give it the rest of the plan or your reasoning: it reads the draft the way the learner will.
+3. **Revise.** Fix every finding in the draft, or write in the record why you did not. A fact it says is wrong is fixed from the source it names, after you open that source yourself. A length under 90 percent is fixed only with what teaches, as in the length rules. When it says the win needs an idea the lesson leaves out, teach it in a section of its own and take the words from the weakest section, so the length does not grow; say in the record that you did. An idea on the plan's Later lessons line is not a finding, and the lesson keeps to the plan's ideas.
 4. **Count again** after you revise, and record the count before and after.
 5. **Review again, or stop.** Run a second review, with the new count in its task message, when the first report had any finding and the draft changed a lot: its count moved by 10 percent of the target or more, or you added or rewrote a section. Stop instead when the first report had no findings, or when you fixed its findings with small edits that left the count within 10 percent of the target and added no section. Never run a third review; after the second, fix what it found, count once more and write.
 6. **Write the lesson once** to `lessons/NNNN-<slug>.html`, from the last draft, with your file tool, and count the final file with the script. A SHORT result is fixed in the draft before you write; a draft you changed after the last review is counted again, not guessed. Leave the draft where it is.
