@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; --code-bg:#f3efe6; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; --code-bg:#23211e; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family: Charter, Georgia, serif; line-height:1.5; }
+    main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.6rem; }
+    table { width:100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+    th { font-family: system-ui, sans-serif; font-size:0.78rem; text-transform:uppercase; color:var(--muted); }
+    code { font-family: ui-monospace, Consolas, monospace; background:var(--code-bg); padding:0.1em 0.3em; border-radius:4px; }
+    a { color: var(--accent); }
+    @media print { :root { --bg:#fff; --text:#000; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0003-context-and-memory-in-an-agent.html">lesson 3</a>. The model keeps nothing between calls; the program rebuilds the window every time.</p>
+  <table>
+    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Context</td><td>All the text sent to the model on one call.</td></tr>
+      <tr><td>Context window</td><td>The size limit on that text, counted in tokens.</td></tr>
+      <tr><td>Token</td><td>A piece of text the model reads: roughly a short word or word fragment.</td></tr>
+      <tr><td>Session</td><td>One visit, from opening the chat to closing it.</td></tr>
+      <tr><td>Retrieval</td><td>Fetch the relevant piece of a large store and put it in the window.</td></tr>
+      <tr><td>Notes</td><td>Short facts saved outside the window and loaded into a later one.</td></tr>
+    </tbody>
+  </table>
+  <h2>Where does a piece of information go?</h2>
+  <table>
+    <thead><tr><th>Information</th><th>Where</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Small, needed for this call</td><td>The window</td><td>Cheap to carry; the model sees only the window.</td></tr>
+      <tr><td>Big, needed in part</td><td>Retrieve one piece</td><td>Everything in the window is billed on every call.</td></tr>
+      <tr><td>Small, needed on later visits</td><td>A note</td><td>A new session starts empty; the program must save and reload it.</td></tr>
+    </tbody>
+  </table>
+  <h2>Rules of thumb</h2>
+  <ul>
+    <li>Each step in the loop is a separate call that carries the whole history so far, so long runs cost more.</li>
+    <li>If the product seems to remember you, the program saved something and put it back in the window.</li>
+    <li>Skip retrieval when the store is small; retrieval adds code and can fetch the wrong page.</li>
+    <li>Save selectively: notes cost tokens each time they are loaded.</li>
+  </ul>
+  <p>Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>, <a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual Retrieval</a>.</p>
+</main>
+</body>
+</html>

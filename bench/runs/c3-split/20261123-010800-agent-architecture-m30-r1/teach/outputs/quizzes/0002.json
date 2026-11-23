@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace assistant handles one booking request in 10 steps. Each step is a model call that either requests a tool or writes the final answer. The question is 15 words and each tool result is about 50 words. The usage log shows that every call used more tokens than the one before it, with the 10th the largest. What explains this?",
+      "options": [
+        {"id": "a", "text": "Each call is billed only for text added since the last call, so the growth comes from the model writing longer replies"},
+        {"id": "b", "text": "The program sends the question and every earlier request and result again, so each call carries the whole run so far"},
+        {"id": "c", "text": "The model keeps its own copy of the run as it goes and rereads that copy, which gets heavier at every step"},
+        {"id": "d", "text": "The model moves to a higher-priced mode once a task passes a few steps, which raises the token count"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asked the assistant about laser-cutter settings and got instructions for changing a bandsaw blade. The log for that call shows a window holding only the assistant's instructions, the student's question and the bandsaw page. The manuals are stored outside the window, and most of the window was empty. What most likely went wrong?",
+      "options": [
+        {"id": "a", "text": "The model searched the full manual set on its own and chose the wrong page to quote"},
+        {"id": "b", "text": "The window filled up with manual pages and pushed the laser page out before the call"},
+        {"id": "c", "text": "The program's page lookup returned the wrong page, and the model worked from what it was given"},
+        {"id": "d", "text": "The model recalled the bandsaw answer from the same student's chat the week before"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Riley passed laser training on 10 November. On 17 November Riley opens a new chat and the assistant asks for proof of training again. A teammate says, \"Just make the model remember Riley.\" In one sentence, what should the team build instead?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "After a year, the assistant saves a long summary of every chat as a note, and loads all of a student's notes into the window at the start of each session. Answers have become slower and costlier, and they miss details that are in the retrieved manual page. Which change fits best?",
+      "options": [
+        {"id": "a", "text": "Keep only short dated facts that change what the assistant does, such as training passed and preferred slots, and drop the rest"},
+        {"id": "b", "text": "Switch to a model with a bigger window so that all of the notes and the manual page fit comfortably"},
+        {"id": "c", "text": "Keep every summary in storage, but stop loading them, since the model can recall the student's history by itself"},
+        {"id": "d", "text": "Keep every summary and load them all, since text kept in storage outside the window adds nothing to the cost"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Riley, who passed laser training last week in an earlier session, starts a new chat and asks, \"Can I use the laser on 3 mm acrylic, and what settings do I use?\" The laser manual is 200 pages. Riley's note is stored as \"Riley: passed laser training, 2026-11-10\". Which list is the text in the window on the first model call?",
+      "options": [
+        {"id": "a", "text": "The instructions and the question, since the model already learned the laser manual and Riley's status in training"},
+        {"id": "b", "text": "The instructions, the question, Riley's note and the full 200-page manual, so that nothing needed is missing"},
+        {"id": "c", "text": "The instructions, the question, last week's whole chat with Riley and the acrylic page from the manual"},
+        {"id": "d", "text": "The instructions, the question, Riley's note and the acrylic page from the manual, each placed there by the program"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O3">
+  <title>Context and memory in an agent: what the model sees, and what survives</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 3 &middot; 30 minutes</div>
+    <h1>Context and memory in an agent: what the model sees, and what survives</h1>
+    <p class="lead">By the end of this lesson you can take any piece of information in the makerspace assistant and say whether it belongs in the context, gets retrieved when needed, or is saved as a note between sessions, with a reason for each.</p>
+    <div class="meta">
+      <span>Objective O3: context and memory in an agent</span>
+      <span>About 30 minutes</span>
+      <span>Builds on the agent loop (learning record 0002)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your assistant has to answer from long machine manuals and remember each student's training status between visits. Both come down to one question: what text is in front of the model on each call? Your team's budget depends on the answer too, because you pay for that text every time.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#window">The whiteboard: context window and tokens</a></li>
+      <li><a href="#kept">What is kept between steps and sessions</a></li>
+      <li><a href="#retrieval">Retrieval: finding the right page</a></li>
+      <li><a href="#notes">Notes: remembering a student</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">1 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>Think back to the loop from <em>"Is the laser cutter free on Friday?"</em> The model could not know Friday's bookings by itself. What did it need, and how did that get to it?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>It needed the booking data. The program ran the calendar tool and got a result, such as "Friday: 2 to 4 pm booked, rest free", then handed it to the model as text. Today's question is what, exactly, the model is handed on each of those calls.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>From lesson 1: a chatbot can state an outdated fact with confidence. In your own words, where does the model's knowledge come from, and where does it stop?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>It comes from patterns learned in training, plus whatever text it is given on the call. It stops where the training data stops. This is why the assistant must be handed the current manual and calendar: the model cannot look them up on its own.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="window">
+    <h2>The whiteboard: context window and tokens <span class="section-time">7 min</span></h2>
+    <p>Picture a basketball locker room at halftime. The coach has one whiteboard. Whatever is written on it is all the team has to work from: the score, the play, the foul count. If it is not on the board, the team cannot use it. The board has limited space, and the coach cannot add a thing without making room.</p>
+    <p>A language model works like those players. On each call it sees one block of text and nothing else. That block is the <dfn>context</dfn>: all the text sent to the model for one call. Its size limit is the <dfn>context window</dfn>. Anthropic's docs describe it as all the text a model can reference when generating a response, including the response itself (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs: context windows</a>).</p>
+    <p>Size is counted in <dfn>tokens</dfn>: the pieces of text a model reads, roughly a short word or a fragment of a longer one. A page of text is several hundred tokens. You met tokens in passing in lesson 1; now they matter, because both the window limit and the bill are counted in them.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">What is in the window on one call: instructions, notes, retrieved pages, history, and the new question, all sent to the model, which writes a reply</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="20" width="360" height="210" rx="8"/>
+          <rect x="40" y="40" width="320" height="34" rx="4"/>
+          <rect x="40" y="82" width="320" height="34" rx="4"/>
+          <rect x="40" y="124" width="320" height="34" rx="4"/>
+          <rect x="40" y="166" width="320" height="34" rx="4"/>
+          <rect x="450" y="85" width="170" height="60" rx="8" style="stroke: var(--accent)"/>
+          <line x1="380" y1="115" x2="446" y2="115" marker-end="url(#arrow1)"/>
+        </g>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="200" y="63">Instructions</text>
+          <text x="200" y="105">Notes and retrieved pages</text>
+          <text x="200" y="147">History so far</text>
+          <text x="200" y="189">The new question</text>
+          <text x="200" y="222" font-size="16" style="fill: var(--muted)">the window: everything sent on one call</text>
+          <text x="535" y="121" style="fill: var(--accent)">Model</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Everything the model can use is inside the box. The reply also takes space in the window. Notes and retrieved pages are explained later in this lesson; for now they are just text that arrives in the window.</figcaption>
+    </figure>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A student types: "How do I set the laser cutter for 3 mm acrylic?" What does the model see on its first call? We build it as a Python list and count words as a stand-in for tokens.</p>
+      <ol>
+        <li><strong>Write down the pieces.</strong> The program always sends the assistant's instructions, then the student's question.</li>
+        <li><strong>Count each piece.</strong> Use <code>len(text.split())</code>, which counts words. Real tokens run somewhat higher, but the ranking is the same.</li>
+        <li><strong>Add them up.</strong> The total is what you pay for, and what must fit the window.</li>
+      </ol>
+<pre><code>def words(text):
+    return len(text.split())
+
+context = [
+    "You are the makerspace assistant. Answer from the manuals.",
+    "How do I set the laser cutter for 3 mm acrylic?",
+]
+for piece in context:
+    print(words(piece), "words:", piece[:30])
+print("total:", sum(words(p) for p in context))</code></pre>
+      <p>It prints 9 words, 11 words, and a total of 20. The model sees those 20 words and nothing else: no manual, no student record. It can only guess at settings, which is the confident-but-outdated problem from lesson 1.</p>
+    </div>
+
+    <p>Now your turn, with the steps faded. The first step is done for you: the pieces on the Friday call are the instructions and the question.</p>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>The assistant gets "Is the laser cutter free on Friday?" and calls the calendar tool, which returns "Friday: 2 to 4 pm booked, rest free". The program now calls the model again. Step 1 (given): instructions and question. Steps 2 and 3: what else is in the window on this second call, and why?</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Step 2: the model's own tool request ("call the calendar for Friday") is in the window, because the model wrote it and it is part of what happened. Step 3: the tool result is in the window too. It is the only way the model can know about the calendar. So the second call holds instructions, question, tool request and tool result.</p>
+      </details>
+    </div>
+
+    <p>Now a new case. The manual for the laser cutter runs about 200 pages, tens of thousands of words.</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"Windows keep growing, so I can paste the whole manual in."</strong> This is tempting because it is simple, and some models do accept very large windows.</p>
+      <p>It still fails your project on cost: every token in the window is processed and billed on every call, so a manual pasted in is paid for again with each question.</p>
+      <p>Anthropic also warns that more context is not automatically better: the model's recall of details can get worse as the window fills (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic: effective context engineering</a>). So you want the smallest set of useful text.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your team pastes one 40,000-word manual into the window and 25 students each ask one question. Which describes what happens?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Billing is not a one-time upload. Each call sends the whole window again, so the manual is processed 25 times.">The manual is paid for once, and later questions are free</button></li>
+        <li><button type="button" data-correct="false" data-why="Fitting in the window only says it is allowed. Recall of details can still get worse as the window fills, and cost is counted per call.">The manual fits the window, so cost and quality are fine</button></li>
+        <li><button type="button" data-correct="true" data-why="Each call carries the full manual, so the cost scales with the number of calls times the manual's length.">The manual is sent and paid for again on every call</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. The model keeps nothing between calls, so whatever you want it to see must be in every window, and every window is billed.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn: count and cut</span>
+      <p>A student asks about 3 mm acrylic. The program is about to send these three pieces. Run the counts in your head or in Python, then say which piece you would cut first and why.</p>
+<pre><code>context = [
+    "You are the makerspace assistant. Answer from the manuals.",       # 9 words
+    "How do I set the laser cutter for 3 mm acrylic?",                  # 11 words
+    "<the full 200-page laser manual, about 60,000 words>",
+]</code></pre>
+      <details>
+        <summary>Show a solution</summary>
+        <p>The manual is about 60,000 of the roughly 60,020 words, so it is 99.97 percent of what you pay for on every call, yet the question needs perhaps one page. Cut the manual first, and send only the page that answers the question (the next section shows how). The instructions and the question are tiny and both needed: without the question there is nothing to answer, and without the instructions the model does not know its job.</p>
+      </details>
+    </div>
+
+    <aside class="note">Anthropic's docs say that prompt caching can make repeated text cheaper, but cached text still takes up the window. Cost arithmetic gets its own lesson; for now, treat each token in the window as something you pay for.</aside>
+  </section>
+
+  <section id="kept">
+    <h2>What is kept between steps and between sessions <span class="section-time">6 min</span></h2>
+    <p>Back to the locker room. At the start of the second half the coach wipes nothing: the board still shows the first-half notes, plus new scribbles. That is how a conversation looks to the model. Anthropic's docs say each turn's input contains all previous conversation history plus the new message, and the reply then becomes part of the next turn's input (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs: context windows</a>).</p>
+    <p>So the model itself keeps nothing between calls. The <em>program</em> keeps the history and sends it again each step. This is the answer to the question left open in lesson 2: every step in the agent loop is a separate model call, and each one carries everything so far.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Two steps of the Friday question. The message format is simplified; real APIs name the roles differently, but the idea is the same.</p>
+      <ol>
+        <li><strong>Start the list</strong> with the student's question. The first call sends just this (plus instructions).</li>
+        <li><strong>Add the model's tool request and the tool result</strong> after the first call. The program appends them; the model does not.</li>
+        <li><strong>The second call sends the whole list again.</strong> The model reads it from the top.</li>
+      </ol>
+<pre><code>messages = [{"role": "user",
+             "content": "Is the laser cutter free on Friday?"}]
+# call 1 happens here, with 1 message
+
+messages.append({"role": "assistant",
+                 "content": "CALL check_calendar(machine='laser', day='Fri')"})
+messages.append({"role": "tool",
+                 "content": "Friday: 2-4 pm booked, rest free"})
+# call 2 happens here, with 3 messages
+print(len(messages), "messages sent on call 2")</code></pre>
+      <p>The history is longer on every step. A longer history means more tokens on every call, which is why long agent runs cost more than short ones.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">The history grows with each step in one session, then a new session starts empty</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="150" width="110" height="40" rx="4"/>
+          <rect x="150" y="110" width="110" height="80" rx="4"/>
+          <rect x="280" y="70" width="110" height="120" rx="4"/>
+          <rect x="470" y="150" width="110" height="40" rx="4" stroke-dasharray="5 4" style="stroke: var(--warn)"/>
+          <line x1="420" y1="40" x2="420" y2="215" stroke-dasharray="4 4" style="stroke: var(--muted)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="75" y="175">1 message</text>
+          <text x="205" y="155">3 messages</text>
+          <text x="335" y="135">5 messages</text>
+          <text x="525" y="175" style="fill: var(--warn)">empty</text>
+          <text x="205" y="235">Session 1: calls 1, 2, 3</text>
+          <text x="525" y="235">Session 2: call 1</text>
+          <text x="420" y="30" font-size="16" style="fill: var(--muted)">a week passes</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Inside a session the list the program sends grows each step. A new session starts a new list.</figcaption>
+    </figure>
+
+    <p>Now between sessions. A <dfn>session</dfn> is one visit: from the student opening the chat to closing it. When the student returns next week, the program starts a new session with a new list. Nothing from last week is in it, so the model does not know the student. The coach's board has been wiped between games.</p>
+    <p><strong>Where the analogy breaks.</strong> A coach glances at one corner of the board and remembers the rest. The model re-reads the entire window on every call, and every token costs money each time. A coach's board is free to carry; a model's is not.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"The model remembers me from last time."</strong> Chat products feel like this, which makes it tempting. But the model itself never stores your last chat. If the product seems to remember you, the program saved something and put it back into the window. Without that step, a returning student is a stranger.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Step 3 of the Friday question is faded. The model reads the tool result and replies "Friday is free after 4 pm. Want me to book it?" The student answers "Yes, 4 pm." The program now makes call 3. Write the five items in <code>messages</code> in order, using the three from the example plus two more.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Items 1 to 3 are unchanged: the question, the tool request, the tool result. Item 4 is the model's reply ("Friday is free after 4 pm. Want me to book it?"). Item 5 is the student's "Yes, 4 pm." That is five messages, and call 3 sends all five. The model can only understand "Yes, 4 pm" because the earlier four are in the window with it.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A student finishes a booking, closes the tab, and returns the next morning. The assistant has no saving feature. What does its first call contain?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That would need the program to have saved and resent it. With no saving feature, nothing from yesterday is in the new list.">Yesterday's booking chat, which the model still holds</button></li>
+        <li><button type="button" data-correct="true" data-why="A new session starts a new list: instructions and the new question only. Nothing carries over without saving.">Only the instructions and this morning's new question</button></li>
+        <li><button type="button" data-correct="false" data-why="The model's weights are fixed after training. Chatting with it does not change what it knows, so there is no private summary to carry over.">A summary the model wrote itself overnight about the student</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The second option. A new session means a new list, and the model does not learn from conversations.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Predict, then check</span>
+      <p>Here is the end of session 1, then the start of session 2 a week later. Before you read the solution, predict what the last line prints.</p>
+<pre><code>messages = [
+    {"role": "user", "content": "Is the laser free Friday?"},
+    {"role": "assistant", "content": "Free after 4 pm. Book it?"},
+    {"role": "user", "content": "Yes, 4 pm."},
+]
+# ... session 1 ends, the tab is closed ...
+
+messages = []   # the program starts session 2
+messages.append({"role": "user", "content": "Did my booking go through?"})
+print(len(messages))</code></pre>
+      <details>
+        <summary>Show a solution</summary>
+        <p>It prints 1. Session 2 rebuilt the list from nothing, so the model sees only "Did my booking go through?" with no idea which booking. To answer well, the assistant would need the booking calendar tool, or a note saved from session 1. The fix is never to expect the model to remember; the fix is to put something in the window. Notes, below, are the way to do it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="retrieval">
+    <h2>Retrieval: finding the right page <span class="section-time">7 min</span></h2>
+    <p>The team's stat binder lives in the gym office: every player, every season. Nobody tapes the whole binder to the whiteboard. When the coach needs one player's free-throw numbers, an assistant fetches that one page and writes it on the board.</p>
+    <p>That is <dfn>retrieval</dfn>: fetching the relevant piece of a large store and placing it in the window. Anthropic's definition of retrieval-augmented generation is the same move: retrieve relevant information from a knowledge base and append it to the user's prompt (<a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic: Contextual Retrieval</a>). The manuals are your binder. The window holds only the page the question needs.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A student asks about 3 mm acrylic. We store the manual as a dict of pages, and the program picks the page with the most words in common with the question. This is a toy matcher; real systems search more cleverly, and how is a later lesson. The settings are invented for practice.</p>
+      <ol>
+        <li><strong>Store the manual by page.</strong> Each page is small enough to fit the window with room to spare.</li>
+        <li><strong>Score each page against the question</strong> by counting shared words.</li>
+        <li><strong>Return the best page</strong> and put only it in the context.</li>
+      </ol>
+<pre><code>manual = {
+    12: "Laser cutter acrylic 3 mm: power 60 percent, speed 20.",
+    13: "Laser cutter wood 6 mm: power 80 percent, speed 15.",
+    41: "Bandsaw blade change: unplug first, release tension.",
+}
+
+def find_page(question):
+    q = set(question.lower().split())
+    def score(page):
+        return len(q &amp; set(manual[page].lower().split()))
+    return max(manual, key=score)
+
+page = find_page("settings for 3 mm acrylic on the laser cutter")
+print(page, manual[page])   # 12 Laser cutter acrylic 3 mm: ...</code></pre>
+      <p>The window now holds the instructions, the question, and one page of about ten words instead of 200 pages. Who did the retrieving? Your program ran <code>find_page</code>. The model only reads what was placed in front of it.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"Retrieval means the model searches the manual by itself."</strong> It is tempting because the answer appears as if it knew. But as in lesson 2, the program runs the tool. Either the program fetches the page before the call, or the model asks for a search tool and the program runs it. In both cases the model is shown the result as text in its window.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>With the steps faded: a student asks "How do I change the bandsaw blade?" Step 1 (given): the program calls <code>find_page</code> on the question. Steps 2 and 3: which page comes back from the dict above, and what goes into the window?</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Page 41 scores highest: it shares "bandsaw" with the question, while the laser pages share no words with it. ("blade?" and "change:" carry punctuation, so this toy matcher misses them, which is one reason real systems search more cleverly.) The window gets the instructions, the question and page 41, and no laser pages. Page 12 and 13 stay in the manual store, costing nothing.</p>
+      </details>
+    </div>
+
+    <p>Retrieval is not always the answer. In a new case, suppose the makerspace's drill press has a one-page guide. Anthropic's post says that when a knowledge base is small, about 200,000 tokens or about 500 pages at the time of writing, you can put it all in the prompt with no retrieval needed. Larger ones need retrieval (<a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic: Contextual Retrieval</a>). Retrieval adds code, and it can fetch the wrong page. The simplest thing that works is a good default (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic: effective context engineering</a>).</p>
+
+    <div class="check">
+      <span class="label">Your turn: retrieve or just include?</span>
+      <p>For each question, say "retrieve" or "just put it in the window", and give a one-line reason. (1) "What are the makerspace's opening hours?", answered by one 40-word page. (2) "How do I clean the 3D printer nozzle?", answered by one page of a 150-page printer manual. (3) "How do I change the laser lens?", answered by a page of the 200-page laser manual. (4) A student asks six questions about a 6-page badge-reader guide.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>(1) Just include it: forty words cost almost nothing, and a search could miss it. (2) Retrieve: the manual is big and the question needs one page. (3) Retrieve, for the same reason. (4) Just include it: six pages are cheap, and with the whole guide present, every one of the six questions is answered with no search to get wrong. The test is the same each time: how big is the store compared with what the question needs?</p>
+      </details>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">A large manual store sits outside the window; retrieval copies one page into the window</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="30" width="200" height="170" rx="8"/>
+          <rect x="40" y="55" width="160" height="26" rx="4"/>
+          <rect x="40" y="91" width="160" height="26" rx="4" style="stroke: var(--accent)"/>
+          <rect x="40" y="127" width="160" height="26" rx="4"/>
+          <rect x="40" y="163" width="160" height="26" rx="4"/>
+          <rect x="420" y="30" width="200" height="170" rx="8"/>
+          <rect x="440" y="55" width="160" height="26" rx="4" style="stroke: var(--accent)"/>
+          <line x1="200" y1="104" x2="436" y2="68" marker-end="url(#arrow3)" style="stroke: var(--accent)"/>
+        </g>
+        <defs>
+          <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="120" y="22">Manual store</text>
+          <text x="520" y="22">The window</text>
+          <text x="120" y="108" style="fill: var(--accent)">page 12</text>
+          <text x="520" y="73" style="fill: var(--accent)">page 12</text>
+          <text x="520" y="150" font-size="16" style="fill: var(--muted)">only what the question needs</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. The store can be as big as you like because it is outside the window. Only the retrieved page costs tokens on this call.</figcaption>
+    </figure>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The makerspace has a 3-page guide to the badge reader, and a 300-page set of all machine manuals. Which setup fits best?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A 300-page set is the case retrieval is for. Pasting it into every window pays for all of it on every call.">Paste both into the window and skip retrieval for each</button></li>
+        <li><button type="button" data-correct="false" data-why="Retrieval for a 3-page guide adds code and a chance of fetching the wrong page, for little saving.">Retrieve from both, because retrieval is always better</button></li>
+        <li><button type="button" data-correct="true" data-why="Three pages is cheap to carry and has no search to get wrong; the 300 pages are too costly to carry on every call.">Put the badge guide in, and retrieve from the manuals</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option: carry the small text, retrieve from the large one.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="notes">
+    <h2>Notes: remembering a student between visits <span class="section-time">7 min</span></h2>
+    <p>The binder holds facts about the world. A coach also keeps a notebook that travels from game to game: "Player 7 favours the left side." Short, written down after the game, read before the next one. It is not the whole game film. It is what is worth knowing next time.</p>
+    <p>That is <em>notes as memory</em>.</p>
+    <p>Anthropic calls this structured note-taking: the agent regularly writes notes to storage outside the context window, and those notes get pulled back into the window at later times (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic: effective context engineering</a>). Their example is an agent keeping a <code>NOTES.md</code> file. Your assistant's version is a saved line per student, such as their training status.</p>
+    <p>Notes use no new idea: a note is text that the program saves, then places in a later window, like a retrieved page.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Riley passes laser training on 10 November. Next week Riley asks about acrylic settings. How does the assistant know to allow it?</p>
+      <ol>
+        <li><strong>Decide it is worth saving.</strong> Training status decides what the assistant may do on every future visit, so it earns a note.</li>
+        <li><strong>Write it short and dated.</strong> One line, self-contained: "Riley: passed laser training, 2026-11-10".</li>
+        <li><strong>Save it outside the window</strong> in a file or database keyed by student.</li>
+        <li><strong>Next session, load it</strong> into the new window along with the instructions, any retrieved pages and the question.</li>
+      </ol>
+<pre><code>notes = ["Riley: passed laser training, 2026-11-10"]
+
+def build_context(history, notes, retrieved):
+    parts = ["You are the makerspace assistant."]
+    parts += ["Note: " + n for n in notes]
+    parts += ["Manual: " + r for r in retrieved]
+    parts += [m["content"] for m in history]
+    return "\n".join(parts)
+
+history = [{"role": "user",
+            "content": "Settings for 3 mm acrylic?"}]
+ctx = build_context(history, notes, [manual[12]])
+print(len(ctx.split()), "words in the window")</code></pre>
+      <p>The window now has all four ingredients from Figure 1. The model can answer, and knows Riley is trained.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>With the steps faded: Riley completes bandsaw training on 18 November. Step 1 (given): this is worth saving, because it decides what the assistant may allow. Steps 2 to 4: write the note, then write the one line that gives <code>build_context</code> both notes.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>The note: "Riley: passed bandsaw training, 2026-11-18". It is short, dated and makes sense alone. The list becomes <code>notes = ["Riley: passed laser training, 2026-11-10", "Riley: passed bandsaw training, 2026-11-18"]</code>, and the call stays <code>build_context(history, notes, retrieved)</code>.</p>
+      </details>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"Save everything, then nothing is lost."</strong> It is tempting because storage is cheap. But notes go back into the window, where every token is billed and recall can get worse as the window fills. A pile of chat fragments crowds out the pages that answer the question. Notes need to be selective: the same post says to aim for the smallest set of useful text.</p>
+    </div>
+
+    <p>A new case: five facts come up in a chat. Which belong in a note?</p>
+    <table>
+      <thead><tr><th>Fact</th><th>Save?</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>Riley passed laser training</td><td>Yes</td><td>Decides access on every future visit</td></tr>
+        <tr><td>Riley said "hi, thanks!"</td><td>No</td><td>Changes nothing about what the assistant should do</td></tr>
+        <tr><td>Riley prefers evening slots</td><td>Yes</td><td>Short, stable, and shapes future bookings</td></tr>
+        <tr><td>Riley's 4 pm Friday booking, already done</td><td>No</td><td>The calendar tool is the source of truth; a note could go stale</td></tr>
+        <tr><td>The laser's acrylic settings</td><td>No</td><td>Belongs in the manual store, not in one student's notes</td></tr>
+      </tbody>
+    </table>
+
+    <div class="check">
+      <span class="label">Your turn: a new case</span>
+      <p>A student says: "I'm Sam. I just passed bandsaw training, I only work mornings, and my cousin's wedding is on Saturday. Also, the laser was great last week!" Write the notes the assistant should save, at most two, in the same short dated form. Then write the one line that adds Sam's notes to the context, using the <code>build_context</code> function above.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Two notes: "Sam: passed bandsaw training, 2026-11-22" and "Sam: prefers morning slots". The wedding is a one-off and the compliment changes nothing the assistant does, so neither is saved. The line is <code>ctx = build_context(history, sam_notes, retrieved)</code>, where <code>sam_notes</code> is that list. Check yourself on form: each note should make sense with no chat around it.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The three pieces from the win are: the student's current question, a 200-page laser manual, and "Riley has passed laser training". Which assignment is right?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The manual is far too big to carry on every call, and the training status must survive between sessions, which the window cannot do.">Question and manual in the window, status retrieved</button></li>
+        <li><button type="button" data-correct="false" data-why="The question is the call itself. It must be in the window, and a note is only for facts that outlive a session.">Question as a note, manual retrieved, status in window</button></li>
+        <li><button type="button" data-correct="true" data-why="The question is this call's text, the manual is large so one page is retrieved, and the status is a saved note loaded each session.">Question in window, manual retrieved, status a note</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. A useful test for any piece of information: how big is it, and how long must it live? Small and for this call: window. Big: retrieve. Small and for later: note.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The model sees only the context: the text in the window on one call. The window is limited and every token in it is billed on every call.</li>
+        <li>The program, not the model, carries history from step to step by resending it. A new session starts an empty list.</li>
+        <li>Retrieval fetches a page from a big store when a question needs it. Notes are short facts saved for later sessions. Both just put the right text into the window.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> in four or five sentences, explain what happens when a student returns next week and asks how to set the laser for 3 mm acrylic. What does the model see on that first call, and where did each part come from? Write it before you look back, then compare it with Figure 1 and the table above.</p>
+    </div>
+    <details>
+      <summary>Compare with a model answer</summary>
+      <p>"The program starts a new session, so the list is empty. It loads Riley's saved note, 'passed laser training', from storage. It retrieves the acrylic page from the laser manual, because the manual is too big to carry on every call. It adds the instructions and the question, and sends all of that. The model sees only that text, so the note and the page are what let it answer for this student. The model remembers nothing; the program rebuilds the window each time."</p>
+      <p>If your answer said the model "remembered" Riley, or that the whole manual was in the window, go back to the two common mix-ups in the notes and retrieval sections. Then try your answer again for the bandsaw.</p>
+    </details>
+    <p>Not covered here, on purpose: how retrieval finds pages, what to do when a history grows too long, and cost in money. Each is a later lesson.</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, Anthropic's engineering post on what to keep in context, what to load on demand and what to write down as notes. It is the best next step for your design review.</p>
+    <ul>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows (Claude docs)</a>: how the window fills each turn and what happens at its limit.</li>
+      <li><a href="https://www.anthropic.com/engineering/contextual-retrieval">Introducing Contextual Retrieval</a>: what retrieval is and when to skip it.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> your team's design review is the first place to try it. Sketch the window for three real requests and ask whether each part earns its tokens.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

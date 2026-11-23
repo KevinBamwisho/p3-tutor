@@ -80,3 +80,21 @@ An example of a finished entry:
 - With and without: reviews/c2-review.md, Round 3 (without) and Round 4 (with)
 - Review: TODO
 - Kept in final: no, because it fixed the length (0.72 to 0.93) but not the density, and it roughly doubled teach's cost ($1.58 against $0.77); c3 splits teach instead.
+
+### quiz-writer
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with)
+- Review: TODO
+- Kept in final: yes
+
+### lesson-planner
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 2 (without) and the c3-split major review (with)
+- Review: TODO
+- Kept in final: yes

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop of choose an action, run it, and feed the result back is the structure that makes a system an agent; prompts and model size only change what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'the calendar entries, read by opening the booking system'. The model can only output text, so what it writes is a request naming check_calendar with the arguments; the program around it runs the tool. It is tempting because the final answer looks like the model did everything. Next: write the exact text the model would output for 'laser cutter, tomorrow'."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Repeating the same failing step adds nothing, so a stopping condition like a step limit is the safeguard; a bigger window would not help since all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, as if the model runs all three tools inside one call. Each call ends with one tool request or the final answer, and the program runs the tools between calls. So there are three requests plus the final answer. Next: write the sequence of calls as a list, marking which lines are model calls and which are the program running a tool."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have what happens: the result goes back to the model. The missing half is why: so the model can use it to pick its next step or write the final answer. Next: write one sentence saying what the model could not do if the result never came back."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right that the model is sent each tool's name and description and picks the one that fits. The extra claim is wrong: the model does not remember earlier sessions on its own; each call only sees the text it is given. Next: write down where a remembered tool choice would have to be stored to be in the model's input next time."
+    }
+  ],
+  "summary": "You know what defines an agent and what stops a runaway loop, and you know the model chooses tools from descriptions. The idea to fix is who does what: the model only writes requests and the program runs the tools. First, trace one request, labelling each line model or program."
+}

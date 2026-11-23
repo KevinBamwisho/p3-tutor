@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate builds the question path of the makerspace assistant in Python. Step 1: one model call labels the student's message as \"booking\" or \"manual\". Step 2: an if-statement sends \"booking\" messages to check_calendar and \"manual\" messages to search_manuals. Step 3: a second model call writes the reply from whatever came back. How should you describe this design at the design review?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model is called twice and a tool is used"},
+        {"id": "b", "text": "An agent, because the model's label decides which tool gets called"},
+        {"id": "c", "text": "A workflow, because the code sets the path and the model works inside steps"},
+        {"id": "d", "text": "A workflow, because it makes only two model calls and agents make more"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Each time a student confirms a booking, the assistant reads the booking, looks up that machine's safety rules in the manuals and writes a confirmation message. The sponsor's model budget is small, and the team lead says \"let's make it an agent so it can handle anything.\" Which design is the better choice for this part?",
+      "options": [
+        {"id": "a", "text": "An agent, because its flexibility will cover bookings the team has not thought of"},
+        {"id": "b", "text": "A fixed workflow that runs those three steps in order"},
+        {"id": "c", "text": "An agent, because it can skip steps it does not need and so use fewer model calls"},
+        {"id": "d", "text": "An agent with a step limit, because the limit makes it as predictable as a workflow"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate sketches the assistant's logic as a Python for-loop over the list [search_manuals, check_calendar, write_answer], calling the model once at each item to do that item's part. Control flow means who decides which step runs next. In one sentence, what would have to change in this design for the model, rather than the program, to own the control flow?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "You must pick one part of the makerspace assistant to build as an agent and keep the rest as fixed workflows. Which part is the best candidate?",
+      "options": [
+        {"id": "a", "text": "Answering \"how do I change the bandsaw blade?\", since it needs language understanding"},
+        {"id": "b", "text": "Writing a booking to the calendar, since a wrong booking costs a student the most"},
+        {"id": "c", "text": "Sending a reminder 24 hours before a booking, since it starts without a student asking"},
+        {"id": "d", "text": "Handling \"I need 20 acrylic keychains by Friday, what do I need and when can I book?\", since its steps depend on what turns up"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate wants to turn the manual-question path into an agent \"so it can keep searching until it is sure\". Today that path does one search_manuals call and then writes the answer. In one sentence, do you agree, and why?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A design has three stages. Python code always runs stage 1 (check the student's training record), then stage 2 (a planning loop in which the model picks tools until it decides it is done), then stage 3 (log the result). Control flow means who decides which step runs next. Who owns it here?",
+      "options": [
+        {"id": "a", "text": "The code owns stages 1 and 3 and their order; the model owns the path inside stage 2"},
+        {"id": "b", "text": "The code owns all of it, because the outermost program fixes the order of the stages"},
+        {"id": "c", "text": "The model owns all of it, because one stage is an agent loop"},
+        {"id": "d", "text": "The prompt owns it, because the instructions for each stage decide what runs"}
+      ]
+    }
+  ]
+}

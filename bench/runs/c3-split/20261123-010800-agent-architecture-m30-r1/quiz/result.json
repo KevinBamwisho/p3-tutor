@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 125838,
+  "stop_reason": "end_turn",
+  "session_id": "799c0197-45b5-4359-a296-f9abb5a08dc9",
+  "total_cost_usd": 0.3608299,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7009,
+    "cache_read_input_tokens": 93228,
+    "output_tokens": 5081,
+    "output_tokens_details": {
+      "thinking_tokens": 1274
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7009,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 219,
+        "cache_read_input_tokens": 47548,
+        "cache_creation_input_tokens": 5141,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5141
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 15666,
+      "cacheReadInputTokens": 281094,
+      "cacheCreationInputTokens": 47542,
+      "webSearchRequests": 0,
+      "costUSD": 0.3608299,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5905,
+      "cacheCreationEphemeral5mInputTokens": 9437,
+      "cacheCreationEphemeral1hInputTokens": 38105,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwski96h-654900b6"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O4 quiz is ready at `quizzes/0002.json`, and its key is `keys/0002.json`. It has six items: four multiple-choice and two short-answer. All six check objective O4, telling workflows and agents apart by who owns the control flow and when a fixed workflow is the better choice. It went through one review, and I revised the items after it. I did not run a second review.\n\nNo lesson on O4 exists yet, so the quiz is ahead of the lessons. I built it on Anthropic's \"Building effective agents\" description of workflows and agents. I wrote that from memory and did not search for or re-read the source.\n\nThe review record is in `review-records/0002-quiz.md`.",
+  "ttft_ms": 12665,
+  "type": "result",
+  "duration_ms": 34559,
+  "uuid": "abc3400d-f8c1-4d6f-8581-3ccfb265fd11",
+  "ttft_stream_ms": 1032,
+  "time_to_request_ms": 38,
+  "first_content_frame_ms": 1032,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

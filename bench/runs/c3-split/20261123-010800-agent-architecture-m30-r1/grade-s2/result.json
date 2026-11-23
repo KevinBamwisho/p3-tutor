@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 75549,
+  "stop_reason": "end_turn",
+  "session_id": "10b8f489-f02b-4b0c-9190-dc54e7a2d9ca",
+  "total_cost_usd": 0.3066328,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 7181,
+    "cache_read_input_tokens": 218714,
+    "output_tokens": 3378,
+    "output_tokens_details": {
+      "thinking_tokens": 270
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7181,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 124,
+        "cache_read_input_tokens": 46157,
+        "cache_creation_input_tokens": 2370,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2370
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 10116,
+      "cacheReadInputTokens": 375393,
+      "cacheCreationInputTokens": 46782,
+      "webSearchRequests": 0,
+      "costUSD": 0.3066328,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2268,
+      "cacheCreationEphemeral5mInputTokens": 12839,
+      "cacheCreationEphemeral1hInputTokens": 33943,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwskhd6g-5c0c0b60"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "3 of 6 correct.\n\nYou know what makes an agent and why results go back into the model. The idea to work on is that a loop needs a stopping condition. In q3 you picked \"left to run longer, it will eventually fix the bug\", but the agent gets the same failing result every step, so more steps add nothing.\n\nNext step: take a while loop and add a counter that stops it when it reaches 10.",
+  "ttft_ms": 3289,
+  "type": "result",
+  "duration_ms": 40397,
+  "uuid": "2b2affea-d6bc-4217-8e00-af6046a94aff",
+  "ttft_stream_ms": 1039,
+  "time_to_request_ms": 59,
+  "first_content_frame_ms": 1040,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

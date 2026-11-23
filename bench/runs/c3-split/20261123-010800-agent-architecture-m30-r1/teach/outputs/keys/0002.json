@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls, so the program resends the whole history on every step and each call is billed for all of it. Wrong answers show a belief that only new text is billed (M8), that the model stores the run itself (M3), or that later steps cost more per token (M9).",
+      "distractors": {"a": "M8", "c": "M3", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The log shows the manual was not in the window, so the program's lookup chose the page and the model only read what it was shown. Wrong answers treat the model as the searcher (M10), think retrieved pages overflow the window although it was mostly empty (M11), or assume the model remembers an earlier chat (M3).",
+      "distractors": {"a": "M10", "b": "M11", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "Save a short note of Riley's training status and have the program load it into the window of each new session.",
+      "accepted": [
+        "A saved note that the program loads into the new session's window",
+        "Save Riley's training status outside the window and put it back into the context at the start of each session",
+        "Have the program store the fact in a note or database and add it to each new chat's context",
+        "A saved note of Riley's training, loaded into the context every session"
+      ],
+      "rationale": "The model keeps nothing between sessions, so the program must save the fact (a note) and put it in the new window. Answers that rely on the model remembering, or on a bigger window, show M3 or M7."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Notes are loaded back into the window, where every token is billed and recall can get worse as it fills, so notes should be short facts that change what the assistant does. Wrong answers are a bigger window as the cure (M7), the model recalling the student itself (M3), and storage as free even though loaded notes are billed (M12).",
+      "distractors": {"b": "M7", "c": "M3", "d": "M12"}
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "On a new session the program builds the window: instructions, the saved note, the retrieved acrylic page and the question. Wrong answers assume the model knows the manual and student from training (M13), put the whole manual in the window (M7), or carry over last week's chat that the model does not keep (M3).",
+      "distractors": {"a": "M13", "b": "M7", "c": "M3"}
+    }
+  ]
+}

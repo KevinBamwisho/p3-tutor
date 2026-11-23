@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 16163,
+  "stop_reason": "end_turn",
+  "session_id": "0c95bbac-d9c6-4252-bc29-cada7bd26b10",
+  "total_cost_usd": 0.0925509,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16614,
+    "cache_read_input_tokens": 99689,
+    "output_tokens": 1611,
+    "output_tokens_details": {
+      "thinking_tokens": 457
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16614,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 447,
+        "cache_read_input_tokens": 30514,
+        "cache_creation_input_tokens": 684,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 684
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1611,
+      "cacheReadInputTokens": 99689,
+      "cacheCreationInputTokens": 16614,
+      "webSearchRequests": 0,
+      "costUSD": 0.0925509,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 457,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16614,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Think of the model as a head coach who can only talk. The coach can't touch a computer, a stat sheet or the scoreboard. A stat staffer on the bench can.\n\nMid-game, the coach says, \"Give me Tatum's foul count.\" The staffer looks it up and hands over a slip that says \"4 fouls.\" The coach reads the slip and decides: \"Sit him.\" The coach never looked anything up. The coach only wrote a request and read the answer.\n\nTool calling works the same way:\n\n- A **tool** is something the staffer can do, such as \"look up fouls.\" The coach is told the menu of tools beforehand.\n- The model writes a request in text: \"use the foul-lookup tool for Tatum.\"\n- Your program, which is the staffer, actually runs it and passes the result back as text.\n- The model reads the result and either asks for another tool or gives its final answer.\n\nThe model never runs anything itself. Your Python does.\n\nWhere the analogy breaks: a real coach remembers the last ten minutes of the game. The model doesn't. Each time the staffer hands over a slip, the program has to resend the whole conversation so far, and that matters later for cost.\n\nYour turn, using the makerspace assistant. A student asks, \"Is the laser cutter free on Friday?\" In your own words:\n\n1. Who is the coach?\n2. Who is the staffer?\n3. What is written on the slip that comes back?",
+  "ttft_ms": 1937,
+  "type": "result",
+  "duration_ms": 16851,
+  "uuid": "e66e3e69-8205-4984-a688-732e74e7e531",
+  "ttft_stream_ms": 1577,
+  "time_to_request_ms": 254,
+  "first_content_frame_ms": 1578,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1611,
+      "cacheReadInputTokens": 99689,
+      "cacheCreationInputTokens": 16614,
+      "webSearchRequests": 0,
+      "costUSD": 0.0925509,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 457,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16614,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

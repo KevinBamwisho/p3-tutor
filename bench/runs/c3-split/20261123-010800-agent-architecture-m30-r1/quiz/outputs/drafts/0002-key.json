@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In a workflow, predefined code decides the path; here the if-statement, not the model, chooses the tool, and the model only labels and writes inside steps. Using a model twice and a tool (a) does not make an agent, a label that the code branches on (b) leaves the decision with the code, and model calls are normal parts of workflows (d).",
+      "distractors": {"a": "M7", "b": "M9", "d": "M10"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "When the steps are known and identical every time, a fixed workflow gives the same result with the fewest model calls and the most predictable behavior, which suits a small budget. Flexibility nobody needs (a, c) costs extra model calls and loop overhead, and a step limit (d) only stops an agent; it does not fix the path.",
+      "distractors": {"a": "M8", "c": "M16", "d": "M11"}
+    },
+    {
+      "id": "q3",
+      "answer": "The program's code decides; the model only does the work inside each step.",
+      "accepted": [
+        "The code",
+        "The program",
+        "The code decides",
+        "The program's code, since the order is fixed in the loop",
+        "The program, because the sequence is fixed and the model does not choose the next step"
+      ],
+      "rationale": "The list and loop fix the order before any model output exists, so the code owns the control flow and this is a workflow. An answer of the model suggests that calling a model at every step makes it the decider (M7)."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "An agent pays off where the number and order of steps cannot be known in advance and depend on what each result shows, as in the open-ended keychain request. Needing language understanding (a), high stakes (b) or starting without a prompt from a student (c) say nothing about whether the path is predictable, and the first three paths are fixed enough for workflows.",
+      "distractors": {"a": "M7", "b": "M18", "c": "M19"}
+    },
+    {
+      "id": "q5",
+      "answer": "No: the steps are the same nearly every time, so a fixed workflow does it with fewer model calls, at lower cost and with more predictable behavior.",
+      "accepted": [
+        "No, a fixed workflow is enough and cheaper because the path is predictable",
+        "No; one search then an answer is predictable, and an agent loop would add model calls and cost for little gain",
+        "Disagree: the task is predictable, so a workflow is cheaper and more reliable than an agent"
+      ],
+      "rationale": "Full credit disagrees and gives the reason: the path is predictable, so an agent's flexibility buys little while its extra loop calls add cost and variability. Agreeing, or disagreeing without the predictability or cost reason, is partial or wrong; agreeing shows M8, that more autonomy is always better."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "Control flow can be mixed: the code fixes the outer order of the stages, and inside stage 2 the model decides the next tool each time. One agent loop does not turn the whole system into an agent (c), the outer code does not fix what happens inside the loop (b), and a prompt does not run steps; code decides whether a step runs (d).",
+      "distractors": {"b": "M20", "c": "M7", "d": "M21"}
+    }
+  ]
+}
