@@ -1,0 +1,403 @@
+{
+  "session": "20261123-202236-tutor",
+  "job": "tutor",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-11-23T20:22:36Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p06"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:23:44Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:25:16Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:25:56Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:26:51Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:26:58Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:27:02Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:27:07Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "right",
+      "reason": "Right gets to the point.",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:27:19Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:27:36Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "left",
+      "reason": "Basketball is mentioned in right but it really doesnt make sense.",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:29:14Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:29:21Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:30:07Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-11-23T20:30:17Z",
+    "wins": {
+      "c0-baseline": 3,
+      "final": 9
+    },
+    "ties": 0,
+    "non_tie": 12,
+    "p_value": 0.145996,
+    "could_tell": {
+      "yes": 5,
+      "pairs": 12,
+      "share": 0.4167
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "010",
+          "item": "tutor-p04",
+          "reason": "Basketball is mentioned in right but it really doesnt make sense."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "008",
+          "item": "tutor-p02",
+          "reason": "Right gets to the point."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 10,
+    "objective": {
+      "c0-baseline": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.8333,
+          0.3333
+        ]
+      },
+      "final": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.8333,
+          1.0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          58700,
+          58625,
+          100868,
+          101396,
+          101611,
+          101723,
+          58828,
+          63203,
+          101032,
+          101263,
+          101661,
+          142835
+        ],
+        "output": [
+          1060,
+          1025,
+          1366,
+          1736,
+          1759,
+          1876,
+          1100,
+          1075,
+          1398,
+          1579,
+          1759,
+          2146
+        ],
+        "minutes": [
+          0.18,
+          0.18,
+          0.23,
+          0.27,
+          0.27,
+          0.32,
+          0.18,
+          0.2,
+          0.25,
+          0.25,
+          0.28,
+          0.34
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.08748,
+          0.086846,
+          0.113618,
+          0.117864,
+          0.118581,
+          0.120394,
+          0.088213,
+          0.105496,
+          0.114068,
+          0.116441,
+          0.118809,
+          0.134425
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          55373,
+          55651,
+          116821,
+          120285,
+          55737,
+          85593,
+          55354,
+          54730,
+          119113,
+          118377,
+          86286,
+          55473
+        ],
+        "output": [
+          637,
+          833,
+          1327,
+          1491,
+          1149,
+          1102,
+          663,
+          651,
+          1593,
+          1503,
+          1402,
+          994
+        ],
+        "minutes": [
+          0.15,
+          0.18,
+          0.26,
+          0.29,
+          0.24,
+          0.23,
+          0.17,
+          0.16,
+          0.32,
+          0.29,
+          0.27,
+          0.22
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.071061,
+          0.073279,
+          0.088178,
+          0.096658,
+          0.075628,
+          0.079771,
+          0.071172,
+          0.068487,
+          0.095081,
+          0.09281,
+          0.083789,
+          0.07386
+        ]
+      }
+    }
+  }
+}

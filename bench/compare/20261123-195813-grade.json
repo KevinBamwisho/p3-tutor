@@ -1,0 +1,511 @@
+{
+  "session": "20261123-195813-grade",
+  "job": "grade",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-11-23T19:58:13Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261108-184257-agent-architecture-m30-r1",
+        "20261123-030639-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q6"
+    },
+    {
+      "pair_id": "013",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "014",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "015",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "016",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "017",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "018",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "019",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "020",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "021",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "022",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "023",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "024",
+      "run_pair": [
+        "20261108-184911-agent-architecture-m30-r2",
+        "20261123-031356-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q6"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "Both graded correctly, but Right explains the model's role and the program's role more clearly without adding much length.",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:10:25Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "Both graded correctly, but Right gives a clear next step to practice the concept instead of just explaining the mistake.",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:11:47Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:16:24Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:18:34Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:19:04Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:19:57Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:20:14Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:20:20Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:20:24Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:21:20Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:20:31Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:20:34Z"
+    },
+    {
+      "pair_id": "013",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:20:38Z"
+    },
+    {
+      "pair_id": "014",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:20:42Z"
+    },
+    {
+      "pair_id": "015",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:20:46Z"
+    },
+    {
+      "pair_id": "016",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:21:27Z"
+    },
+    {
+      "pair_id": "017",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:21:31Z"
+    },
+    {
+      "pair_id": "018",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:21:36Z"
+    },
+    {
+      "pair_id": "019",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:21:45Z"
+    },
+    {
+      "pair_id": "020",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:21:49Z"
+    },
+    {
+      "pair_id": "021",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:21:53Z"
+    },
+    {
+      "pair_id": "022",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-11-23T20:22:01Z"
+    },
+    {
+      "pair_id": "023",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:22:04Z"
+    },
+    {
+      "pair_id": "024",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-11-23T20:22:09Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-11-23T20:22:18Z",
+    "wins": {
+      "c0-baseline": 10,
+      "final": 5
+    },
+    "ties": 9,
+    "non_tie": 15,
+    "p_value": 0.301758,
+    "could_tell": {
+      "yes": 10,
+      "pairs": 24,
+      "share": 0.4167
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "001",
+          "item": "grade-s1/q1",
+          "reason": "Both graded correctly, but Right explains the model's role and the program's role more clearly without adding much length."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "002",
+          "item": "grade-s1/q2",
+          "reason": "Both graded correctly, but Right gives a clear next step to practice the concept instead of just explaining the mistake."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 22,
+    "objective": {
+      "c0-baseline": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      },
+      "final": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          113252,
+          113191,
+          150829,
+          110378
+        ],
+        "output": [
+          3453,
+          3374,
+          3575,
+          3185
+        ],
+        "minutes": [
+          0.41,
+          0.39,
+          0.46,
+          0.38
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.159156,
+          0.158325,
+          0.167424,
+          0.150837
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          335574,
+          389723,
+          297617,
+          506774
+        ],
+        "output": [
+          11181,
+          8624,
+          7500,
+          11676
+        ],
+        "minutes": [
+          1.38,
+          1.12,
+          0.98,
+          1.61
+        ],
+        "subagents": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "cost": [
+          0.298844,
+          0.262853,
+          0.242308,
+          0.330553
+        ]
+      }
+    }
+  }
+}
