@@ -55,7 +55,7 @@ I don't think splitting teach paid off enough. My overall lesson rating stayed a
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+We kept all four skills, quiz-reviewer, grade-reviewer, quiz-writer, lesson-planner, and the key guard. We dropped only lesson-reviewer because I wanted to keep components that showed enough improvement to justify their cost. I expected lesson-reviewer to improve teaching quality, but teach cost went from $0.77 to $1.58 while the lesson was still dense and my overall rating dropped. It didn't seem worth keeping.
 
 ---
 
@@ -64,7 +64,7 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+We removed quiz-reviewer. I expected the quiz to get cheaper, but thought the wrong answers might become easier to eliminate. The ablation cost $0.28 compared to $0.37 and $0.60 for final, and all three runs had 1.00 agreement with no flagged ambiguity. One run only shows that we saved money without a measured quality drop. It doesn't prove the reviewer isn't useful across other quizzes.
 
 ---
 

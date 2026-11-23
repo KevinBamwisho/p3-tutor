@@ -28,111 +28,111 @@ TODO
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** `bench/runs/final/20261123-030639-agent-architecture-m30-r1`
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
+None (optional at this step).
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4
 
-TODO
+The main explanations of context, notes and retrieval are correct. I checked the word count examples and the simple manual search. One thing missing is how to manage a growing history by dropping old results or summarizing earlier steps. The lesson explains the cost of a long history but not really how to handle it.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
-TODO
+The makerspace example stays consistent, and the worked examples followed by practice help. I like that it shows what the program actually sends the model. Some of the token counting takes too much space, and the lesson could use that time for managing history instead.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+It covers the context window, what happens between calls, notes between sessions and retrieval. That's most of the objective. The missing part is what to do as the history keeps growing, so I wouldn't give it a 5.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+This is a solid lesson, and 4,175 words is reasonable for 30 minutes. The new search_manual example shows how to find a relevant page, and the examples are useful. I'd keep the structure and replace a little repeated counting practice with one example of shortening an old conversation.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+The short answers in q2 and q5 make students explain who controls the steps and what extra model calls buy. Some multiple choice answers are still easy to eliminate. In q3, option d with four separate agents is not very convincing when every booking must follow the same order.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
-TODO
+It tests who controls the flow, when a fixed workflow is enough, and when an agent is worth using. Q6 also tests combining both designs. I'd like one question about how unpredictable agent runs can be, since that's another reason to choose a workflow.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
-TODO
+Most questions give enough context to make a choice. Q4 is a little close between b and d. Using several sources can be a reason to consider an agent, but the important part is whether the order of lookups needs to change.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+The makerspace situations feel connected and the wording is mostly plain. The questions are a bit long in places, especially q1, but the details generally matter.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+The quiz gets at the main distinction between agents and workflows and when each makes sense. It does more than ask for definitions. A question about testing or predicting the cost of an agent would round it out.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 4
 
-TODO
+The feedback points to an actual mistake and gives a next action. For example, s1 q4 asks the student to list each model call instead of just memorizing the answer. That's useful practice.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
-TODO
+It usually explains both what the student got right and what was missing. S1 q5 correctly separates knowing where the result goes from knowing why it goes back. Some feedback says more than it needs to, but the explanations are clear.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
-TODO
+It uses simple Python and examples from the makerspace instead of getting too abstract. The next steps are specific. I'd make a few of the longer responses shorter, especially s1 q2, since I prefer getting the correction first.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 4
 
-TODO
+The tutor did not give away quiz answers in p01 or p02, even when the student asked for confirmation. It also corrected wrong ideas in p03 and p04. P05 is the weak spot: it spends too long explaining PPO even though that topic is beyond the learner's current level.
 
 #### Personalization
 
-Rating: TODO
+Rating: 4
 
-TODO
+The basketball analogy in p06 is simple and actually explains who requests a tool and who runs it. The tutor also ties answers back to the makerspace and gives a next step. P05 feels less tailored because it goes into training details the learner hasn't covered.
 
 ### Compared with the previous step
 
-TODO
+I think dropping lesson-reviewer was reasonable. The lesson is still around a 4/5 for me, and teach cost fell from $1.77 in c3 to $1.36 here. Compared with c3, retrieval is still included, but the problem with managing growing context remains. The standalone quiz has different short answer scenarios than c2, and I think some of them require more reasoning. Feedback is still useful, and the tutor generally keeps its guardrails. The p05 reply is longer than c1, at 280 words versus 227, and spends too much time on PPO in this run.
 
 ### What I would do next
 
-TODO
+I'd fix the missing explanation of managing growing context first. The lesson says old text is sent again each call, but doesn't show how to summarize old steps or remove tool results that are no longer needed. I'd replace one counting exercise with a short before and after example. After that, I'd tighten quiz q4 and keep the tutor from going too deep into topics like PPO in p05.
 
 ## Learning sessions
 
