@@ -1,0 +1,52 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The code fixes the set of paths and chooses the branch; the model only supplies a label and text inside that structure, so the program owns the control flow and this is a workflow. Calling the model several times, using tools, or having a model output pick a branch does not hand it the control flow.",
+      "distractors": {"a": "M14", "b": "M11", "d": "M13"}
+    },
+    {
+      "id": "q2",
+      "answer": "In an agent the model decides the order step by step; in a workflow the program's code decides it.",
+      "accepted": [
+        "agent: the model; workflow: the code",
+        "the model decides in an agent, the code decides in a workflow",
+        "agent the model, workflow the programmer's code",
+        "the model chooses in an agent and the developer's fixed code chooses in a workflow"
+      ],
+      "rationale": "The difference is who owns the control flow: the model in an agent, the code in a workflow. An answer that says the model decides in both, or that both are decided by code, misses the distinction."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When the steps and their order are known, fixed code is cheaper, faster and more predictable, and the model is still used where language is needed. Varied wording or a count of steps does not make the path unknown.",
+      "distractors": {"b": "M12", "c": "M15", "d": "M16"}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The next lookup depends on the last result and the number of steps is not known in advance, which is when letting the model own the control flow pays off. Running every lookup every time wastes budget, and using several sources alone does not call for an agent.",
+      "distractors": {"a": "M17", "c": "M12", "d": "M15"}
+    },
+    {
+      "id": "q5",
+      "answer": "A fixed workflow skips the model calls spent deciding the next step, so each request costs fewer tokens and fewer calls for a path already known.",
+      "accepted": [
+        "an agent calls the model after every tool result, which costs more",
+        "fewer model calls with a workflow",
+        "the agent would spend tokens deciding steps that are already known",
+        "cheaper because the model is not called to choose each step",
+        "agent loops re-send the growing context at each step, costing more tokens"
+      ],
+      "rationale": "In an agent the model is called again after every tool result to choose the next step, and each call re-reads the growing context; for known steps that spend buys nothing. Answers about the model being unable to do the task miss that the issue is cost."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Code should own the control flow for the predictable part and the model only for the open-ended part. A prompt that lists the steps only asks the model to follow them; the model still owns the flow, so it can skip or reorder steps and every step still costs a model call.",
+      "distractors": {"a": "M18", "b": "M12", "c": "M17"}
+    }
+  ]
+}

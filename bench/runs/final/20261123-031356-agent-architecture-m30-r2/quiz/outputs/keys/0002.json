@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Your code fixes the order (load, draft, send) and the model only writes text inside a step, so the developer owns the control flow: a workflow. The number of model calls, running through a list unprompted, and the model making content choices do not make a system an agent; the model has to choose the steps.",
+      "distractors": {"a": "M23", "c": "M32", "d": "M30"}
+    },
+    {
+      "id": "q2",
+      "answer": "The steps are known in advance and the same every time, so code can fix them and no model call is spent choosing the next step.",
+      "accepted": [
+        "The steps are predictable, so code can fix the order",
+        "Same steps every time, so a workflow is enough and cheaper",
+        "Because the path is known ahead of time, the code can own the flow and avoid paying the model to decide",
+        "The sequence is fixed and known in advance",
+        "It does not need the model to decide what to do next",
+        "It is cheaper and more predictable because the steps never change"
+      ],
+      "rationale": "A fixed workflow is the better choice when the path is known and repeatable: the code fixes it, which is more predictable and cheaper than letting the model choose. A reason based on importance or difficulty rather than a predictable path shows M24."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "An agent loop is worth its cost when the next step depends on what the previous step found, so the path cannot be written in advance. Accuracy on technical topics, lower cost, and the cost of a mistake do not favour an agent; a costly mistake, if anything, argues for tighter control.",
+      "distractors": {"a": "M22", "b": "M33", "c": "M24"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Set steps for the common, predictable request avoid paying a model to decide what to do next, and the agent loop is kept for requests whose path cannot be known ahead. One agent for everything pays loop costs on easy requests, a workflow cannot grow a branch for every unforeseen case, and a cheaper model does not remove the loop's cost.",
+      "distractors": {"b": "M22", "c": "M28", "d": "M31"}
+    },
+    {
+      "id": "q5",
+      "answer": "It goes on to write the answer from the useless results, without searching again, because the code has no step for a second search.",
+      "accepted": [
+        "It does not search again; the code only runs one search",
+        "It writes the answer from the poor results or says it cannot find it, because the steps are fixed",
+        "Nothing more happens: no retry, since the developer did not write one",
+        "It goes on to the answer step anyway because the model cannot choose to search again",
+        "It cannot retry; a workflow only does the steps its code defines",
+        "It runs the second model call anyway, so the answer may be wrong or say nothing was found, because no step was written to handle bad results"
+      ],
+      "rationale": "In a workflow the code owns the path, so the program moves on to the next written step and the model cannot decide to search again unless the developer wrote that step. An answer that has the model retrying on its own describes an agent and shows M21."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "In Team A the model chooses each next action at run time, so it owns the control flow: an agent. In Team B the order of steps is written in code and the model only fills in two of them: a workflow. Who wrote the loop, the language, or where the model makes a decision does not decide it.",
+      "distractors": {"a": "M30", "b": "M29", "d": "M25"}
+    }
+  ]
+}

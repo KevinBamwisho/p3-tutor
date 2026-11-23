@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "The model keeps nothing between calls; it only has the block it is sent. Without the question and its own request, the numbers have no meaning to it. Believing it still holds the earlier call, or that a tool description records the conversation, shows the idea that the model remembers between steps.",
+      "distractors": {"a": "M7", "b": "M8", "c": "M10"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "A note that is saved but never loaded does nothing: the program must read the file and put the record into the next session's first call. Blaming the model's memory, a full window or retraining treats the model as something that carries or learns facts on its own.",
+      "distractors": {"a": "M3", "b": "M11", "c": "M12"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval brings in only the page a question needs, so the block stays small and each of the five or six calls is cheap. Whatever sits in the context is re-sent and paid for on every call, and more context is not automatically more accurate; notes suit short facts, not big sources.",
+      "distractors": {"b": "M13", "c": "M14", "d": "M15"}
+    },
+    {
+      "id": "q4",
+      "answer": "Each call re-sends the whole conversation so far, so the input grows with every turn.",
+      "accepted": [
+        "The earlier messages are sent again with every call, so more tokens are billed each time",
+        "The context gets longer each turn and the whole thing is sent to the model every call",
+        "The model has no memory, so the program re-sends the full history each time, which adds tokens",
+        "Because the whole history is included in each call, so it costs more tokens"
+      ],
+      "rationale": "The model keeps nothing between calls, so the program rebuilds the block from every earlier message, and every token in it is counted again on each call. A answer that blames longer questions, the model thinking harder or a one-off cost misses the re-sending."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Dani's name and unit are short, lasting facts about one user, so they belong in notes loaded at the start of each visit. The thickness is one fact from a big source, so it is retrieved when asked. Keeping lasting facts only in the context loses them at session end, and notes or the manual store are the wrong home for the other piece.",
+      "distractors": {"a": "M17", "c": "M15", "d": "M16"}
+    }
+  ]
+}

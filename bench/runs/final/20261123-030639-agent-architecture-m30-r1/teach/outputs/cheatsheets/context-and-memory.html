@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context, notes and retrieval</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Georgia, serif; line-height: 1.55; background: #fffdf8; color: #1f1d1a; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.8rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    code { background: #f3efe6; padding: 0.1em 0.3em; border-radius: 4px; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } code { background: #23211e; } }
+  </style>
+</head>
+<body>
+  <h1>Context, notes and retrieval</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>. The model only uses what is in its context on each call.</p>
+  <h2>Three terms</h2>
+  <ul>
+    <li><strong>Token:</strong> a small piece of text, roughly a word or part of one. Rough planning rule: tokens are about words &times; 1.3.</li>
+    <li><strong>Context window:</strong> the most text the model can take in one call, including its reply.</li>
+    <li><strong>Retrieval:</strong> searching stored text and putting only the relevant part into the context.</li>
+  </ul>
+  <h2>Where a fact lives</h2>
+  <table>
+    <tr><th>Kind</th><th>Lives in</th><th>Loaded when</th><th>Example</th></tr>
+    <tr><td>Instructions</td><td>The program</td><td>Every call</td><td>Assistant rules, tool list</td></tr>
+    <tr><td>Conversation</td><td>The program's list (gone at session end)</td><td>Every call, whole list re-sent</td><td>Question, tool requests, results</td></tr>
+    <tr><td>Note</td><td>A file written by the program</td><td>Session start</td><td>Maya passed laser training</td></tr>
+    <tr><td>Retrieved text</td><td>A manual store</td><td>When a question needs it</td><td>The lens page</td></tr>
+  </table>
+  <h2>Checks</h2>
+  <ul>
+    <li>Text sent in a request is the sum of all its calls, because each call re-sends earlier text.</li>
+    <li>Save small, stable facts. Do not save what changes (calendar) or has no later use.</li>
+    <li>Retrieval returns the best match, not always the right page.</li>
+  </ul>
+</body>
+</html>

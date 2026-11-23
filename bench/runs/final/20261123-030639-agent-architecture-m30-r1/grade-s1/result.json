@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 79270,
+  "stop_reason": "end_turn",
+  "session_id": "e1decec2-80db-4a17-adf3-121875f66d48",
+  "total_cost_usd": 0.29884390000000005,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 6294,
+    "cache_read_input_tokens": 124708,
+    "output_tokens": 3854,
+    "output_tokens_details": {
+      "thinking_tokens": 189
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6294,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 260,
+        "cache_read_input_tokens": 43610,
+        "cache_creation_input_tokens": 2616,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2616
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 11181,
+      "cacheReadInputTokens": 279749,
+      "cacheCreationInputTokens": 44616,
+      "webSearchRequests": 0,
+      "costUSD": 0.29884390000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3022,
+      "cacheCreationEphemeral5mInputTokens": 12974,
+      "cacheCreationEphemeral1hInputTokens": 31642,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwsopzfe-57256d54"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**3 of 6 correct.** q1 and q3 were correct, q5 and q6 were partial, and q2 and q4 were wrong.\n\n**Summary:** You have the loop, the step limit, and the idea that tool descriptions guide the choice. Work on explaining the reason behind each step, not only the action. First, redo q4 by listing each model call.\n\n**Next step (q4):** You answered 1 call, but the model only requests a tool and the program runs it, so each result starts a new model call. Write one line per model call for this run, starting each with what that call receives.\n\nI couldn't read the answer key myself because the key guard blocked it. The grade-reviewer checked my verdicts and misconception ids against the key, and I changed the draft where it found problems. The grades are in `grades/0001-s1.json`.",
+  "ttft_ms": 2829,
+  "type": "result",
+  "duration_ms": 42230,
+  "uuid": "bfd8456c-ff34-43ed-b1fa-07cde1c64b7c",
+  "ttft_stream_ms": 966,
+  "time_to_request_ms": 49,
+  "first_content_frame_ms": 967,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

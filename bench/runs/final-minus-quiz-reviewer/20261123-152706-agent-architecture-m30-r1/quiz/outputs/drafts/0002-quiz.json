@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace booking path works like this. A student types \"Put me on the laser cutter Friday at 3\". Python code calls the model once to pull out the machine and the time. Python then calls check_calendar, and if the slot is free it calls create_booking, and if not it replies that the slot is taken. A last model call writes the confirmation message. How should you classify this system?",
+      "options": [
+        {"id": "a", "text": "An agent, because it uses a model together with tools that act on the calendar"},
+        {"id": "b", "text": "A workflow, because the order of the steps is written in the Python code"},
+        {"id": "c", "text": "An agent, because the model has to understand the student's free-form sentence"},
+        {"id": "d", "text": "A workflow, because it makes only two model calls for each request"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate adds a rule to the booking path: if check_calendar returns an error, the Python code calls it again, up to three times, then gives up. They say, \"With retries it now decides for itself what to do, so it has become an agent.\" Is that right? Answer in one sentence, and say who chooses what happens after an error."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request in the makerspace goes through the same four steps in the same order: read the request, check the calendar, create the booking, send a confirmation. A teammate wants to build it as an agent \"so it can handle whatever students throw at it later\". Your sponsor's model budget is small. Which is your best argument at the design review?",
+      "options": [
+        {"id": "a", "text": "Agent: the extra flexibility will pay for itself, because the added model cost per request is small"},
+        {"id": "b", "text": "Agent: a model picks the order of tool calls more accurately than code that was fixed in advance"},
+        {"id": "c", "text": "Workflow: the steps are known in advance, so code can run them without paying a model to choose each one"},
+        {"id": "d", "text": "Workflow: an agent cannot be trusted to call the booking tools correctly, however many steps it is given"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Students also ask about the machines, such as \"Can the 3D printer handle flexible filament, and what do I change?\" Some answers sit on one manual page. Others send the assistant to a second manual after it reads the first, and how many lookups are needed cannot be known before it starts. Which design fits these questions best?",
+      "options": [
+        {"id": "a", "text": "An agent loop with search tools and a step limit, so the model decides whether to look again"},
+        {"id": "b", "text": "A fixed workflow that does one search, reads the top page and answers, because that is the cheapest"},
+        {"id": "c", "text": "A fixed workflow that searches every manual each time and answers from everything it found"},
+        {"id": "d", "text": "A fixed workflow of ten steps that covers every question pattern we can think of in advance"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your sponsor notices that the booking path costs less per request as a fixed workflow than it would as an agent, even though both use the same model and the same tools. In one sentence, what is the main reason?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The full assistant first makes one model call that labels each message as \"booking\" or \"question\". Python code then sends a booking message down the fixed four-step booking path, and sends a question message into a loop where the model chooses which manual searches to run and when to answer. Who owns the control flow?",
+      "options": [
+        {"id": "a", "text": "The model owns everything, since its label decides which path each message takes"},
+        {"id": "b", "text": "The code owns everything, since the code makes the final routing choice for each message"},
+        {"id": "c", "text": "The model owns the booking steps and the code owns the steps inside the question loop"},
+        {"id": "d", "text": "The code owns the routing and the booking steps, and the model owns the steps inside the question loop"}
+      ]
+    }
+  ]
+}

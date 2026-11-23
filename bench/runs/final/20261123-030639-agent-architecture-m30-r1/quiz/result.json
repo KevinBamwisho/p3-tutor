@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 129193,
+  "stop_reason": "end_turn",
+  "session_id": "eb285b22-660b-4f1d-9863-237105240c6c",
+  "total_cost_usd": 0.3725327,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7841,
+    "cache_read_input_tokens": 91166,
+    "output_tokens": 5796,
+    "output_tokens_details": {
+      "thinking_tokens": 2001
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7841,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 219,
+        "cache_read_input_tokens": 46577,
+        "cache_creation_input_tokens": 5853,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5853
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 16142,
+      "cacheReadInputTokens": 361152,
+      "cacheCreationInputTokens": 47269,
+      "webSearchRequests": 0,
+      "costUSD": 0.3725327,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6025,
+      "cacheCreationEphemeral5mInputTokens": 9423,
+      "cacheCreationEphemeral1hInputTokens": 37846,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwsoqmqr-cddc8a7e"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready at `quizzes/0002.json`, with its key at `keys/0002.json`. It has six items, four `mcq` and two `short`, and all of them check O4 (who owns the control flow, and when a fixed workflow is the better choice).\n\nThe quiz went through one review. I revised it from the findings and did not run a second review. There is no lesson on O4 yet, so the quiz is ahead of the lessons.\n\nI couldn't read `keys/0001.json` because a hook blocked it. I used new misconception ids M11–M21, so check them against the ids quiz 0001 already uses. The record is at `review-records/0002-quiz.md`.",
+  "ttft_ms": 18979,
+  "type": "result",
+  "duration_ms": 42687,
+  "uuid": "c0fb36d3-7d33-4820-b228-c2d9dd4a41f2",
+  "ttft_stream_ms": 952,
+  "time_to_request_ms": 53,
+  "first_content_frame_ms": 952,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

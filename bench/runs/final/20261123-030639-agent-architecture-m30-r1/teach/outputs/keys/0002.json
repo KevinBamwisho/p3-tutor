@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The program rebuilds the context on every call: instructions, tools, the question and every earlier tool request and result. Answering that only the latest result is read shows the belief that the model remembers earlier steps (M3) or that old results drop out (M12); answering that results wait until the model asks shows M13.",
+      "distractors": {"a": "M12", "b": "M13", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Each call re-sends the whole context, so 150,000 tokens of manuals across four calls is about 600,000 tokens billed, and recall degrades as the context grows. The wrong options treat cost as paid once (M14), think the model reads only the relevant parts (M15), or think a big window removes the cost and quality concern (M7).",
+      "distractors": {"b": "M14", "c": "M15", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "It saved the fact (Sam's training status) to a notes file on Monday, and loaded that note into the context on Wednesday.",
+      "accepted": [
+        "Saved a note on Monday and loaded it into the context on Wednesday",
+        "It wrote the training status to a file, then read it back into the instructions at the start of the new session",
+        "Wrote a note at the end, read the note at the start and gave it to the model",
+        "It stored the fact outside the model and put it back into the context in the new session"
+      ],
+      "rationale": "Both halves are needed: the program writes the fact outside the context when the session ends, and reads it back into the context when the next begins. Answers saying the model remembered it or learned it show M3; naming only the save, or only the load, is partial."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Notes suit small, stable facts about one person that cannot be recovered from a later question. A transcript is too large and mostly unneeded (M17), the calendar changes so it should be checked again (M16), and a manual section is large shared text that should be retrieved (M10).",
+      "distractors": {"a": "M17", "b": "M16", "c": "M10"}
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Retrieval returns the best match under its scoring, which may be the wrong page, and the model answers from whatever it is given. The wrong options blame a full window (M18), memory of earlier sessions (M3), or confuse retrieval with notes (M19).",
+      "distractors": {"a": "M18", "c": "M3", "d": "M19"}
+    }
+  ]
+}

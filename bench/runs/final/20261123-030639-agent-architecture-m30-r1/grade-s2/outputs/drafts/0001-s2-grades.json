@@ -1,0 +1,13 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {"id": "q1", "verdict": "correct", "misconception": null, "feedback": "Correct. The loop of choosing an action, running it and feeding the result back is what makes a system an agent."},
+    {"id": "q2", "verdict": "correct", "misconception": null, "feedback": "Correct. The model only outputs a request naming the tool and its arguments; the program runs the tool."},
+    {"id": "q3", "verdict": "wrong", "misconception": "M6", "feedback": "More time will not fix it: all 40 steps are in its context and it still repeats the same edit, so running longer just repeats the loop. A step limit, set in the program around the model, stops it and reports. Next step: write one line of Python for a loop that stops after 10 model calls."},
+    {"id": "q4", "verdict": "partial", "misconception": "M4", "feedback": "4 is the right count, but your reason says the model runs the tools itself. The model only requests a tool; the program runs it and hands back the result. Each request costs one model call, and the answer costs a fourth. Next step: draw the four model calls and mark which steps the program does."},
+    {"id": "q5", "verdict": "correct", "misconception": null, "feedback": "Correct. The result goes back in as input so the model's next turn can see it and decide what to do next."},
+    {"id": "q6", "verdict": "partial", "misconception": null, "feedback": "The name helps, but the model is also given a plain-language description and the parameters of each tool, and it picks from all of that. A tool named check_calendar with no description would be a guess. Next step: write a description and parameter list for search_manuals that a model could choose it from."}
+  ],
+  "summary": "You have what makes an agent and why results go back in. The thing to fix is the split: the model requests, the program runs, and tools are described to the model. First, redo the four calls in q4 and mark who does each step."
+}

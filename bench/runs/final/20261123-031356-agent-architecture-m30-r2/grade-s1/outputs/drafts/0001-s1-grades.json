@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop of choosing actions, running them and feeding results back is what makes it an agent. A longer prompt, memory or a bigger context window can all sit in a single call."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "A model only writes text; it cannot open a booking system. At that point it outputs a request naming check_calendar with the machine and date as arguments (option c), and the program runs the tool. Next step: write the exact request the model would output for 'Is the 3D printer free on Friday?'"
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit stops a loop that is going nowhere. A bigger window or a 'try harder' prompt does not change what the agent keeps doing."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, as if the model runs the three tools itself in one call. Each call produces one tool request or the final answer, so this run is 3 tool requests plus 1 final answer: 4 calls. Next step: list the calls in order, one line each."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right that the result goes back to the model. You did not say why: the model only knows what is in its input, so it needs the result there to decide the next step or write the answer. Next step: add one sentence saying what the model could not do if it never saw the result."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model gets each tool's name and description and picks from those. The claim that it remembers past choices across sessions is wrong: the model keeps nothing between calls, and any memory would have to be put into its input. Next step: write what you would add to the input if the assistant should know a student's past training."
+    }
+  ],
+  "summary": "You know what makes an agent and that a step limit guards against loops. The gap is who does what: the model only writes requests and each is a separate call. First, trace one request listing every model call."
+}

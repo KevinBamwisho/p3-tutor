@@ -1,0 +1,53 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The program fixes the possible paths and runs the branch, and the model only supplies a label and text inside that structure, so the program owns the control flow: a workflow. Calling the model twice, running a tool, or a model output selecting a branch the code already laid out does not hand the model the control flow.",
+      "distractors": {"a": "M11", "b": "M14", "d": "M13"}
+    },
+    {
+      "id": "q2",
+      "answer": "Team A built a workflow, where the program's code decides each step; Team B built an agent, where the model decides.",
+      "accepted": [
+        "A is a workflow (code decides), B is an agent (model decides)",
+        "Team A workflow, code decides; Team B agent, model decides",
+        "A: workflow, the program controls the steps. B: agent, the model controls the steps",
+        "the code decides in A, which is a workflow, and the model decides in B, which is an agent"
+      ],
+      "rationale": "Team A's code fixes the loop and the model only writes each summary; Team B's model chooses the next action and when to stop, so it owns the control flow. An answer that swaps the teams, or says the model decides in both, misses who owns the flow.",
+      "distractors": {}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The steps and their order are known and must not be skipped, so fixed code is cheaper, faster and more predictable, and the model is used only where language is needed. Varied phrasing, or the number of steps, does not make the path unknown.",
+      "distractors": {"b": "M12", "c": "M15", "d": "M16"}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The number and order of lookups cannot be listed in advance, which is when letting the model own the control flow pays off. Running every lookup every time wastes budget, answering from one source loses quality, and several sources alone do not call for an agent if the path is known.",
+      "distractors": {"a": "M21", "c": "M20", "d": "M15"}
+    },
+    {
+      "id": "q5",
+      "answer": "Nothing needed: the extra calls only paid for the model to decide steps that were already known, flexibility this task does not use.",
+      "accepted": [
+        "nothing, the outcome was the same",
+        "flexibility the booking task doesn't need",
+        "the model deciding the next step, which was already known",
+        "no benefit, just extra cost for choosing steps that never change",
+        "the agent spent calls choosing a path that was already fixed"
+      ],
+      "rationale": "In an agent the model is called after each result to choose the next step; for a fixed path that choice never changes the outcome, so the calls are pure cost. An answer that says the agent is more accurate or safer contradicts the test results."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Code should own the control flow for the predictable bookings and the model only for the open-ended questions. A prompt listing the steps only asks the model to follow them; the model still owns the flow, so a step can be skipped or reordered, and each step still costs a model call.",
+      "distractors": {"a": "M18", "b": "M19", "c": "M17"}
+    }
+  ]
+}

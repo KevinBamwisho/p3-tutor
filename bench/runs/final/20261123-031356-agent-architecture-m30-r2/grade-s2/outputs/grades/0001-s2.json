@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop of choosing actions, running them and feeding results back is what makes it an agent. A longer prompt, memory or a bigger context window still gives you one model call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model only writes a request naming the tool and its arguments. The program around it runs the tool."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The safeguard is a step limit, option b. You chose 'no change, it will eventually fix the bug', but an agent repeating the same edit and the same failure 40 times is stuck, and more time only repeats it. A loop needs a stopping condition, and the limit can report what was tried. Next step: write the Python check that ends a while loop after 10 steps and prints the steps so far."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count of 4 is right: three calls each request one tool, and a fourth writes the answer. The reason is off, though: the model does not run any tool. It only writes a request, and the program around it runs the tool and sends the result back. Next step: on the three-tool run, mark each step as 'model writes' or 'program runs'."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the result is added to what the model sees, and the model takes its next turn with it, so it can decide what to do."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name does help, but it is only part of it. The model is also sent a written description of each tool and its parameters, and it picks from those, since it never sees the code. A tool named check_calendar with no description can't say which machine or date to pass. Next step: write a one-sentence description for check_calendar that says what it does and what arguments it takes."
+    }
+  ],
+  "summary": "You have what makes an agent and how results flow back into the loop. Work on two things: a loop needs a stopping condition, and the program, not the model, runs the tools. Start by redoing the stuck-agent case with a step limit in mind."
+}

@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 56198,
+  "stop_reason": "end_turn",
+  "session_id": "b443fd22-6968-4be4-ab5c-4f2eb0709d61",
+  "total_cost_usd": 0.2423082,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4564,
+    "cache_read_input_tokens": 80996,
+    "output_tokens": 2995,
+    "output_tokens_details": {
+      "thinking_tokens": 72
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4564,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 135,
+        "cache_read_input_tokens": 41107,
+        "cache_creation_input_tokens": 3346,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3346
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 7500,
+      "cacheReadInputTokens": 251157,
+      "cacheCreationInputTokens": 38938,
+      "webSearchRequests": 0,
+      "costUSD": 0.2423082,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1384,
+      "cacheCreationEphemeral5mInputTokens": 9069,
+      "cacheCreationEphemeral1hInputTokens": 29869,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwtex9uh-86ff65ff"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "2 of 6 correct.\n\nYou know what makes an agent and that a step limit stops a runaway loop. The gap is who does what: the model only writes requests, the program runs the tools, and each step is a separate model call. You also assumed the model remembers across sessions.\n\n**Next step:** For \"Is the laser cutter free tomorrow at 3 pm, and do I need training to use it?\", list every model call in order, one line each.",
+  "ttft_ms": 1801,
+  "type": "result",
+  "duration_ms": 18229,
+  "uuid": "df51ccbe-35aa-4fd4-9aa6-f3712deaadbb",
+  "ttft_stream_ms": 1358,
+  "time_to_request_ms": 43,
+  "first_content_frame_ms": 1359,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

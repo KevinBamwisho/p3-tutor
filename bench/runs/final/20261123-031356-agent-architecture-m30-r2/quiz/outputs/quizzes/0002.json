@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A workflow is a system whose steps are laid out in code; an agent is a system where the model chooses its own steps. Your makerspace assistant also sends reminders. Each week, your Python code loads the students whose training expires within 7 days. For each student, a model call drafts a short reminder email, and your code sends it. How would you classify this design?",
+      "options": [
+        {"id": "a", "text": "An agent, because it makes a model call for every student and so makes many model calls"},
+        {"id": "b", "text": "A workflow, because the sequence of load, draft and send is decided by your program, not the model"},
+        {"id": "c", "text": "An agent, because it works through a whole list of students without anyone prompting it each time"},
+        {"id": "d", "text": "An agent, because the model decides what each reminder says to each student"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate wants to build the \"Is the laser cutter free tomorrow?\" feature as an agent loop. You want a fixed workflow: a model call reads the machine and date from the question, your code calls check_calendar, and a model call writes the reply. In one sentence, give your reason."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student writes, \"My laser cuts keep burning at the edges.\" You are deciding whether this request should be handled by an agent loop rather than a fixed workflow. Which reason best supports choosing the agent loop?",
+      "options": [
+        {"id": "a", "text": "Agents are more accurate than workflows whenever the topic is technical, as it is here"},
+        {"id": "b", "text": "An agent costs less per request, because the model skips any step it does not need"},
+        {"id": "c", "text": "A burnt cut can ruin expensive material, so the model should be in charge of the response"},
+        {"id": "d", "text": "Which manual page or setting to check next depends on what the last check turned up"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In your logs, about 80% of requests are \"Which machines do I still need training for?\" and the rest are varied: odd faults, mixed questions, project advice. Which design best fits this traffic and a small budget?",
+      "options": [
+        {"id": "a", "text": "Your code spots the training question and runs set steps; every other request goes to an agent loop"},
+        {"id": "b", "text": "One agent loop for every request, so that the model can handle both kinds without extra code to maintain"},
+        {"id": "c", "text": "One workflow for every request, with a new branch added each time an odd request shows up in the logs"},
+        {"id": "d", "text": "One agent loop for every request, run on a cheaper model so that the cost per request stays low"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your manual-question feature works like this: a model call writes a search query, your code runs search_manuals with it, and a second model call writes the answer from the results. A student asks something, and the search results come back useless. What does the program do next, and why?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Two teams build a makerspace assistant. Team A's code repeats this: send the conversation and the tool list to the model, do what it returns, add the result, and stop when the model returns an answer. Team B's code runs three steps in this order: a model call reads the machine and date from the message, check_calendar is called with them, and a model call writes the reply. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "Both are agents, because in each one the model makes a decision that shapes what happens"},
+        {"id": "b", "text": "Team B's is an agent because the model reads the request, and Team A's is a workflow because the team wrote the loop"},
+        {"id": "c", "text": "Team A's is an agent and Team B's is a workflow, because only in A does the model choose the next step"},
+        {"id": "d", "text": "Both are workflows, because both are Python programs that the team wrote and that run the tools"}
+      ]
+    }
+  ]
+}

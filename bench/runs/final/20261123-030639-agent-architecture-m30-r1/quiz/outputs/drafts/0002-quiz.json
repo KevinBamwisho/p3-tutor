@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who steers",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate builds the makerspace assistant's question handler like this. Step 1: the model reads the student's message and replies with one word, \"manual\" or \"booking\". Step 2: the Python code sees the word and runs either the manual-search function or the calendar function. Step 3: the model is called again with the result and writes the reply. Which description fits this design best?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model is called more than once and its output decides what happens next"},
+        {"id": "b", "text": "An agent, because it uses tools to look things up before it answers"},
+        {"id": "c", "text": "A workflow, because the code lays out the possible paths and the model fills in steps along them"},
+        {"id": "d", "text": "Neither, because a system that calls a model on every step is not a workflow"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student writes, \"Book the 3D printer for Friday.\" In the makerspace assistant, something has to decide whether the calendar is checked before the training record is checked. Who or what makes that decision if the assistant is built as an agent, and who or what makes it if it is built as a workflow? Answer in one sentence."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request goes through the same four steps: check the calendar for the slot, check the student's training record, create the booking, then send a confirmation message. Students word their requests in many different ways, and the sponsor's model budget is small. Which design would you defend at the design review?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow where code runs the four steps in order and the model only reads the request and writes the confirmation"},
+        {"id": "b", "text": "An agent with the four tools, because requests are worded so differently that only a model can handle them"},
+        {"id": "c", "text": "An agent with the four tools, because a task with four steps is too long for fixed code to manage"},
+        {"id": "d", "text": "Four separate agents, one per step, so that each one can focus on a single job"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks, \"My laser cutter keeps leaving scorch marks on acrylic. What should I change?\" Answering well might need the machine manual, the maintenance log, a settings table, or all three, and what to look up next depends on what the last lookup returned. Which design fits this request?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow that always runs the manual, the log and the settings table, then writes the answer"},
+        {"id": "b", "text": "An agent that picks each lookup after seeing the previous result, and stops when it has enough"},
+        {"id": "c", "text": "A fixed workflow that runs the manual search first and answers from it, since the manual is the main source"},
+        {"id": "d", "text": "An agent, because any question that involves more than one source needs a model in charge of the steps"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your sponsor asks, \"The booking steps never change, so why not give the model the four tools and let it work the steps out each time?\" Give one reason, tied to the budget, for keeping those steps in fixed code."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team's logs show that most requests are bookings with the usual four steps, and the rest are open-ended troubleshooting questions like the scorch-mark one. A teammate says, \"Let's make it one agent and write the booking steps in its system prompt, in order, so it follows them.\" What is the best response?",
+      "options": [
+        {"id": "a", "text": "Agree, since an agent told the steps in order now follows a fixed workflow, so one design covers both kinds"},
+        {"id": "b", "text": "Agree, since a single agent is simpler and the cheapest way to handle requests of every kind"},
+        {"id": "c", "text": "Disagree, and build one fixed workflow with a branch for every kind of troubleshooting problem"},
+        {"id": "d", "text": "Disagree, and let code send bookings down a fixed workflow and only troubleshooting to an agent"}
+      ]
+    }
+  ]
+}

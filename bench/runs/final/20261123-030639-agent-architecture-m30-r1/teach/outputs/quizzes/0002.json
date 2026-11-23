@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks the makerspace assistant: \"Book the 3D printer for Tuesday and tell me how to clean the bed.\" The model requests check_calendar, then book_slot, then search_manuals, and then writes its answer in a fourth call. What does the model read in that fourth call?",
+      "options": [
+        {"id": "a", "text": "Only the manual page, since the calendar and booking results were already acted on in earlier calls"},
+        {"id": "b", "text": "The instructions, tools and question, with the three tool results held by the program until the model asks to see them"},
+        {"id": "c", "text": "The instructions, tools and question, plus all three tool requests and their results"},
+        {"id": "d", "text": "The latest tool result and the question, because the model keeps its earlier steps in its own memory"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team's machine manuals total about 150,000 tokens. The model you chose has a window of 1,000,000 tokens, so a teammate proposes putting every manual into the instructions and dropping search. A typical request takes four model calls. What is the best assessment of the proposal?",
+      "options": [
+        {"id": "a", "text": "It fits, but the manuals are sent again on each of the four calls, so a request pays for about 600,000 tokens and recall can degrade"},
+        {"id": "b", "text": "It fits, and the manuals are billed once per request when the model first reads them, so four calls cost about 150,000 tokens"},
+        {"id": "c", "text": "It fits, and cost stays low because the model reads the passages that match the question and skips the rest"},
+        {"id": "d", "text": "It fits, so cost and quality are unaffected; size becomes a concern when the manuals grow past the window"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "On Monday, Sam told the assistant in chat that he finished vinyl cutter training. On Wednesday he opens a new chat and the assistant greets him by saying he is cleared for the vinyl cutter. The model itself was not changed or retrained in between. Name what the program did at the end of Monday's session and what it did at the start of Wednesday's."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "At the end of each visit, your program can write one of these items to the student's notes file for next time. Which one belongs there?",
+      "options": [
+        {"id": "a", "text": "The word-for-word transcript of the visit, so the next session can pick up exactly where this one stopped"},
+        {"id": "b", "text": "This week's laser cutter calendar, so the next session can answer availability questions without a tool call"},
+        {"id": "c", "text": "The 30-page vinyl cutter manual section the student read, so it is at hand on the next visit"},
+        {"id": "d", "text": "That the student prefers morning slots and passed laser cutter training"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks: \"What speed should I cut 3 mm acrylic at on the laser cutter?\" The assistant calls search_manuals, which scores pages by counting matching words. It returns the vinyl cutter's acrylic-blade page, which mentions acrylic, cut and speed many times, and the assistant answers with vinyl cutter settings. The laser cutter page exists in the manual store. What best explains the wrong answer?",
+      "options": [
+        {"id": "a", "text": "The window was full, so the laser cutter page was cut off before the model could read it"},
+        {"id": "b", "text": "Retrieval returns the best-scoring match, which can be the wrong page, and nothing in the loop warns the model"},
+        {"id": "c", "text": "The model forgot the laser cutter settings it had been given in earlier sessions"},
+        {"id": "d", "text": "The laser cutter manual was never saved as a note, so the model had no settings to give"}
+      ]
+    }
+  ]
+}

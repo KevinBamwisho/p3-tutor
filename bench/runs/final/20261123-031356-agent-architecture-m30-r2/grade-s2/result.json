@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 91662,
+  "stop_reason": "end_turn",
+  "session_id": "7f251d31-ea21-4a13-9878-0f6aa19455e0",
+  "total_cost_usd": 0.3305531,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 6731,
+    "cache_read_input_tokens": 175689,
+    "output_tokens": 3946,
+    "output_tokens_details": {
+      "thinking_tokens": 270
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6731,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 153,
+        "cache_read_input_tokens": 47447,
+        "cache_creation_input_tokens": 308,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 308
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 11676,
+      "cacheReadInputTokens": 447371,
+      "cacheCreationInputTokens": 47691,
+      "webSearchRequests": 0,
+      "costUSD": 0.3305531,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3059,
+      "cacheCreationEphemeral5mInputTokens": 14520,
+      "cacheCreationEphemeral1hInputTokens": 33171,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwteynrd-5bee839e"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "3 of 6 correct. The other three were partial or wrong (q3 wrong, q4 and q6 partial).\n\nYou have what makes an agent and how results flow back into the loop. Work on two things: a loop needs a stopping condition, and the program, not the model, runs the tools. Start by redoing the stuck-agent case with a step limit in mind.\n\n**Next step (q3):** write the Python check that ends a `while` loop after 10 steps and prints the steps so far.",
+  "ttft_ms": 3035,
+  "type": "result",
+  "duration_ms": 46272,
+  "uuid": "e8689436-7550-4687-a054-888baefe02a7",
+  "ttft_stream_ms": 1271,
+  "time_to_request_ms": 66,
+  "first_content_frame_ms": 1272,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

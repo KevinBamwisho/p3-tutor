@@ -1,0 +1,54 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The code decides every next step (extract, check, book or refuse, confirm); the model only fills in steps, so this is a workflow. Using a model and tools, or reading free text, does not make a system an agent; owning the control flow does.",
+      "distractors": {"a": "M21", "c": "M22", "d": "M21"}
+    },
+    {
+      "id": "q2",
+      "answer": "No, it is still a workflow: the code decides what happens after an error",
+      "accepted": [
+        "no, the code still decides",
+        "no, the Python code chooses what happens after an error, so it is still a workflow",
+        "no, it is still a workflow because the code, not the model, chooses",
+        "no, the code decides what happens next, so it is a fixed workflow",
+        "it is still a workflow; the programmer's code decides what happens after an error"
+      ],
+      "rationale": "A retry rule is control flow written ahead of time by the developer, so the code still owns it and the system is a workflow. Saying yes shows M23: treating any branching or adaptive behaviour as agency, instead of asking who chooses the next step."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "When the steps are known in advance, code can run them for free and in a predictable order, so a model call to choose each step is wasted budget. Wrong answers lean on flexibility (M24), claim models sequence better than fixed code (M25), or distrust agents with tools (M26).",
+      "distractors": {"a": "M24", "b": "M25", "d": "M26"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "When the number and order of lookups depend on what the assistant reads, the model has to own the control flow, so an agent loop with a step limit fits. Options b, c and d are fixed workflows that cannot adapt: b is cheap but cuts off the second lookup, c brute-forces cost, and d assumes every pattern can be listed up front (M27).",
+      "distractors": {"b": "M24", "c": "M27", "d": "M27"}
+    },
+    {
+      "id": "q5",
+      "answer": "The agent spends extra model calls deciding each next step, while the workflow's code decides for free",
+      "accepted": [
+        "the agent needs more model calls to decide what to do next",
+        "an agent pays for the model to choose each step; in a workflow code chooses",
+        "fewer model calls, because code decides the steps",
+        "the agent makes extra model calls to plan and choose steps, the workflow does not",
+        "agent loops use more model calls and tokens because the model decides every step",
+        "the workflow needs fewer model calls because the steps are fixed in code"
+      ],
+      "rationale": "Every step an agent chooses is another model call that re-reads the growing history, which costs tokens. In a workflow, ordinary code picks the next step at no model cost."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Control flow is owned per part: code fixes the routing and booking steps, and the model chooses the steps only inside the question loop, so the system is a hybrid. Treating the whole system as one or the other shows M28.",
+      "distractors": {"a": "M28", "b": "M28", "c": "M28"}
+    }
+  ]
+}

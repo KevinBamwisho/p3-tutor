@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate edits the stats assistant's program to save tokens. On each model call it now sends the instructions, the tool descriptions and only the newest message. The analyst asks, \"How many points did Okafor score in the last five games?\" The model requests get_box_scores, and the program runs it. The program then calls the model with just the tool result, [22, 18, 31, 15, 24]. What does the model do?",
+      "options": [
+        {"id": "a", "text": "It answers correctly, because it handled the analyst's question one call earlier and still holds it"},
+        {"id": "b", "text": "It answers correctly, because the tool description records what was asked in the last call"},
+        {"id": "c", "text": "It asks the program to resend the earlier turns, since it can tell that some are missing"},
+        {"id": "d", "text": "It cannot say what the five numbers are for, because the question was not part of what it received"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday, a student told the makerspace assistant they had finished laser cutter training. The model requested save_note, and the logs show the program ran it. notes.json on disk holds the student's record. On Tuesday the same student asks to book the laser cutter, and the assistant asks whether they have had the training. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "Overnight the model forgot Monday's chat, so the record has to be said to it again"},
+        {"id": "b", "text": "Monday's chat filled the context window, which pushed the saved record out before Tuesday began"},
+        {"id": "c", "text": "The model has not been updated with the new record, so it will learn it at its next retraining"},
+        {"id": "d", "text": "The program did not read notes.json and put the record into the first call on Tuesday"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your sponsor's budget is small. The makerspace has 300 pages of machine manuals, about 120,000 tokens in all, and a typical student session takes five or six model calls. Students ask one narrow question at a time, such as a spec or a cleaning step, and the answers must stay accurate. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Give the assistant a search tool that returns the page a question needs"},
+        {"id": "b", "text": "Load all the manuals at the start of each session, so they are paid for once and stay available"},
+        {"id": "c", "text": "Switch to a model whose window is big enough to hold every manual in each call"},
+        {"id": "d", "text": "Keep the manuals in the notes file, so they are saved between sessions and ready at the start"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student chats with the assistant for 30 turns. The questions are all about the same length, yet the usage log shows each model call costing more than the one before. In one sentence, why?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student writes, \"I'm Dani, and I want every measurement in inches.\" Then Dani asks for the maximum acrylic thickness on the laser cutter, which the manual gives in millimetres. Dani visits every week. Which design handles both the name and unit and the thickness question well?",
+      "options": [
+        {"id": "a", "text": "Keep the name and unit in this chat's context, and fetch the specs page for the thickness"},
+        {"id": "b", "text": "Save the name and unit in notes for later visits, and fetch the specs page for the thickness"},
+        {"id": "c", "text": "Save the name, the unit and the specs page in notes, so the next visit has everything ready"},
+        {"id": "d", "text": "Store the name and unit alongside the manual pages, and let the search tool fetch all of it"}
+      ]
+    }
+  ]
+}
