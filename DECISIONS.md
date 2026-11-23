@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+I think the tutor skill fix in Round 2 made the biggest difference. It stopped treating a request for an analogy like someone asking for a quiz answer, and it stopped giving hints that pointed at the correct option. The next run passed all 6 tutor probes instead of 4, with no leaks.
 
 ---
 
@@ -36,7 +36,7 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+I think the quiz reviewer earned its cost. It caught questions that gave away answers and improved weak options, although tokens went from 144.7k to 741.3k. The lesson reviewer didn't seem worth it. It more than doubled teach tokens from 1.12M to 2.44M, and while length improved, the lesson was still dense and my overall rating dropped.
 
 ---
 
@@ -46,7 +46,7 @@ TODO: your answer to prompt 2.
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+I don't think splitting teach paid off enough. My overall lesson rating stayed at 4/5, while technical correctness and alignment both dropped. Teach tokens also increased from 2.44M to 3.24M, and the new lesson missed part of the objective about managing growing history. I wouldn't pay that extra cost again unless the split clearly improved the lesson.
 
 ---
 
