@@ -138,11 +138,11 @@ I'd fix the missing explanation of managing growing context first. The lesson sa
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 2026-11-25
 
-**Topic:** TODO
+**Topic:** dynamic-programming, LCS state and recurrence
 
-TODO
+I asked the tutor to help me understand LCS states and recurrences, and the session took about 15 minutes including a short lesson and quiz. The tutor adapted when I switched from a step by step walkthrough to a five minute lesson, which included worked examples, hidden solutions, and a Python exercise. It also caught my confusion about subsequences needing to be contiguous and helped correct it, and I scored 4/4 on the quiz. I didn't run into any major issues, so I wouldn't change anything based on this session.
 
 ### Session 2
 

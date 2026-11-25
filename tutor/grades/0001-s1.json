@@ -1,0 +1,31 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Both logs end in M, so the M goes on the end of the best pairing of FT and FMT: dp[2][3] + 1 = 3, the FTM."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. T and F differ, so at least one of them is unused. Drop each in turn and keep the larger: max(2, 3) = 3."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, they match: 5 = 4 + 1 is the match formula at work on the diagonal."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The classmate assumes they know which last character is unused. Here it's Y's F, because X's T pairs with Y's first T, so the rule has to try both drops and keep the larger."
+    }
+  ],
+  "summary": "You can pick the right case from the last characters and justify both, including why a mismatch tries both drops. To sharpen: read a table backward from all three neighbors, not the diagonal alone. First, check X = WL, Y = W, where dp[2][1] sits 1 above its diagonal though the last characters differ."
+}

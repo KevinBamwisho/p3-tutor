@@ -1,0 +1,43 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "The LCS recurrence: match or no match",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Two players' shot logs record the type of each attempt: F for free throw, T for three-pointer, M for mid-range. X = FTM and Y = FMTM. You are filling the LCS table, where dp[i][j] is the LCS length of the first i shots of X and the first j shots of Y. So far dp[2][2] = 1, dp[2][3] = 2, dp[2][4] = 2 and dp[3][3] = 2. What is dp[3][4], and why?",
+      "options": [
+        {"id": "a", "text": "2, the larger of the cell above and the cell to the left (both 2), since either final M might go unused"},
+        {"id": "b", "text": "1, only the matching M is certain, since F and T are not next to each other in Y and the count restarts at the M"},
+        {"id": "c", "text": "2, the diagonal cell dp[2][3], since the matching M is already counted inside that cell"},
+        {"id": "d", "text": "3, the diagonal cell dp[2][3] plus 1, since the matching M can be added to the end of the best shorter pair"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Same shot-type codes, new logs: X = FTMT and Y = FMTF. Each log has four shots. You have dp[3][3] = 2, dp[3][4] = 2 and dp[4][3] = 3. What is dp[4][4], and why?",
+      "options": [
+        {"id": "a", "text": "2, the diagonal dp[3][3], since two final shots that disagree are both dropped together"},
+        {"id": "b", "text": "3, the larger of dp[3][4] and dp[4][3], since one of the two final shots is left out of the best pairing"},
+        {"id": "c", "text": "2, the smaller of dp[3][4] and dp[4][3], since the pairing has to fit inside both shorter logs"},
+        {"id": "d", "text": "4, the larger of dp[3][4] and dp[4][3] plus 1, since each log gained one more shot"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A teammate's printout of an LCS table for two shot logs of 7 shots each shows dp[i-1][j-1] = 4, dp[i-1][j] = 4, dp[i][j-1] = 4 and dp[i][j] = 5. The logs themselves are covered. What does the 5 tell you about X[i-1] and Y[j-1]?"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A classmate writes the rule for cells where the last characters differ as dp[i][j] = dp[i-1][j], reasoning that X's last character is the one left out. For X = T and Y = TF the rule gives the wrong LCS length. In a short phrase, what is wrong with the classmate's reasoning?"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "quiz": "0001",
+  "learner": "learner",
+  "answers": [
+    {"id": "q1", "response": "d"},
+    {"id": "q2", "response": "b"},
+    {"id": "q3", "response": "X[i-1] and Y[j-1] are the same shot type (they match), because dp[i][j] increased by 1 over the diagonal dp[i-1][j-1]."},
+    {"id": "q4", "response": "It ignores dropping Y's last character (dp[i][j-1]), which is needed when X's last character matches an earlier shot in Y."}
+  ]
+}

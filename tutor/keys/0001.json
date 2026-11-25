@@ -1,0 +1,29 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "Both logs end in M, so it is a match and dp[3][4] = dp[2][3] + 1 = 3 (FTM is a common subsequence). Any common subsequence that skips the matched M can have it added, so the best one uses it; taking the max of above and left gives 2 and undercounts.",
+      "distractors": {"a": "M1", "b": "M3", "c": "M5"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The last shots T and F differ, so at least one is unused: try dropping each and keep the larger, dp[4][4] = max(2, 3) = 3 (FMT). Wrong answers show a mismatch handled like a match (+1), cutting both characters, or picking the smaller neighbor.",
+      "distractors": {"a": "M2", "c": "M7", "d": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": "they are equal (a match)",
+      "accepted": ["they match", "they are equal", "match", "equal", "they are the same character", "X[i-1] == Y[j-1]", "X[i-1] equals Y[j-1]", "the last characters match", "the last characters are equal", "they are the same"],
+      "rationale": "If the last characters differed, dp[i][j] would be max(4, 4) = 4, so a 5 can only come from a match, where dp[i][j] = dp[i-1][j-1] + 1 = 5. A learner who says they differ is treating the max of up and left as able to grow past its inputs."
+    },
+    {
+      "id": "q4",
+      "answer": "either last character could be the unused one, so both cells must be tried",
+      "accepted": ["the unused character may be Y's last, not X's", "it might be Y's last character that is left out", "you do not know which last character is unused", "you have to try both and take the max", "it ignores dp[i][j-1]", "it ignores the cell to the left", "dropping X's last character throws away the shared T when Y's last character is the unused one", "it only drops X's character but the unused one could be Y's"],
+      "rationale": "At least one last character is unused, but nothing says it is X's: for X = T and Y = TF it is Y's F, so the answer is in dp[1][1] = 1, not dp[0][2] = 0. Hence the max of both one-shorter cases. A wrong answer here shows M6, assuming a fixed character is always the one dropped."
+    }
+  ]
+}
