@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Designing 2D states for LCS and edit distance",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Edit distance turns string A (length n) into string B (length m) using insert, delete and replace, each costing 1. Which meaning of dp[i][j] lets the answer be read from dp[n][m]?",
+      "options": [
+        {"id": "a", "text": "Whether the characters A[i] and B[j] are equal"},
+        {"id": "b", "text": "The longest common subsequence of A[:i] and B[:j]"},
+        {"id": "c", "text": "The fewest edits to turn A[:i] into B[:j]"},
+        {"id": "d", "text": "The number of edits made at position i and j"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In edit distance, dp[i][j] is the fewest edits to turn A[:i] into B[:j]. For one cell, A[i] and B[j] differ (1-indexed characters), dp[i-1][j-1] = 2, dp[i-1][j] = 3 and dp[i][j-1] = 1. What is dp[i][j]?",
+      "unit": "edits"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "For longest common subsequence, dp[i][j] is the LCS length of A[:i] and B[:j]. When A[i] and B[j] differ, which recurrence is correct?",
+      "options": [
+        {"id": "a", "text": "dp[i][j] = dp[i-1][j-1], dropping both characters"},
+        {"id": "b", "text": "dp[i][j] = max(dp[i-1][j], dp[i][j-1])"},
+        {"id": "c", "text": "dp[i][j] = dp[i-1][j] only if A[i] occurs later in B"},
+        {"id": "d", "text": "dp[i][j] = dp[i-1][j-1] + 1, counting the nearest match"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In edit distance from A to B, with dp[i][j] the fewest edits to turn A[:i] into B[:j], A[i] and B[j] differ. Name the three operations and, for each, the earlier cell whose value you add 1 to."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A learner defines dp[i][j] as 'the best action (match, skip A[i] or skip B[j]) to take at position i, j'. What is the main problem with this state?",
+      "options": [
+        {"id": "a", "text": "It stores a choice, but a state should store the value of a subproblem, such as the best score for a prefix pair; the recurrence makes the choice"},
+        {"id": "b", "text": "It is fine as written, since the best local action at each cell always builds the optimal global answer, so no recurrence is needed"},
+        {"id": "c", "text": "It needs a third index for the action, because two indices cannot hold the best decision made at a cell, so the table must be 3D"},
+        {"id": "d", "text": "It stores the characters instead of numbers, so the table can only be filled once the strings are fully known, which makes it too slow"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "For edit distance from A to B with dp[i][j] the fewest edits to turn A[:i] into B[:j], give the base cases dp[i][0] and dp[0][j] and say why each has that value."
+    }
+  ]
+}

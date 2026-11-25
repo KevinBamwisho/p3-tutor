@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Longest common subsequence: the 2D table",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "You build the LCS table for a string of length 4 and a string of length 6, including the row and column for empty prefixes. How many cells does the whole table have?",
+      "unit": "cells"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "While filling an LCS table, the current letters differ. The cell above holds 3, the cell to the left holds 4, and the diagonal cell holds 3. What value goes in the current cell?",
+      "options": [
+        {"id": "a", "text": "3, copied from the diagonal cell"},
+        {"id": "b", "text": "4, the larger of above and left"},
+        {"id": "c", "text": "5, the diagonal plus one more"},
+        {"id": "d", "text": "0, because the letters differ"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "What is the length of the longest common subsequence of \"AGGTAB\" and \"GXTXAYB\"?",
+      "unit": "characters"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O2",
+      "stem": "In the LCS table, why is every cell in row 0 and column 0 equal to 0? Answer in one sentence."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A bottom-up LCS solution fills every cell for strings of lengths m and n, doing constant work per cell. What is its time complexity?",
+      "options": [
+        {"id": "a", "text": "O(m + n), one pass over each string"},
+        {"id": "b", "text": "O(2^(m+n)), every subsequence is tried"},
+        {"id": "c", "text": "O(m * n), one step per table cell"},
+        {"id": "d", "text": "O(min(m, n)), only the shorter string"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked 'plain recursion already computes each step only once', but plain recursion recomputes: for step 5 it calls step 3 twice, once from step 4 and once directly, and each repeat repeats its own children. Caching each step's answer (option b) is what stops this. Next step: draw the call tree for ways(5) and circle every repeated call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 5 ways. It follows dp[4] = dp[3] + dp[2] = 3 + 2."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Your definition of dp[i] and the recurrence dp[i] = dp[i-1] + dp[i-2] are right. You left out the base cases, and the recurrence cannot start without them: dp[2] needs dp[0] and dp[1]. Next step: write the two base values and check that they give dp[2] = 2."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 12, from houses 2 + 9 + 1. That is the take-or-skip choice at each house."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: top-down caches recursive calls, bottom-up fills a table from the base cases."
+    },
+    {
+      "id": "q6",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Plain recursion is not O(n): each call branches into two, so the same steps are recomputed and the work roughly doubles per step. Memoization makes each of the n steps compute once, and every repeat is a lookup, so the total is O(n). Next step: count how many times ways(2) is called in plain ways(6), then once with a cache."
+    }
+  ],
+  "summary": "You can compute 1D DP values and tell memoization from tabulation. The idea to fix is that plain recursion repeats work and only caching removes it, which cost you q1 and q6. Start by writing the base cases for climbing stairs, which q3 left out."
+}

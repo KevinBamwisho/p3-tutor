@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "dp[i][j] is the LCS length of the first i characters of a and the first j of b, a best-so-far within those prefixes. Reading it as an ending, a suffix or a contiguous run applies a nearby idea in the wrong place.",
+      "distractors": {"a": "M4", "b": "M7", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The borders must be 0 because an empty prefix shares nothing. With 1s, dp[1][1] = dp[0][0] + 1 = 2 and dp[2][1] = max(2, 1) = 2, so the function returns 2 when the true answer is 1; borders are read by the loops even though inside cells are overwritten.",
+      "distractors": {"a": "M9", "c": "M5"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The characters 2 and F differ, so dp[3][3] = max(above, left) = max(1, 2) = 2. Taking the diagonal or 0 treats a mismatch as a reset, and adding 1 treats it as a match.",
+      "distractors": {"b": "M5", "c": "M5", "d": "M10"}
+    },
+    {
+      "id": "q4",
+      "answer": "3",
+      "accepted": ["three", "3.", "it returns 3", "returns 3", "3 (F3F)"],
+      "rationale": "Filling the table gives last row 0 1 2 2 3, so dp[4][4] = 3, matching the common subsequence F3F. A wrong answer such as 2 or 4 usually shows a mismatch handled as a reset or a match that did not read the diagonal."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The table has m*n inside cells whichever log is on the rows, and each cell takes constant work, so both layouts cost 1,000 * 20 = 20,000 cells. Thinking the order matters, or that the cost is m+n, shows the product of the lengths was not used.",
+      "distractors": {"a": "M11", "b": "M11", "c": "M6"}
+    }
+  ]
+}

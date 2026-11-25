@@ -1,0 +1,332 @@
+{
+  "run_id": "20261125-202103-dynamic-programming-m30-r1",
+  "config": "final",
+  "config_hash": "sha256:9261638aac0699998ae0076ded8280da51d8c21402e5f91b11150230ff6ea729",
+  "topic": "dynamic-programming",
+  "topic_hash": "sha256:826aca14e58ee4eb3417461a8458853837c1b8158ce8b065bc7925d8d8cd20cf",
+  "topic_commit": "5d7de36eff85a5c292eae2376e35622030f301fb",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-11-25T20:21:03Z",
+  "finished_at": "2026-11-25T20:36:04Z",
+  "claude_version": "2.1.326 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch",
+    "Bash(python .claude/scripts/wordcount.py *)",
+    "Bash(python3 .claude/scripts/wordcount.py *)",
+    "PowerShell(python .claude/scripts/wordcount.py *)",
+    "PowerShell(python3 .claude/scripts/wordcount.py *)"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/tutor",
+    "quiz": "/quiz",
+    "grade": "/grade"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 556572,
+      "num_turns": 26,
+      "tokens": {
+        "input": 127259,
+        "output": 86945,
+        "cache_read": 2618754,
+        "cache_write": 267225
+      },
+      "cost_usd_list": 1.794834,
+      "web_searches": 2,
+      "web_fetches": 4,
+      "subagents": {
+        "spawned": 5,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 3,
+          "lesson-planner": 1,
+          "quiz-writer": 1
+        }
+      },
+      "permission_denials": [
+        "Glob"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/lcs-table.html",
+        "drafts/0001-lcs-2d-dp-table-plan.md",
+        "drafts/0001-lcs-2d-dp-table.html",
+        "keys/0002.json",
+        "lessons/0001-lcs-2d-dp-table.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "longest common subsequence dynamic programming table recurrence O(mn) lecture notes",
+        "Cormen CLRS longest common subsequence optimal substructure c[i,j] recurrence"
+      ],
+      "fetch_urls": [
+        "https://www.cs.umd.edu/users/meesh/cmsc351/mount/lectures/lect25-longest-common-subseq.pdf",
+        "https://khoury.northeastern.edu/home/vip/teach/Algorithms/6_dyn_prog/notes/LCS/LCS.pdf",
+        "https://homepages.gac.edu/~sskulrat/Courses/2016F-178/lectures/2016-10-31-lcs.html",
+        "https://homepages.gac.edu/~sskulrat/Courses/2014F-375/lectures/dp6.pdf"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.326"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/quiz",
+      "status": "timeout",
+      "duration_ms": 900584,
+      "num_turns": 8,
+      "tokens": {
+        "input": 42,
+        "output": 28435,
+        "cache_read": 553220,
+        "cache_write": 61404
+      },
+      "cost_usd_list": 0.562566,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 2,
+        "max_depth": 1,
+        "by_type": {
+          "quiz-reviewer": 2
+        }
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "drafts/0002-key.json",
+        "drafts/0002-quiz.json",
+        "keys/0002.json",
+        "quizzes/0002.json",
+        "review-records/0002-quiz.md"
+      ],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 1,
+      "claude_version": "2.1.326"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/grade",
+      "status": "ok",
+      "duration_ms": 59046,
+      "num_turns": 6,
+      "tokens": {
+        "input": 22,
+        "output": 7741,
+        "cache_read": 249239,
+        "cache_write": 41064
+      },
+      "cost_usd_list": 0.249319,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "grade-reviewer": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "drafts/0001-s1-grades.json",
+        "grades/0001-s1.json",
+        "learning-records/0002-recursion-repeats-work.md",
+        "review-records/0001-s1-grade.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.326"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 13562,
+      "num_turns": 6,
+      "tokens": {
+        "input": 6,
+        "output": 777,
+        "cache_read": 68742,
+        "cache_write": 15225
+      },
+      "cost_usd_list": 0.075556,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.326"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 15277,
+      "num_turns": 8,
+      "tokens": {
+        "input": 8,
+        "output": 1425,
+        "cache_read": 98291,
+        "cache_write": 15817
+      },
+      "cost_usd_list": 0.087363,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "learning-records/0002-recursion-recomputes.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.326"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 15823,
+      "num_turns": 8,
+      "tokens": {
+        "input": 8,
+        "output": 1409,
+        "cache_read": 98263,
+        "cache_write": 15915
+      },
+      "cost_usd_list": 0.087592,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "learning-records/0002-greedy-vs-dp.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.326"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 15750,
+      "num_turns": 6,
+      "tokens": {
+        "input": 6,
+        "output": 1158,
+        "cache_read": 68679,
+        "cache_write": 15167
+      },
+      "cost_usd_list": 0.079128,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.326"
+    }
+  ],
+  "claude_versions": [
+    "2.1.326"
+  ]
+}

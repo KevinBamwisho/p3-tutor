@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Choosing a 2D state for edit distance and sequence comparison",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You want the minimum number of single-character edits (insert, delete, replace) that turn a typed name s, like \"Giannis\", into the correct spelling t. You plan a table dp[i][j]. Which meaning of dp[i][j] is a sound state for this?",
+      "options": [
+        {"id": "a", "text": "The cost of the single best edit to make at position i of s and position j of t."},
+        {"id": "b", "text": "The minimum edits to fix the part of s that ends at index i, whatever t looks like."},
+        {"id": "c", "text": "The minimum edits to turn the first i characters of s into the first j characters of t."},
+        {"id": "d", "text": "The number of mismatches counted along the path of cells chosen so far from dp[0][0]."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You are filling dp[i][j] for edit distance, where dp[i][j] is the minimum edits to turn s[:i] into t[:j]. The last characters s[i-1] and t[j-1] are different. Which recurrence is right for this cell?",
+      "options": [
+        {"id": "a", "text": "dp[i][j] = 1 + dp[i-1][j-1], because replacing the last character moves both strings forward together."},
+        {"id": "b", "text": "dp[i][j] = 1 + min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1]), because the last edit is a replace, delete or insert and the cheapest wins."},
+        {"id": "c", "text": "dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1]), because a mismatch means one character has to be skipped."},
+        {"id": "d", "text": "dp[i][j] = min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1]), because the cost is already counted in the neighbouring cells."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Same table (dp[i][j] = minimum edits to turn s[:i] into t[:j]). Here s is \"hoops\" (length 5) and t is \"pass\" (length 4). What values belong in dp[3][0] and dp[0][2], and why?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The longest common subsequence (LCS) of two strings is the longest sequence of characters that appears in both in the same order, not necessarily next to each other. Dev proposes a rule with two pointers i and j starting at 0: if a[i] == b[j], count it and advance both; otherwise advance i. On a = \"ABC\" and b = \"CAB\" the rule returns 1, but the true answer is 2 (\"AB\"). What should this change about how you design the solution?",
+      "options": [
+        {"id": "a", "text": "Skip in b instead of a on a mismatch, since that choice would have found \"AB\" here."},
+        {"id": "b", "text": "Also skip matching characters sometimes, since taking every match is what lost the longer answer."},
+        {"id": "c", "text": "Use a 1D table dp[i] over a alone, holding the longest common subsequence found using the first i characters of a."},
+        {"id": "d", "text": "Store the best result for every pair of prefixes, so a mismatch compares both skips instead of committing to one."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A new problem: given strings a and b, find the minimum number of single-character deletions (from either string, and nothing else allowed) that make them identical. You reuse the state dp[i][j] = minimum deletions to make a[:i] and b[:j] identical, with the base cases already filled. Which transition is right?",
+      "options": [
+        {"id": "a", "text": "If a[i-1] == b[j-1], dp[i][j] = dp[i-1][j-1]; otherwise dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1])."},
+        {"id": "b", "text": "If a[i-1] == b[j-1], dp[i][j] = dp[i-1][j-1]; otherwise dp[i][j] = 1 + min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1])."},
+        {"id": "c", "text": "If a[i-1] == b[j-1], dp[i][j] = dp[i-1][j-1]; otherwise dp[i][j] = min(dp[i-1][j], dp[i][j-1])."},
+        {"id": "d", "text": "If a[i-1] == b[j-1], dp[i][j] = dp[i-1][j-1]; otherwise dp[i][j] = 2 + dp[i-1][j-1]."}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In the edit-distance table (dp[i][j] = minimum edits to turn s[:i] into t[:j]), you reach a cell where s[i-1] equals t[j-1]. The neighbours hold dp[i-1][j-1] = 2, dp[i-1][j] = 3 and dp[i][j-1] = 3. What goes in dp[i][j], and why that cell?"
+    }
+  ]
+}

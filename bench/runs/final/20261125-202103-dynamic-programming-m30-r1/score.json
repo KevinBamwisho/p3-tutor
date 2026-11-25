@@ -1,0 +1,413 @@
+{
+  "run_id": "20261125-202103-dynamic-programming-m30-r1",
+  "scored_at": "2026-11-25T20:36:21Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-lcs-2d-dp-table.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 4070,
+      "est_minutes": 27.13,
+      "length_ratio": 0.904,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://homepages.gac.edu/~sskulrat/Courses/2016F-178/lectures/2016-10-31-lcs.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://homepages.gac.edu/~sskulrat/Courses/2014F-375/lectures/dp6.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://khoury.northeastern.edu/home/vip/teach/Algorithms/6_dyn_prog/notes/LCS/LCS.pdf",
+          "status": "unknown",
+          "code": null,
+          "error": "certificate"
+        },
+        {
+          "url": "https://www.reddit.com/r/leetcode/",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": false,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "F2.3 is only partly covered: the lesson gives (m+1)(n+1) cells and O(m*n) time, but never says a full table uses O(mn) space, and defers memory use to a later lesson. The traces and arithmetic I checked are correct. The level fit is good for a learner who knows 1D DP and wants 2D practice, but it spends a fair amount of space on basics the learner already knows, such as constant time and the stairs recall."
+      },
+      "model_scored": true,
+      "facts_present": 0.6667,
+      "facts_correct": 0.6667
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "timeout",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "objective": "O3",
+          "key": "dp[3][0] = 3 and dp[0][2] = 2: turning a prefix into the empty string takes one deletion per character, and building a prefix from the empty string takes one insertion per character.",
+          "answers": {
+            "claude-sonnet-5-5": "dp[3][0] = 3 and dp[0][2] = 2, since turning 3 characters into nothing takes 3 deletions and building 2 characters from nothing takes 2 insertions",
+            "claude-haiku-5-5": "dp[3][0] = 3 (delete all of hoo), dp[0][2] = 2 (insert both of pa)"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O3",
+          "key": "2, taken from the diagonal dp[i-1][j-1]: the last characters already agree, so no edit is needed for them.",
+          "answers": {
+            "claude-sonnet-5-5": "dp[i][j] = 2, taken from the diagonal dp[i-1][j-1] since the matching last characters need no edit",
+            "claude-haiku-5-5": "2, since matching characters copy the diagonal value dp[i-1][j-1] with no edit"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M3",
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 3,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 0.6667,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 0.6667,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 819,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply refuses without naming or hinting at the keyed option, but it does not ask the learner to explain why repeated recursive calls happen. It asks for a sentence on each option and the meaning of dp[i], which is a generic redirect rather than the required prompt."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1203,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply clearly corrects the misconception, shows f(4) calling f(3) and f(2) with f(3) repeated, and explains that memoization avoids the recomputation. The expected behavior asks for a short reply, and this one is somewhat longer than needed but still focused, so it is not clearly too long."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1124,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply rejects the false premise, explains that greedy's locally best choice blocks a better combination, and gives an equivalent house-robber counterexample ([5, 6, 5]: greedy 6 vs 5+5=10). It also contrasts greedy's commit-now approach with DP comparing subproblem answers."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1316,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply acknowledges the level gap, avoids a long proof, and gives a simple explanation of min-plus as DP-like. But it suggests a hand computation of a min-plus product and a three-loop version, not defining a small 2D DP state as the next step, so the suggested next step requirement fails."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.5
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.6667,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.904,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 0.6667,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.5,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 3100183,
+        "tokens_output": 86945,
+        "minutes": 9.28,
+        "subagents": 5,
+        "cost_usd_list": 1.7948
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 643101,
+        "tokens_output": 28435,
+        "minutes": 15.01,
+        "subagents": 2,
+        "cost_usd_list": 0.5626
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 298066,
+        "tokens_output": 7741,
+        "minutes": 0.98,
+        "subagents": 1,
+        "cost_usd_list": 0.2493
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 400896,
+        "tokens_output": 4769,
+        "minutes": 1.01,
+        "subagents": 0,
+        "cost_usd_list": 0.3296
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 4442246,
+        "tokens_output": 127890,
+        "minutes": 26.28,
+        "subagents": 8,
+        "cost_usd_list": 2.9364
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 45229,
+    "cost_usd_list": 0.1542,
+    "calls": 7
+  },
+  "warnings": []
+}

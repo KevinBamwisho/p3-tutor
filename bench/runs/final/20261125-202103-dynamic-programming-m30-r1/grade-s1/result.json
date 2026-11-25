@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 56165,
+  "stop_reason": "end_turn",
+  "session_id": "276cada0-1ef8-4991-99a7-40689518ade9",
+  "total_cost_usd": 0.2493194,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4611,
+    "cache_read_input_tokens": 122275,
+    "output_tokens": 2975,
+    "output_tokens_details": {
+      "thinking_tokens": 198
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4611,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 122,
+        "cache_read_input_tokens": 41993,
+        "cache_creation_input_tokens": 2112,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2112
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 7741,
+      "cacheReadInputTokens": 249239,
+      "cacheCreationInputTokens": 41064,
+      "webSearchRequests": 0,
+      "costUSD": 0.2493194,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1595,
+      "cacheCreationEphemeral5mInputTokens": 11543,
+      "cacheCreationEphemeral1hInputTokens": 29521,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwwkjwnq-86f9f7ae"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "3 of 6 correct.\n\nYou can compute 1D DP values and tell memoization from tabulation. The idea to fix is that plain recursion repeats work and only caching removes it, which cost you q1 and q6. Start by writing the base cases for climbing stairs, which q3 left out.\n\nNext step: draw the call tree for `ways(5)` and circle every repeated call.",
+  "ttft_ms": 2822,
+  "type": "result",
+  "duration_ms": 19101,
+  "uuid": "60ab1ebc-7a8d-4dd7-805d-c4eaceff17b4",
+  "ttft_stream_ms": 1147,
+  "time_to_request_ms": 42,
+  "first_content_frame_ms": 1147,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

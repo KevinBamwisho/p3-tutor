@@ -1,0 +1,136 @@
+{
+  "duration_api_ms": 563407,
+  "stop_reason": "end_turn",
+  "session_id": "81e711d5-b648-4622-89e7-833a4daf1091",
+  "total_cost_usd": 1.7948342100000003,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 80985,
+    "cache_read_input_tokens": 1616354,
+    "output_tokens": 55219,
+    "output_tokens_details": {
+      "thinking_tokens": 9279
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 80985,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 313,
+        "cache_read_input_tokens": 142737,
+        "cache_creation_input_tokens": 1933,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1933
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 88,
+      "outputTokens": 79841,
+      "cacheReadInputTokens": 2604223,
+      "cacheCreationInputTokens": 198265,
+      "webSearchRequests": 0,
+      "costUSD": 1.7497998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 23133,
+      "cacheCreationEphemeral5mInputTokens": 68179,
+      "cacheCreationEphemeral1hInputTokens": 130086,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 127171,
+      "outputTokens": 7104,
+      "cacheReadInputTokens": 14531,
+      "cacheCreationInputTokens": 68960,
+      "webSearchRequests": 2,
+      "costUSD": 0.04503441,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3017,
+      "cacheCreationEphemeral5mInputTokens": 68960,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01C8zEHHGUsmsmbiyp4xeaBp",
+      "tool_input": {
+        "pattern": "{keys,quizzes}/0002.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwwkkxvk-1dc54f96"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 4
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3,
+      "lesson-planner": 1,
+      "quiz-writer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 26,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the lesson at `lessons/0001-lcs-2d-dp-table.html`. It covers objective O2 in 30 minutes: what `dp[i][j]` means, base cases, the match and mismatch transitions, a Python trace, and the O(m*n) runtime. The running example is basketball scoring logs (`3`, `2`, `F`), and the word count came to about 4,070 words (90% of the 4,500-word target). A quiz (0002) is ready when you are, and you can ask me anything about the lesson.\n\nI couldn't confirm the O(m*n) runtime from a source, so the lesson derives it itself and says so. The Gustavus Adolphus CS 178 notes it cites for the recurrence and base case did open and match.\n\nI also couldn't check the quiz key, since keys are off-limits to me. The quiz file holds no answers. I added a one-page cheat sheet at `cheatsheets/lcs-table.html`.",
+  "ttft_ms": 1988,
+  "type": "result",
+  "duration_ms": 457197,
+  "uuid": "36cb163f-c42e-4881-8461-493649f4a1c1",
+  "ttft_stream_ms": 1101,
+  "time_to_request_ms": 61,
+  "first_content_frame_ms": 1105,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

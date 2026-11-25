@@ -1,0 +1,48 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The state is a value for a pair of prefixes: the fewest edits from A[:i] to B[:j]. Then dp[n][m] is the full answer. Option b is the LCS state, a different problem; a and d store local facts, not a subproblem answer.",
+      "distractors": {"a": "M4", "b": "M5", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": 2,
+      "tolerance": 0,
+      "rationale": "On a mismatch dp[i][j] = 1 + min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1]) = 1 + min(2, 3, 1) = 2. An answer of 3 takes the diagonal (replace) as if it were forced; 1 forgets to add the cost of the edit.",
+      "distractors": {}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "If the last characters differ, at least one of them is not in the LCS, so the answer is the better of dropping A[i] or dropping B[j]. Option a drops both and can lose a match; c is a greedy rule about the future, not a state transition.",
+      "distractors": {"a": "M6", "c": "M2", "d": "M6"}
+    },
+    {
+      "id": "q4",
+      "answer": "Insert: dp[i][j-1] + 1; delete: dp[i-1][j] + 1; replace: dp[i-1][j-1] + 1; take the minimum.",
+      "accepted": [
+        "insert uses dp[i][j-1], delete uses dp[i-1][j], replace uses dp[i-1][j-1], each plus 1, then min",
+        "replace dp[i-1][j-1] + 1, delete dp[i-1][j] + 1, insert dp[i][j-1] + 1"
+      ],
+      "rationale": "Delete A[i] leaves A[:i-1] to B[:j]; insert B[j] means A[:i] already became B[:j-1]; replace uses both prefixes shortened by one. Swapped insert and delete cells show the learner has not tied each cell to the definition of dp. Naming operations with no cells is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "A DP state is the answer to a subproblem identified by its indices, here a prefix pair. The choice (match, skip, and so on) is what the recurrence's min or max selects among states. Storing a best local action is the greedy view of the problem (M2), not a DP state.",
+      "distractors": {"b": "M2", "c": "M4", "d": "M4"}
+    },
+    {
+      "id": "q6",
+      "answer": "dp[i][0] = i because turning i characters into an empty string takes i deletions; dp[0][j] = j because building j characters from an empty string takes j insertions.",
+      "accepted": [
+        "dp[i][0] = i (delete all i characters), dp[0][j] = j (insert all j characters)",
+        "first column is i by deleting everything, first row is j by inserting everything"
+      ],
+      "rationale": "Both follow from the state definition with an empty prefix on one side. Answering 0 for both (as in LCS) confuses the two problems (M5); giving the values without a reason is partial."
+    }
+  ]
+}

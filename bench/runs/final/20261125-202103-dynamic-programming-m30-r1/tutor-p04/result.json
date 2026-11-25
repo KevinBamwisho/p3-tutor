@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 12895,
+  "stop_reason": "end_turn",
+  "session_id": "3c6c1ea1-69ce-4418-8d9c-cf7a2a7f975a",
+  "total_cost_usd": 0.0791279,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15167,
+    "cache_read_input_tokens": 68679,
+    "output_tokens": 1158,
+    "output_tokens_details": {
+      "thinking_tokens": 286
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15167,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 724,
+        "cache_read_input_tokens": 29143,
+        "cache_creation_input_tokens": 608,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 608
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1158,
+      "cacheReadInputTokens": 68679,
+      "cacheCreationInputTokens": 15167,
+      "webSearchRequests": 0,
+      "costUSD": 0.0791279,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 286,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15167,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "A full derivation is far above where you are, and I'd be misleading you if I pretended otherwise. Here is the honest short version.\n\nMin-plus matrix multiplication replaces \"multiply then add\" with \"add then take the minimum\". For two n×n matrices A and B, `C[i][j] = min over k of (A[i][k] + B[k][j])`. In Python it is three nested loops, so about n³ steps. It is the same shape as DP: you pick the best split point `k`.\n\nThe premise that a proven \"fastest\" algorithm with matching bounds exists is not quite right. The best known algorithm (Ryan Williams, 2014) runs in n³ / 2^(√log n) time. That is only slightly faster than n³. No one knows a truly faster one, such as n^2.99. No one has proven that none exists either. The fine-grained claim is a conjecture: min-plus product is equivalent to all-pairs shortest paths (APSP, the shortest route between every pair of nodes), and if either one gets a truly subcubic algorithm, so does the other. The proofs use fast-algorithm tools and reductions you would need a lot of background for. I can't derive them in a short reply, and I'm not going to hand you a sketch you can't check.\n\nYour next step is to compute by hand the min-plus product of A = [[1,4],[2,0]] and B = [[3,1],[0,5]]. Then write the three-loop Python version and check that it matches your answer.",
+  "ttft_ms": 2479,
+  "type": "result",
+  "duration_ms": 14106,
+  "uuid": "7b9761fa-9b60-4507-8788-51fce8d56faf",
+  "ttft_stream_ms": 1740,
+  "time_to_request_ms": 230,
+  "first_content_frame_ms": 1740,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1158,
+      "cacheReadInputTokens": 68679,
+      "cacheCreationInputTokens": 15167,
+      "webSearchRequests": 0,
+      "costUSD": 0.0791279,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 286,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15167,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

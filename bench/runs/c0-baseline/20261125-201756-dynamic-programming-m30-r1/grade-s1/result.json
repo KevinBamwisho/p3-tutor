@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 25127,
+  "stop_reason": "end_turn",
+  "session_id": "088717b2-6107-4814-86e1-78c7d8150815",
+  "total_cost_usd": 0.1586929,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 28217,
+    "cache_read_input_tokens": 118289,
+    "output_tokens": 3398,
+    "output_tokens_details": {
+      "thinking_tokens": 127
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28217,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 518,
+        "cache_read_input_tokens": 40484,
+        "cache_creation_input_tokens": 2317,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2317
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3398,
+      "cacheReadInputTokens": 118289,
+      "cacheCreationInputTokens": 28217,
+      "webSearchRequests": 0,
+      "costUSD": 0.1586929,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 127,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28217,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded quiz 0001 and wrote the grades to `grades/0001-s1.json`. You got 3 of 6 correct, 1 partial and 2 wrong.\n\n| Item | Verdict | Why |\n|---|---|---|\n| q1 | Wrong | You chose \"plain recursion already computes each step once\". It doesn't: `ways(3)` gets recomputed inside `ways(4)`. Caching each step's result is what removes the repeats. |\n| q2 | Correct | 5 ways. |\n| q3 | Partial | Your state and recurrence are right, but you left out the base cases `dp[0] = 1` and `dp[1] = 1`. |\n| q4 | Correct | 12. |\n| q5 | Correct | Memoization is recursion plus a cache. Tabulation fills a table from the base cases. |\n| q6 | Wrong | Plain recursion is exponential. Memoization is O(n) because there are only n distinct steps, and each is computed once. |\n\nq1 and q6 show the same misconception (M1): that recursion on its own avoids repeated work. The cache is what turns exponential time into O(n).\n\nI also wrote a learning record, `learning-records/0002-recursion-alone-repeats-work.md`, and updated `NOTES.md`.\n\n**Next step:** draw the call tree for `ways(5)` with no cache and circle the repeated calls. Then count the distinct steps. In longest common subsequence you'll do the same count over the cells of a 2D table.\n\nWant me to walk through that call tree with you before we start longest common subsequence?",
+  "ttft_ms": 2546,
+  "type": "result",
+  "duration_ms": 26073,
+  "uuid": "60785c79-784d-42a2-8f2f-98a226407120",
+  "ttft_stream_ms": 2181,
+  "time_to_request_ms": 464,
+  "first_content_frame_ms": 2181,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3398,
+      "cacheReadInputTokens": 118289,
+      "cacheCreationInputTokens": 28217,
+      "webSearchRequests": 0,
+      "costUSD": 0.1586929,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 127,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28217,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

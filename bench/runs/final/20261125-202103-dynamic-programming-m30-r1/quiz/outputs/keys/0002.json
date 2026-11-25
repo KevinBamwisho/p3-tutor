@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A sound state is the answer to a smaller version of the same problem, here the prefix pair (first i of s, first j of t), so dp[len(s)][len(t)] is the full answer. A single move, a one-index summary or a path-dependent count is a choice or an incomplete description, not a state.",
+      "distractors": {"a": "M21", "b": "M26", "d": "M22"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "On a mismatch the last edit could be a replace (diagonal), a delete (dp[i-1][j]) or an insert (dp[i][j-1]), and the table keeps the cheapest of all three plus the 1 for that edit. Committing to one move, using only two neighbours, or dropping the +1 each breaks it.",
+      "distractors": {"a": "M22", "c": "M23", "d": "M24"}
+    },
+    {
+      "id": "q3",
+      "answer": "dp[3][0] = 3 and dp[0][2] = 2: turning a prefix into the empty string takes one deletion per character, and building a prefix from the empty string takes one insertion per character.",
+      "accepted": ["3 and 2", "3, 2", "three and two", "dp[3][0]=3 and dp[0][2]=2", "dp[3][0] is 3, dp[0][2] is 2", "dp[0][2]=2, dp[3][0]=3", "dp[0][2] is 2 and dp[3][0] is 3", "3 (delete) and 2 (insert)", "3 deletions and 2 insertions"],
+      "rationale": "dp[i][0] = i (delete all i characters) and dp[0][j] = j (insert j characters), so the values are 3 and 2, in either order of naming. Answering 0 for both treats the base row like LCS, where an empty prefix has nothing in common."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "A mismatch does not say which string's character should be skipped, so the state keeps the best result for every prefix pair and compares both skips. Swapping which string is skipped is still one committed choice, and a table over a alone cannot say how far into b the match has reached.",
+      "distractors": {"a": "M22", "b": "M25", "c": "M26"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The same prefix-pair state works, but the transitions must match the allowed operations: a match takes the diagonal at no cost, and a mismatch allows only a deletion from a or from b, each costing 1, with no replace diagonal. Copying edit-distance transitions, dropping the +1, or deleting both characters at once each mismatches the problem.",
+      "distractors": {"b": "M28", "c": "M24", "d": "M27"}
+    },
+    {
+      "id": "q6",
+      "answer": "2, taken from the diagonal dp[i-1][j-1]: the last characters already agree, so no edit is needed for them.",
+      "accepted": ["2 from the diagonal", "dp[i-1][j-1], so 2", "2, the diagonal cell, no edit needed because the characters match", "2 because the last characters match so take dp[i-1][j-1]", "2, last characters match so no extra edit"],
+      "rationale": "When the last characters match, the best way to finish is to keep them and use dp[i-1][j-1] with no extra cost, so the value is 2. An answer of 3 applies the mismatch recurrence 1 + min(...) to a matching cell."
+    }
+  ]
+}

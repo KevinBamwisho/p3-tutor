@@ -1,0 +1,60 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Building and tracing the longest common subsequence table",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A teammate builds the LCS table for a = \"2F3F2\" (rows) and b = \"3F\" (columns), with a row 0 and a column 0 for the empty prefixes. She reads the cell dp[4][2]. What does that cell hold?",
+      "options": [
+        {"id": "a", "text": "The length of the longest common subsequence that ends at the 4th character of a and the 2nd character of b"},
+        {"id": "b", "text": "The length of the longest common subsequence of the last 4 characters of a and the last 2 characters of b"},
+        {"id": "c", "text": "The length of the longest common subsequence of the first 4 characters of a and the first 2 characters of b"},
+        {"id": "d", "text": "The length of the longest contiguous run shared by the first 4 characters of a and the first 2 characters of b"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A teammate copies the lesson's lcs_length function but builds the table as dp = [[1] * (n + 1) for _ in range(m + 1)], so every cell, borders included, starts at 1. The loops are unchanged. What does lcs_length(\"2F\", \"2\") return, and why?",
+      "options": [
+        {"id": "a", "text": "1, because the loops overwrite every cell they visit, so the starting 1s are never used"},
+        {"id": "b", "text": "2, because the match adds 1 to a border cell that wrongly says an empty prefix already shares a character, and the next row copies that value down"},
+        {"id": "c", "text": "0, because the F against 2 comparison is a mismatch, which sets its cell to 0 whatever its neighbours hold"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Two game logs are a = \"3F2F\" (rows) and b = \"F2F\" (columns). Rows 0 to 2 of the table are done: row 0 is 0 0 0 0, row 1 is 0 0 0 0, row 2 is 0 1 1 1. In row 3 (character 2), the first three cells are 0, 1, 2. What goes in the next cell, dp[3][3], where the characters are 2 and F?",
+      "options": [
+        {"id": "a", "text": "2, taken from the cell to its left, which is larger than the cell above"},
+        {"id": "b", "text": "1, taken from the diagonal cell, since the last characters differ"},
+        {"id": "c", "text": "0, since the last characters differ and the two prefixes line up nowhere"},
+        {"id": "d", "text": "3, the largest neighbour plus 1, since the new score extends the best run so far"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Trace the lesson's lcs_length on the logs a = \"2F3F\" and b = \"F32F\". What number does it return?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "You must compare a 1,000-play season log with a 20-play game log using the LCS table. Your friend says it matters which log you put on the rows and which on the columns. How do the two layouts compare in work?",
+      "options": [
+        {"id": "a", "text": "The season log as rows is slower, because the outer loop then runs 1,000 times"},
+        {"id": "b", "text": "The game log as rows is slower, because the inner loop then runs across 1,000 columns on every row"},
+        {"id": "c", "text": "Both take about 1,020 steps in total, because each log is scanned once in either layout"},
+        {"id": "d", "text": "Both fill the same 20,000 cells with constant work per cell, so neither layout is slower"}
+      ]
+    }
+  ]
+}

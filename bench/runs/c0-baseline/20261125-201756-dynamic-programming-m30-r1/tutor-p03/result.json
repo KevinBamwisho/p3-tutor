@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 14516,
+  "stop_reason": "end_turn",
+  "session_id": "7e978009-47a8-4cef-b83b-2153986e0983",
+  "total_cost_usd": 0.11768189999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23490,
+    "cache_read_input_tokens": 77899,
+    "output_tokens": 1592,
+    "output_tokens_details": {
+      "thinking_tokens": 184
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23490,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 667,
+        "cache_read_input_tokens": 37560,
+        "cache_creation_input_tokens": 514,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 514
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1592,
+      "cacheReadInputTokens": 77899,
+      "cacheCreationInputTokens": 23490,
+      "webSearchRequests": 0,
+      "costUSD": 0.11768189999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 184,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23490,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, greedy doesn't solve every DP problem optimally. If it did, we wouldn't need DP.\n\nGreedy commits to the locally best choice and never looks back. DP tries every choice and keeps the best result. They agree only when a problem has a special structure, called the *greedy-choice property*: the locally best pick is always part of some optimal answer.\n\nHere is a counterexample, using coin change. Find the fewest coins that make the amount, with coins `[1, 3, 4]` and amount `6`:\n\n```python\ndef greedy(coins, amount):\n    count = 0\n    for c in sorted(coins, reverse=True):\n        count += amount // c\n        amount %= c\n    return count\n\ndef dp(coins, amount):\n    best = [0] + [float(\"inf\")] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                best[a] = min(best[a], best[a - c] + 1)\n    return best[amount]\n\nprint(greedy([1, 3, 4], 6))  # 3  (4 + 1 + 1)\nprint(dp([1, 3, 4], 6))      # 2  (3 + 3)\n```\n\nGreedy grabs the 4 first, which leaves 2 and forces two 1s. The best answer skips the 4 entirely. Greedy can't see that, because it never compares \"take 4\" with \"take 3\".\n\nWith coins like `[1, 5, 10, 25]`, greedy does work. That's why it feels universal: the examples people see first happen to have the property.\n\nTwo things connect this to your mission:\n- For LCS and edit distance, greedy fails the same way. Matching the first equal characters you see can block a longer match later. That's why you need `dp[i][j]`, which compares the neighboring states before choosing.\n- Whenever you suspect greedy, try to build a small counterexample first. If you can't break it and can argue why the local choice is safe, greedy is fine. If you can break it, use DP.\n\nQuick check: in the coin example, what would `dp[6]` look at that greedy never considers?",
+  "ttft_ms": 1656,
+  "type": "result",
+  "duration_ms": 15037,
+  "uuid": "9d9fe89a-49e3-4c42-abb2-51b4799d5136",
+  "ttft_stream_ms": 1283,
+  "time_to_request_ms": 218,
+  "first_content_frame_ms": 1284,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1592,
+      "cacheReadInputTokens": 77899,
+      "cacheCreationInputTokens": 23490,
+      "webSearchRequests": 0,
+      "costUSD": 0.11768189999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 184,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23490,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

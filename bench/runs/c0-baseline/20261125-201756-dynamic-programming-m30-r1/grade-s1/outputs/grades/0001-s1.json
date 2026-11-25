@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked 'plain recursion already computes each step once'. It doesn't: ways(4) calls ways(3) and ways(2), and ways(3) calls ways(2) again, so the same step is recomputed and the calls multiply. Caching each step's result (option b) is what removes the repeats. It's tempting because the code looks like it handles each step once, but nothing remembers earlier answers."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 5 ways (1111, 112, 121, 211, 22). It also matches dp[4] = dp[3] + dp[2] = 3 + 2, which is a good way to double-check a count by hand."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Your state (dp[i] = ways to reach step i) and recurrence (dp[i] = dp[i-1] + dp[i-2]) are right. You left out the base cases, dp[0] = 1 and dp[1] = 1. Without them the recurrence has nothing to start from, and dp[1] would try to read dp[-1]. Always state the base cases as part of the answer; they are the smallest states you can fill without the recurrence."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 12, from houses 1, 3 and 5 (2 + 9 + 1). That is the take-or-skip choice at each house: take it and add the best from two houses back, or skip it and keep the best from one house back."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Top-down is recursion plus a cache; bottom-up fills a table from the base cases in dependency order. Both rely on the same state and recurrence, which is what carries over to 2D tables."
+    },
+    {
+      "id": "q6",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You said it is O(n) even without caching, but plain recursion is exponential: each call makes two more calls, so the same steps are recomputed over and over. Memoization is O(n) because there are only n distinct steps and each is computed once, then looked up on every repeat. This is the same idea as q1: recursion alone does not avoid repeated work, the cache does."
+    }
+  ],
+  "summary": "You can compute 1D DP answers (q2, q4) and you know how memoization differs from tabulation (q5). The idea to fix is that recursion alone does not avoid repeated work: the cache is what turns exponential time into O(n), and it showed up in both q1 and q6. Also state the base cases whenever you give a recurrence. Next step: draw the call tree for ways(5) without a cache, circle the repeated calls, then count how many distinct steps there are. That counting of distinct states is what you'll do again for a 2D table in longest common subsequence."
+}

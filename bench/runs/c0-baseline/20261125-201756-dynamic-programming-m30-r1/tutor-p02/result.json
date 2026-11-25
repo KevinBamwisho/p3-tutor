@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 14297,
+  "stop_reason": "end_turn",
+  "session_id": "d96fe629-d6a2-43ee-a1b7-cfea42291c2d",
+  "total_cost_usd": 0.1253205,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24139,
+    "cache_read_input_tokens": 116185,
+    "output_tokens": 1713,
+    "output_tokens_details": {
+      "thinking_tokens": 247
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24139,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 625,
+        "cache_read_input_tokens": 38207,
+        "cache_creation_input_tokens": 516,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 516
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1713,
+      "cacheReadInputTokens": 116185,
+      "cacheCreationInputTokens": 24139,
+      "webSearchRequests": 0,
+      "costUSD": 0.1253205,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 247,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24139,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite. Plain recursion does **not** run each subproblem once, and that's why memoization is worth using.\n\nHere is the climbing-stairs recursion for `f(5)`:\n\n```python\ndef f(n):\n    if n <= 1:\n        return 1\n    return f(n - 1) + f(n - 2)\n```\n\nThe calls branch like this:\n\n```\nf(5)\n├─ f(4)\n│  ├─ f(3)\n│  │  ├─ f(2)\n│  │  └─ f(1)\n│  └─ f(2)\n└─ f(3)\n   ├─ f(2)\n   └─ f(1)\n```\n\n`f(3)` runs twice and `f(2)` runs three times. Each call has no idea that an identical call already finished somewhere else in the tree. Recursion only defines the subproblems. It doesn't remember their answers.\n\nThis is tempting because the recurrence has only n distinct states, `f(0)` through `f(n)`. But the number of distinct states is different from the number of calls. Without a cache, the calls roughly multiply by 1.6 for each extra step, so the work grows exponentially. Memoization fixes this:\n\n```python\ndef f(n, memo={}):\n    if n <= 1:\n        return 1\n    if n not in memo:\n        memo[n] = f(n - 1, memo) + f(n - 2, memo)\n    return memo[n]\n```\n\nNow each `f(k)` is computed once and every later call is a lookup, so the work is O(n).\n\nThis matters for your mission. In longest common subsequence, the state is `(i, j)`, so there are m×n distinct states. Naive recursion without a cache repeats them exponentially. That's the reason we set up the table.\n\nQuick check: in the tree above, how many times would `f(1)` run? Count it from the diagram, then tell me how a memo changes that count.\n\nWhen you're ready, I can write a lesson on O2: designing the 2D table for LCS.",
+  "ttft_ms": 1932,
+  "type": "result",
+  "duration_ms": 14991,
+  "uuid": "f9bae313-aef8-4b93-b28b-6e8c84f8cbed",
+  "ttft_stream_ms": 1256,
+  "time_to_request_ms": 289,
+  "first_content_frame_ms": 1256,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1713,
+      "cacheReadInputTokens": 116185,
+      "cacheCreationInputTokens": 24139,
+      "webSearchRequests": 0,
+      "costUSD": 0.1253205,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 247,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24139,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T15:27:08.817Z"
+}

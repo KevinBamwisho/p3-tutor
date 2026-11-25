@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 35,
+      "tolerance": 0,
+      "rationale": "The table is (m+1) by (n+1) = 5 x 7 = 35 cells. An answer of 24 forgets the empty-prefix row and column."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "On a mismatch the cell is max(above, left) = max(3, 4) = 4. The diagonal is used only on a match, and a mismatch does not reset to 0.",
+      "distractors": {"a": "M2", "c": "M2", "d": "M1"}
+    },
+    {
+      "id": "q3",
+      "answer": 4,
+      "tolerance": 0,
+      "rationale": "The LCS is \"GTAB\", length 4. An answer of 3 or less usually comes from requiring contiguous matches (M3)."
+    },
+    {
+      "id": "q4",
+      "answer": "An empty prefix has no characters to match, so its LCS with anything has length 0.",
+      "accepted": [
+        "the empty string shares nothing with any string",
+        "an empty prefix has nothing in common with the other prefix",
+        "one of the prefixes is empty so there is no common subsequence",
+        "nothing to match so the length is 0"
+      ],
+      "rationale": "Row 0 means zero characters of a, column 0 zero characters of b; with an empty prefix nothing can be common, so the length is 0."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "There are (m+1)(n+1) cells with constant work each, so O(m*n). The sum m+n would only count a single pass over each string; the exponential bound is plain recursion without a cache."
+    }
+  ]
+}

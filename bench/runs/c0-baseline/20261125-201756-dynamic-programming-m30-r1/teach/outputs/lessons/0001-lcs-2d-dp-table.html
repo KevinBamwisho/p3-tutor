@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Longest common subsequence: building and tracing a 2D DP table</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    table.grid { width: auto; margin: 1.5rem auto 0.5rem; font-family: var(--mono); font-size: 1rem; }
+    table.grid th, table.grid td { text-align: center; border: 1px solid var(--rule); padding: 0.35rem 0.7rem; min-width: 2.6rem; text-transform: none; letter-spacing: 0; }
+    table.grid th { color: var(--text); font-weight: 600; background: var(--code-bg); font-size: 0.95rem; }
+    table.grid td.hit { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    table.grid td.src { background: var(--ok-soft); }
+    table.grid td.ans { outline: 2px solid var(--accent); outline-offset: -2px; font-weight: 700; }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; } main { max-width: none; padding: 0; } nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Longest common subsequence: building and tracing a 2D DP table</h1>
+    <p class="lead">By the end of this lesson you can define <code>dp[i][j]</code> for longest common subsequence in one sentence, fill the table by hand for two short strings, and say why the code runs in O(m&middot;n).</p>
+    <div class="meta">
+      <span>Objective O2: build and trace a 2D table for longest common subsequence (state, base cases, transitions, runtime)</span>
+      <span>About 30 minutes</span>
+      <span>Builds on your 1D work: climbing stairs and house robber</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You get stuck when the state is not obvious. LCS is the cleanest place to learn the habit that fixes that: say in words what each table cell means <em>before</em> you write any code. The same habit carries over to edit distance, which we will tackle after this.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#problem">The problem, and why one index is not enough</a></li>
+      <li><a href="#state">The state: what <code>dp[i][j]</code> means</a></li>
+      <li><a href="#base">Base cases</a></li>
+      <li><a href="#transitions">Transitions: match and mismatch</a></li>
+      <li><a href="#trace">Tracing a full table</a></li>
+      <li><a href="#code">Code and runtime</a></li>
+      <li><a href="#practice">Your turn</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>A quick recall from your 1D work. Answer from memory first, then open the answer.</p>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>In house robber, say in one sentence what <code>dp[i]</code> means, and what two choices the recurrence compares. Why did you need base cases at all?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p><code>dp[i]</code> is the best total using only the first <code>i</code> houses. The recurrence compares skipping house <code>i</code> (<code>dp[i-1]</code>) with taking it (value plus <code>dp[i-2]</code>). Base cases are needed because those formulas look back one or two cells, and the first cells have nothing to look back at.</p>
+        <p>Today's pattern is the same: a meaning in words, a base case, a recurrence that looks at earlier cells. The new part is that there are two strings, so there are two indices.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="problem">
+    <h2>The problem, and why one index is not enough <span class="section-time">4 min</span></h2>
+    <p>A <dfn>subsequence</dfn> of a string is what you get by deleting zero or more characters without reordering the rest. The characters do not need to be next to each other. From <code>"abcde"</code> you can get <code>"ace"</code>, but not <code>"aec"</code>, because that changes the order.</p>
+    <p>A <dfn>common subsequence</dfn> of two strings is a string that is a subsequence of both. The <dfn>longest common subsequence</dfn> (LCS) is the longest such string. This is LeetCode 1143: given two strings, return the <em>length</em> of their LCS, or 0 if they share nothing (<a href="https://wasprime.github.io/Algorithm/LeetCode/DynamicProgramming/LeetCode-1143-Longest-Common-Subsequence">problem write-up</a>).</p>
+    <p>A concrete example. Take <code>a = "abcde"</code> and <code>b = "ace"</code>. The string <code>"ace"</code> is a subsequence of both, and it is as long as <code>b</code>, so the answer is 3.</p>
+    <p>Everyday version: two people each wrote a shopping list in order. You want the longest run of items that appear on both lists in the same relative order. You do not need them to be adjacent on either list.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>Subsequence is not substring.</strong> A substring must be contiguous; a subsequence may skip characters. It is tempting to treat them as the same because both words sound alike. Test it: <code>"ace"</code> is not a substring of <code>"abcde"</code>, yet it is a valid subsequence. If you solve for contiguous matches only, you will get the wrong answer on this very example.</p>
+    </div>
+
+    <h3>Why one index fails</h3>
+    <p>In climbing stairs, one number (the step) described the whole situation. Here, the situation is "how far have I looked in <code>a</code>, and how far in <code>b</code>?" That is two numbers, so the state needs two indices. A 1D array cannot store it; a grid can. This is the key move for 2D problems: <strong>ask what you need to know to describe a subproblem completely.</strong> Here you need a position in each string.</p>
+  </section>
+
+  <section id="state">
+    <h2>The state: what <code>dp[i][j]</code> means <span class="section-time">5 min</span></h2>
+    <p>Your notes say this is where you get stuck, so we go slowly. We choose a meaning in plain words first:</p>
+    <div class="box worked">
+      <span class="label">The state, in words</span>
+      <p><code>dp[i][j]</code> = the length of the LCS of the <strong>first <code>i</code> characters of <code>a</code></strong> and the <strong>first <code>j</code> characters of <code>b</code></strong>.</p>
+    </div>
+    <p>The first <code>i</code> characters of a string are its <dfn>prefix</dfn> of length <code>i</code>. So each cell answers a smaller version of the same question, on shorter prefixes. This is the "subproblem" idea you already know from 1D, now with two prefixes. The notes from the University of Maryland define it the same way: a cell holds the LCS length of a prefix of X and a prefix of Y (<a href="https://www.cs.umd.edu/users/meesh/cmsc351/mount/lectures/lect25-longest-common-subseq.pdf">Mount, CMSC 351 notes</a>).</p>
+    <p>For <code>a = "abcde"</code> and <code>b = "ace"</code>:</p>
+    <ul>
+      <li><code>dp[2][1]</code> asks about <code>"ab"</code> and <code>"a"</code>. The LCS is <code>"a"</code>, so the value is 1.</li>
+      <li><code>dp[3][2]</code> asks about <code>"abc"</code> and <code>"ac"</code>. The LCS is <code>"ac"</code>, so the value is 2.</li>
+      <li><code>dp[5][3]</code> asks about the <em>whole</em> strings. That is the final answer.</li>
+    </ul>
+    <p>Notice the size. If <code>a</code> has <code>m</code> characters and <code>b</code> has <code>n</code>, then <code>i</code> runs from 0 to <code>m</code> and <code>j</code> from 0 to <code>n</code>. The table is <code>(m+1)</code> by <code>(n+1)</code>. The extra row and column are for the empty prefix, which we use next.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Two strings with the prefixes used by dp[3][2] highlighted</title>
+        <g font-family="ui-monospace, Consolas, monospace" font-size="24" text-anchor="middle" fill="currentColor">
+          <text x="20" y="40" text-anchor="start" font-family="system-ui, sans-serif" font-size="18">a =</text>
+          <g stroke="currentColor" stroke-width="1.5" fill="none">
+            <rect x="80" y="12" width="56" height="42" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+            <rect x="136" y="12" width="56" height="42" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+            <rect x="192" y="12" width="56" height="42" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+            <rect x="248" y="12" width="56" height="42"/>
+            <rect x="304" y="12" width="56" height="42"/>
+          </g>
+          <text x="108" y="42">a</text><text x="164" y="42">b</text><text x="220" y="42">c</text><text x="276" y="42">d</text><text x="332" y="42">e</text>
+          <text x="108" y="76" font-size="16" font-family="system-ui, sans-serif">1</text>
+          <text x="164" y="76" font-size="16" font-family="system-ui, sans-serif">2</text>
+          <text x="220" y="76" font-size="16" font-family="system-ui, sans-serif">3</text>
+          <text x="276" y="76" font-size="16" font-family="system-ui, sans-serif">4</text>
+          <text x="332" y="76" font-size="16" font-family="system-ui, sans-serif">5</text>
+          <text x="20" y="140" text-anchor="start" font-family="system-ui, sans-serif" font-size="18">b =</text>
+          <g stroke="currentColor" stroke-width="1.5" fill="none">
+            <rect x="80" y="112" width="56" height="42" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+            <rect x="136" y="112" width="56" height="42" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+            <rect x="192" y="112" width="56" height="42"/>
+          </g>
+          <text x="108" y="142">a</text><text x="164" y="142">c</text><text x="220" y="142">e</text>
+          <text x="108" y="176" font-size="16" font-family="system-ui, sans-serif">1</text>
+          <text x="164" y="176" font-size="16" font-family="system-ui, sans-serif">2</text>
+          <text x="220" y="176" font-size="16" font-family="system-ui, sans-serif">3</text>
+          <text x="20" y="215" text-anchor="start" font-family="system-ui, sans-serif" font-size="18" style="fill: var(--accent)">dp[3][2]: LCS of "abc" and "ac" = 2</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. <code>dp[3][2]</code> looks only at the shaded prefixes: the first 3 characters of <code>a</code> and the first 2 of <code>b</code>. The numbers under the letters are the 1-based positions.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"<code>dp[i][j]</code> is the LCS that ends exactly at <code>a[i]</code> and <code>b[j]</code>."</strong> This is tempting, because the code compares those two characters. But it is not the meaning. The prefix LCS may use none of the last characters. Look at <code>dp[5][3]</code> above: the answer 3 uses the last characters of both, but <code>dp[4][3]</code> (<code>"abcd"</code> versus <code>"ace"</code>) is 2 even though <code>d</code> and <code>e</code> do not match. The cell holds the best length <em>anywhere</em> inside the two prefixes.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>For <code>a = "xyz"</code> and <code>b = "zyx"</code>, which description matches <code>dp[2][3]</code>?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That would be dp[3][2], with the indices swapped. The first index always counts characters of a, the second of b.">LCS of "xyz" and "zy"</button></li>
+        <li><button type="button" data-correct="false" data-why="That reads i and j as positions of single characters. The state is about whole prefixes, not the characters at those places.">LCS of the characters "y" and "x"</button></li>
+        <li><button type="button" data-correct="true" data-why="The first index counts characters of a, so 2 means 'xy'. The second counts characters of b, so 3 means 'zyx'. The LCS of 'xy' and 'zyx' is 1 (either 'x' or 'y').">LCS of "xy" and "zyx"</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. <code>i = 2</code> means the first two characters of <code>a</code>, <code>"xy"</code>. <code>j = 3</code> means all of <code>b</code>, <code>"zyx"</code>. The value is 1.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="base">
+    <h2>Base cases <span class="section-time">3 min</span></h2>
+    <p>In 1D you set the first one or two cells by hand, because the recurrence would otherwise look at cells that do not exist. The same reasoning applies here.</p>
+    <p>What is the LCS of the empty string with anything? There is nothing to match, so the length is 0. Using our state:</p>
+    <ul>
+      <li><code>dp[0][j] = 0</code> for every <code>j</code>: zero characters of <code>a</code> share nothing with any prefix of <code>b</code>.</li>
+      <li><code>dp[i][0] = 0</code> for every <code>i</code>: the same, in the other direction.</li>
+    </ul>
+    <p>These are the entire first row and first column. This is also why the table has an extra row and column: they hold the "empty prefix" answers, so the recurrence can always look up and left without checking for the edge. The CMSC notes state the same base case: the value is 0 when either prefix is empty (<a href="https://www.cs.umd.edu/users/meesh/cmsc351/mount/lectures/lect25-longest-common-subseq.pdf">Mount</a>).</p>
+    <p>In Python, <code>[[0] * (n + 1) for _ in range(m + 1)]</code> builds the table with all base cases already in place, because everything starts at 0.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>Building the table as <code>[[0] * (n + 1)] * (m + 1)</code>.</strong> It looks shorter, but it repeats the <em>same</em> row object <code>m+1</code> times, so writing to one row changes all of them. Use the list comprehension.</p>
+    </div>
+  </section>
+
+  <section id="transitions">
+    <h2>Transitions: match and mismatch <span class="section-time">6 min</span></h2>
+    <p>Now the part you said is hard: which neighbor do you look at? Do not memorize it; derive it. Consider cell <code>dp[i][j]</code>. Look only at the <em>last</em> character of each prefix: <code>a[i-1]</code> and <code>b[j-1]</code> in Python (strings are 0-indexed, the table is 1-based for prefixes, so character number <code>i</code> sits at index <code>i-1</code>).</p>
+
+    <h3>Case 1: the last characters match</h3>
+    <p>Say both prefixes end in the same letter, like <code>"abc"</code> and <code>"ac"</code> (both end in <code>c</code>). Then that letter can be the last letter of a common subsequence, and it is always safe to use it. Pair them up, drop them, and solve the smaller problem: LCS of <code>"ab"</code> and <code>"a"</code>, which is 1. Add 1 for the pair.</p>
+    <p><code>dp[i][j] = dp[i-1][j-1] + 1</code>. This is the <strong>diagonal</strong> neighbor, up one and left one, because we shortened <em>both</em> prefixes. The UCSD lecture notes give this case as "LCS of the shortened strings plus one" (<a href="https://cseweb.ucsd.edu/~dakane/CSE101/Lecture16.pdf">Kane, CSE 101</a>).</p>
+
+    <h3>Case 2: the last characters differ</h3>
+    <p>Now the prefixes end in different letters, like <code>"abcd"</code> and <code>"ace"</code>. They cannot both be the last letter of the same common subsequence. So at least one of the two last letters is not used. We do not know which, so we try both and keep the better:</p>
+    <ul>
+      <li>Drop the last letter of <code>a</code>'s prefix: <code>dp[i-1][j]</code> (the cell directly <strong>above</strong>).</li>
+      <li>Drop the last letter of <code>b</code>'s prefix: <code>dp[i][j-1]</code> (the cell directly to the <strong>left</strong>).</li>
+    </ul>
+    <p><code>dp[i][j] = max(dp[i-1][j], dp[i][j-1])</code>. This is the same shape of thinking as house robber: at each cell, compare "skip this" options and take the best.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">The three neighbors a cell can read: diagonal on a match, above or left on a mismatch</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <rect x="140" y="30" width="120" height="70"/>
+          <rect x="260" y="30" width="120" height="70"/>
+          <rect x="140" y="100" width="120" height="70"/>
+          <rect x="260" y="100" width="120" height="70" style="stroke: var(--accent); stroke-width: 3"/>
+          <line x1="262" y1="102" x2="204" y2="62" style="stroke: var(--ok)" marker-end="url(#arrow2)"/>
+          <line x1="320" y1="98" x2="320" y2="66" marker-end="url(#arrow2)"/>
+          <line x1="258" y1="140" x2="226" y2="140" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="ui-monospace, Consolas, monospace" font-size="18" text-anchor="middle">
+          <text x="200" y="70">[i-1][j-1]</text>
+          <text x="320" y="70">[i-1][j]</text>
+          <text x="200" y="140">[i][j-1]</text>
+          <text x="320" y="140" style="fill: var(--accent)">[i][j]</text>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="400" y="60" style="fill: var(--ok)">match: diagonal + 1</text>
+          <text x="400" y="100">mismatch: max of</text>
+          <text x="400" y="124">above and left</text>
+          <text x="20" y="215">Row i-1 is above; column j-1 is to the left.</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Every cell reads at most three neighbors, all already filled if you go row by row, left to right. The diagonal is used only on a match.</figcaption>
+    </figure>
+
+    <p>Putting both cases together:</p>
+    <table>
+      <thead><tr><th>Condition</th><th>Value of <code>dp[i][j]</code></th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td><code>a[i-1] == b[j-1]</code></td><td><code>dp[i-1][j-1] + 1</code></td><td>Use the matching pair; shorten both prefixes.</td></tr>
+        <tr><td><code>a[i-1] != b[j-1]</code></td><td><code>max(dp[i-1][j], dp[i][j-1])</code></td><td>One of the last letters is unused; try both.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"On a mismatch the cell is 0, or just the diagonal."</strong> Resetting to 0 is how you solve <em>longest common substring</em>, a different problem. For subsequences, a mismatch does not destroy earlier progress: the cell inherits the best of its above and left neighbors. Check with <code>dp[2][2]</code> in the example below. The letters <code>b</code> and <code>c</code> differ, yet the value is 1, carried over from the match on <code>a</code>.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>At some cell the last letters differ. The cell above holds 4, the cell to the left holds 2, and the diagonal holds 2. What goes in this cell?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Adding 1 to the diagonal is only for a match. These letters differ, so there is no new pair to count.">3, the diagonal plus one</button></li>
+        <li><button type="button" data-correct="false" data-why="Taking the diagonal ignores the above neighbor, which holds a better answer you could simply inherit.">2, the diagonal alone</button></li>
+        <li><button type="button" data-correct="true" data-why="On a mismatch the cell is the max of above and left: max(4, 2) = 4.">4, the larger neighbor</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>4. Mismatch means <code>max(above, left) = max(4, 2) = 4</code>. The diagonal is not used on a mismatch.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="trace">
+    <h2>Tracing a full table <span class="section-time">5 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Fill the table for <code>a = "abcde"</code> (rows) and <code>b = "ace"</code> (columns).</p>
+      <ol>
+        <li><strong>Base cases.</strong> Row 0 and column 0 are all 0.</li>
+        <li><strong>Row <code>a</code> (i=1).</strong> Column <code>a</code> matches: diagonal 0, plus 1 gives 1. Column <code>c</code> mismatches: max(above 0, left 1) = 1. Column <code>e</code>: max(0, 1) = 1.</li>
+        <li><strong>Row <code>b</code> (i=2).</strong> No <code>b</code> in <code>"ace"</code>, so every cell is a mismatch and inherits max(above, left): 1, 1, 1.</li>
+        <li><strong>Row <code>c</code> (i=3).</strong> Column <code>a</code>: mismatch, max(1, 0) = 1. Column <code>c</code>: <em>match</em>, diagonal is <code>dp[2][1] = 1</code>, so 2. Column <code>e</code>: mismatch, max(above 1, left 2) = 2.</li>
+        <li><strong>Row <code>d</code> (i=4).</strong> No <code>d</code> in <code>b</code>: 1, 2, 2.</li>
+        <li><strong>Row <code>e</code> (i=5).</strong> Columns one and two are mismatches: 1, 2. Column <code>e</code>: <em>match</em>, diagonal is <code>dp[4][2] = 2</code>, so 3.</li>
+      </ol>
+    </div>
+
+    <table class="grid" aria-label="Filled LCS table for abcde and ace">
+      <thead>
+        <tr><th></th><th>&empty;</th><th>a</th><th>c</th><th>e</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>&empty;</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th>a</th><td>0</td><td class="hit">1</td><td>1</td><td>1</td></tr>
+        <tr><th>b</th><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><th>c</th><td>0</td><td>1</td><td class="hit">2</td><td>2</td></tr>
+        <tr><th>d</th><td>0</td><td>1</td><td class="src">2</td><td>2</td></tr>
+        <tr><th>e</th><td>0</td><td>1</td><td class="src">2</td><td class="hit ans">3</td></tr>
+      </tbody>
+    </table>
+    <p style="text-align:center; font-size:0.85rem; color:var(--muted); font-family:var(--sans)">Figure 3. Highlighted cells are matches. The outlined bottom-right cell is the answer. Green is the diagonal cell the final match read.</p>
+
+    <p>Three things to notice. The values never decrease as you go right or down, because a longer prefix cannot have a shorter LCS. Each row only needed the row above and the cell to its left. And the answer, 3, sits in the bottom-right cell, <code>dp[m][n]</code>, exactly where the state definition said the whole-strings answer would be.</p>
+    <aside class="note">The table can also be read backwards to recover the subsequence itself: from the corner, step diagonally on a match and toward the larger neighbor otherwise. You do not need that for LeetCode 1143, which asks for the length only. The <a href="https://www.cs.umd.edu/users/meesh/cmsc351/mount/lectures/lect25-longest-common-subseq.pdf">CMSC notes</a> show the traceback.</aside>
+  </section>
+
+  <section id="code">
+    <h2>Code and runtime <span class="section-time">4 min</span></h2>
+    <p>With the state, base cases and transitions decided, the code is a direct translation. Compare each line with the table above.</p>
+<pre><code>def lcs(a: str, b: str) -&gt; int:
+    m, n = len(a), len(b)
+    # dp[i][j] = LCS length of a[:i] and b[:j]; row 0 / col 0 are the base cases (0)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+
+    for i in range(1, m + 1):          # prefix length of a
+        for j in range(1, n + 1):      # prefix length of b
+            if a[i - 1] == b[j - 1]:   # last chars match
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:                      # last chars differ
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+
+    return dp[m][n]
+
+print(lcs("abcde", "ace"))   # 3</code></pre>
+    <p>Why the loop order works: cell <code>(i, j)</code> reads <code>(i-1, j-1)</code>, <code>(i-1, j)</code> and <code>(i, j-1)</code>. Going row by row and left to right, all three are filled before you need them. This is the same "fill in dependency order" idea as 1D tabulation.</p>
+
+    <h3>Runtime</h3>
+    <p>Count the work. The table has <code>(m+1)(n+1)</code> cells. Each cell does one comparison and at most one <code>max</code> of two lookups, which is constant time. So time is <strong>O(m&middot;n)</strong>, and the table needs <strong>O(m&middot;n)</strong> space. That matches the standard analysis: two nested loops over the two lengths (<a href="https://www.cs.umd.edu/users/meesh/cmsc351/mount/lectures/lect25-longest-common-subseq.pdf">Mount</a>; the same bound is given for LeetCode 1143 in <a href="https://wasprime.github.io/Algorithm/LeetCode/DynamicProgramming/LeetCode-1143-Longest-Common-Subsequence">this write-up</a>).</p>
+    <p>Compare with 1D: climbing stairs had <code>n</code> states and constant work per state, so O(n). Here the number of states is the product of the two ranges, <code>m</code> times <code>n</code>, and the work per state is still constant. <strong>Runtime of a DP is usually (number of states) &times; (work per state).</strong> That one formula will serve you for edit distance too.</p>
+    <p>For the top-down version you would write a recursive <code>f(i, j)</code> with a cache keyed by <code>(i, j)</code>. It visits the same states, so it has the same O(m&middot;n) bound. The plain recursion without a cache is exponential, as you saw with climbing stairs.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Two strings have lengths 300 and 500. Roughly how many table cells does the code fill in its loops?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Adding the lengths would be right for a single pass over both strings. The table has one cell for every pair (i, j), so the count multiplies.">About 800 cells</button></li>
+        <li><button type="button" data-correct="false" data-why="That is 2^(small) thinking, the cost of plain recursion without a cache. The table fills each pair once, so the count is a product, not an exponential.">About 2^300 cells</button></li>
+        <li><button type="button" data-correct="true" data-why="One cell for each pair (i, j) with i from 1 to 300 and j from 1 to 500 is 300 x 500 = 150,000 cells, at constant work each.">About 150,000 cells</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>150,000. The loops cover every pair (i, j), so the count is 300 times 500, and each cell is constant work.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Your turn <span class="section-time">4 min</span></h2>
+    <p>Use a pencil or a text editor. Do the steps in the order below, then open the solution.</p>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Fill the table for <code>a = "cab"</code> (rows) and <code>b = "abc"</code> (columns), then answer: what is the LCS length, and what common subsequence does it correspond to?</p>
+      <p>The first two rows are given. Row 0 is the base case: <code>0 0 0 0</code>. Row <code>c</code> (i=1) is <code>0 0 0 1</code>, because <code>c</code> matches only in the last column, where the diagonal <code>dp[0][2]</code> is 0.</p>
+      <p>Continue with row <code>a</code> and row <code>b</code>. For each cell, first ask: do the two letters match? Then pick diagonal-plus-one or max of above and left.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <table class="grid" aria-label="Solution table for cab and abc">
+          <thead><tr><th></th><th>&empty;</th><th>a</th><th>b</th><th>c</th></tr></thead>
+          <tbody>
+            <tr><th>&empty;</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th>c</th><td>0</td><td>0</td><td>0</td><td class="hit">1</td></tr>
+            <tr><th>a</th><td>0</td><td class="hit">1</td><td>1</td><td>1</td></tr>
+            <tr><th>b</th><td>0</td><td>1</td><td class="hit">2</td><td class="ans">2</td></tr>
+          </tbody>
+        </table>
+        <p>Row <code>a</code>: column <code>a</code> matches, diagonal <code>dp[1][0] = 0</code>, so 1. Column <code>b</code> mismatches: max(above 0, left 1) = 1. Column <code>c</code> mismatches: max(above 1, left 1) = 1.</p>
+        <p>Row <code>b</code>: column <code>a</code> mismatches: max(above 1, left 0) = 1. Column <code>b</code> matches, diagonal <code>dp[2][1] = 1</code>, so 2. Column <code>c</code> mismatches: max(above 1, left 2) = 2.</p>
+        <p>The answer is 2, from the common subsequence <code>"ab"</code>. Notice that <code>c</code> is in both strings but in a different order, so it cannot join the pair.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Predict before you run</span>
+      <p>Without filling a table: what should <code>lcs("abc", "abc")</code> return, and what should <code>lcs("abc", "xyz")</code> return? Which cells of the table would you look at to confirm?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>3 and 0. In the first, every diagonal cell is a match, so the diagonal counts 1, 2, 3 and the corner holds 3. In the second, nothing ever matches, so every cell inherits 0 from the base cases. Doing a quick prediction like this before running code is a good habit in interviews.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li><strong>State:</strong> <code>dp[i][j]</code> is the LCS length of the first <code>i</code> characters of <code>a</code> and the first <code>j</code> of <code>b</code>. Two strings means two indices.</li>
+        <li><strong>Base cases:</strong> an empty prefix gives 0, so row 0 and column 0 are all 0.</li>
+        <li><strong>Transitions:</strong> match gives diagonal plus 1; mismatch gives max of above and left.</li>
+        <li><strong>Runtime:</strong> (m+1)(n+1) states with constant work each is O(m&middot;n) time and space.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking, explain why a mismatch looks at the cell above and the cell to the left, but a match looks at the diagonal. Then say what you would need to change if the problem asked for the <em>cost to turn</em> <code>a</code> into <code>b</code> instead. That question is the start of edit distance.</p>
+    </div>
+    <p>Next lesson: the same prefix-pair state applied to edit distance, where the transitions change but the way of designing the state does not.</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.cs.umd.edu/users/meesh/cmsc351/mount/lectures/lect25-longest-common-subseq.pdf">Mount, CMSC 351 lecture notes on longest common subsequence</a>, a university lecture that states the recurrence, base cases and O(mn) time, and shows how to recover the subsequence.</p>
+    <ul>
+      <li><a href="https://cseweb.ucsd.edu/~dakane/CSE101/Lecture16.pdf">Kane, UCSD CSE 101, Lecture 16</a>: derives the match and mismatch cases from the last characters, as we did.</li>
+      <li><a href="https://wasprime.github.io/Algorithm/LeetCode/DynamicProgramming/LeetCode-1143-Longest-Common-Subsequence">LeetCode 1143 write-up</a>: the interview version of the problem, with the standard solution.</li>
+      <li><a href="https://labuladong.online/en/visualization/leetcode/longest-common-subsequence/">Labuladong LCS visualization</a>: an animated table to step through.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> the LeetCode discussion board for problem 1143, and the r/leetcode community. Try posting your own explanation of the state in one sentence and ask whether it is precise enough.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>
