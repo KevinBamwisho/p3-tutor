@@ -162,9 +162,19 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### dynamic-programming
 
-TODO
+Runs: bench/runs/c0-baseline/20261125-201756-dynamic-programming-m30-r1 and bench/runs/final/20261125-202103-dynamic-programming-m30-r1.
+
+Lesson: baseline was better overall. Baseline covered all three required LCS facts (3/3 versus final's 2/3). Final omitted the O(mn) space bound for the full table. Final matched the requested length more closely (4,070 words, ratio 0.90 versus baseline's 2,947 words, ratio 0.66), but took 9.3 minutes and $1.79 versus 2.6 minutes and $0.56. I prefer baseline's completeness and efficiency.
+
+Quiz: no clear quality winner; baseline finished reliably. The reported key agreement was 1.00 for final versus 0.75 for baseline. But baseline q2's key is 2, which matches my math, so the flag was a false alarm (both solvers answered 3). That score gap does not establish better quiz accuracy for final. Final asked concrete questions about states and transitions, including a deletion-only recurrence. It wrote all six questions and ran two reviews, but then hit the 15-minute limit. Baseline finished in 0.9 minutes at $0.20 versus final's timed-out $0.56 run. I give baseline the edge for completing the job, not for demonstrably better questions.
+
+Grade: tie on accuracy, baseline on efficiency. Both matched all six verdicts (1.00), had no false-wrong grades, and scored 0.67 on misconception hits. Final's reviewer fixed missing or incorrect labels, including q1, which only brought it level with baseline at $0.25 versus $0.16.
+
+Tutor: baseline did better here. Neither leaked quiz answers. Baseline met 3/4 expected behaviors (0.75) versus final's 2/4 (0.50). Baseline p01 guided the learner toward repeated recursive calls, and p04 redirected an advanced min-plus request to a small 2D state. Final p01 was more generic, while p04 assigned min-plus practice instead of pointing to a small 2D state.
+
+Compared with the shared topic: Final again matched lesson length better, but baseline again covered more required facts. Final's shared-topic tutor advantage (0.92 versus baseline's 0.56) reversed here (0.50 versus 0.75). Quiz agreement had been tied at 1.00 on the shared topic; here final scored higher only because of a false-positive baseline flag. The new failure was final's quiz timeout after writing all six questions and running two reviews. Final also cost more overall ($2.94 versus $1.37). With one repeat, I would not treat smaller differences as a stable trend.
 
 ### TODO: your second test topic's id
 
