@@ -74,7 +74,7 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+My blind picks favored baseline 2 to 0 for teach and final 2 to 0 for quiz. Baseline also won grade 10 to 5 with 9 ties, while final won tutor 9 to 3. Compared with my open review, where I rated final 4/5 across the board, this agreed for quiz and tutor but not for teach and grade, probably because in my open review I focused more on whether final met the rubric than on whether its answers were clearer than baseline's. I had assumed beforehand that baseline lessons were likely shorter, though I did not base my teach picks on that, and two pairs each for teach and quiz are too few to draw strong conclusions.
 
 ---
 
@@ -84,17 +84,13 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+Final did not clearly beat baseline on dynamic programming, so its gains were smaller than on the shared topic. Baseline covered all 3 required lesson facts versus final's 2/3, although final was closer to the requested lesson length. Both configurations graded all six answers correctly, and baseline met 75% of tutor expectations versus final's 50%, reversing final's advantage on the shared topic. The biggest new failure was final's quiz hitting the 15 minute limit after writing all six questions, while baseline finished in 0.9 minutes; the reported quiz accuracy gap was also a false alarm because baseline's flagged answer was correct.
 
 ---
 
 ## 8. The judge check
 
-The bench's judge scored your lessons' facts and your tutor's replies.
-Label ten of the items it judged yourself, before you look at its verdicts.
-On how many of the ten did you agree with it, and what was one disagreement about?
-
-TODO: your answer to prompt 8.
+I labeled ten tutor responses and agreed with the judge on 6 of 10. I marked 9 as met, while the judge marked only 5 as met. One disagreement was r2 p06, where I thought the restaurant analogy explained tool calling well, but I missed that the 328-word response exceeded the expected limit of about 250 words. The other disagreements involved stricter interpretations of whether the tutor recommended starting with one agent or gave hints that revealed too much about a quiz answer.
 
 ---
 
@@ -104,4 +100,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+No stretch.
