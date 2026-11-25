@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "practice-learner",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "a"
+    },
+    {
+      "id": "q2",
+      "response": 5
+    },
+    {
+      "id": "q3",
+      "response": "dp[i] is how many ways to get to step i, and dp[i] = dp[i-1] + dp[i-2]."
+    },
+    {
+      "id": "q4",
+      "response": 12
+    },
+    {
+      "id": "q5",
+      "response": "b"
+    },
+    {
+      "id": "q6",
+      "response": "The recursion has n steps, so it is O(n) even without caching."
+    }
+  ]
+}

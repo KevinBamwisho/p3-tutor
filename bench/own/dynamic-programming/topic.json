@@ -1,0 +1,65 @@
+{
+  "id": "dynamic-programming",
+  "title": "Dynamic Programming: From 1D Patterns to 2D States",
+  "learner_summary": "The learner is a computer science student who writes Python and has practiced basic LeetCode-style dynamic programming. They can use recursion, memoization, and tabulation for simple 1D problems, but want more practice designing states and transitions for 2D problems.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Solve basic 1D dynamic programming problems by defining a state, base cases, recurrence, and either a memoized or bottom-up solution."
+    },
+    {
+      "id": "O2",
+      "text": "Build and trace a 2D dynamic programming table for longest common subsequence, including its state, base cases, transitions, and runtime."
+    },
+    {
+      "id": "O3",
+      "text": "Choose and justify a 2D dynamic programming state and recurrence for sequence comparison problems, including edit distance, without confusing the state with a greedy choice."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "For longest common subsequence, dp[i][j] can mean the length of an LCS of the first i characters of string A and the first j characters of string B."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "For that prefix-based LCS state, dp[0][j] = dp[i][0] = 0; if A[i-1] == B[j-1], dp[i][j] = 1 + dp[i-1][j-1], otherwise dp[i][j] = max(dp[i-1][j], dp[i][j-1])."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "The standard LCS table for strings of lengths m and n has (m+1)(n+1) cells and takes O(mn) time to fill; a full table uses O(mn) space."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "Writing a recursive solution automatically avoids repeated subproblems.",
+      "correction": "Plain recursion may repeat the same subproblems; memoization caches results, while tabulation fills them once in a table."
+    },
+    {
+      "id": "M2",
+      "text": "Choosing whichever move looks best right now always gives the answer to a dynamic programming problem.",
+      "correction": "A greedy local choice can miss the optimum; DP compares reusable subproblem results using a justified recurrence."
+    },
+    {
+      "id": "M3",
+      "text": "Base cases are optional once the recurrence is known.",
+      "correction": "Base cases define the smallest subproblems and make the recurrence terminate with the correct values."
+    },
+    {
+      "id": "M4",
+      "text": "For two strings, a 2D DP state only needs the current characters and never their positions or prefixes.",
+      "correction": "Sequence DP commonly needs two indices so the state identifies the prefixes or suffixes being compared."
+    }
+  ]
+}

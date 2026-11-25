@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "The learner chose plain recursion, which revisits the same step indices. The keyed answer is caching each subproblem result (b)."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "There are exactly five sequences of 1-step and 2-step moves that reach step 4; the response is 5."
+      },
+      {
+        "id": "q3",
+        "verdict": "partial",
+        "misconception": "M3",
+        "why": "The learner correctly defines the state and recurrence but omits the needed base cases dp[0] = 1 and dp[1] = 1."
+      },
+      {
+        "id": "q4",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The maximum nonadjacent sum for [2, 7, 9, 3, 1] is 12, matching the learner response."
+      },
+      {
+        "id": "q5",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Choice b correctly distinguishes recursive caching from iterative table filling."
+      },
+      {
+        "id": "q6",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "Plain recursion does repeat subproblems and is not O(n) here. Memoization makes it O(n) because there are O(n) different states and each is computed once."
+      }
+    ]
+  }
+}

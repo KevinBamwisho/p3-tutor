@@ -1,0 +1,51 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Memoization stores the answer for each step index so repeated recursive calls reuse it rather than recompute the subtree.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 5,
+      "tolerance": 0,
+      "rationale": "The move sequences are 1111, 112, 121, 211, and 22, for 5 ways; equivalently dp[4] = dp[3] + dp[2] = 3 + 2."
+    },
+    {
+      "id": "q3",
+      "answer": "dp[i] is the number of ways to reach step i; dp[0] = 1, dp[1] = 1; for i >= 2, dp[i] = dp[i-1] + dp[i-2].",
+      "accepted": [
+        "The state counts ways to climb i stairs, starting with 1 way to climb 0 or 1, then adding the previous two counts."
+      ],
+      "rationale": "A complete answer defines the state, both base cases, and the recurrence; leaving out base cases is partial."
+    },
+    {
+      "id": "q4",
+      "answer": 12,
+      "tolerance": 0,
+      "rationale": "The best nonadjacent selection is houses 1, 3, and 5: 2 + 9 + 1 = 12. Dynamic programming compares taking vs skipping each house."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Memoization uses recursion with caching; tabulation uses an iterative fill based on dependencies and base cases.",
+      "distractors": {
+        "a": "M1",
+        "c": "M3"
+      }
+    },
+    {
+      "id": "q6",
+      "answer": "There are only O(n) different step indices, and memoization computes each step once then reuses its result, giving O(n) total work.",
+      "accepted": [
+        "Each of the n step states is solved once, then looked up from the cache on repeats."
+      ],
+      "rationale": "The explanation must connect the O(n) distinct states with caching each result once."
+    }
+  ]
+}

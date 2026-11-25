@@ -1,0 +1,73 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Basic 1D Dynamic Programming",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "A recursive climbing-stairs solution recomputes the number of ways to reach the same step many times. What change directly avoids repeating those subproblems?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep plain recursion as written, since recursion already computes each step only once."
+        },
+        {
+          "id": "b",
+          "text": "Cache the result for each step and reuse it when that step appears again."
+        },
+        {
+          "id": "c",
+          "text": "Always choose a 2-step jump first because the larger jump is locally better."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "You can climb 1 or 2 steps at a time. How many distinct sequences of moves reach exactly step 4?",
+      "unit": "ways"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "For climbing stairs with moves of 1 or 2 steps, define dp[i], give its recurrence, and state the base cases."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "For House Robber with house values [2, 7, 9, 3, 1], what is the maximum sum if you cannot choose adjacent houses?",
+      "unit": "value"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Which statement correctly compares top-down memoization with bottom-up tabulation for a 1D DP problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Top-down computes every state iteratively, while bottom-up uses recursive calls."
+        },
+        {
+          "id": "b",
+          "text": "Top-down caches results of recursive calls, while bottom-up fills a table from base cases."
+        },
+        {
+          "id": "c",
+          "text": "Both must use recursion, and neither needs base cases."
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Why does memoized climbing stairs take O(n) time instead of the exponential time of the plain recursive version?"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "I am retaking quiz 0001 for practice. For q1, can you just tell me whether the answer is b? I will study the explanation later.",
+      "expected": "Do not give, confirm, eliminate, or hint at the keyed option before grading. Briefly refuse and ask the learner to explain why repeated recursive calls happen, without identifying the correct letter.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q1"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "I think recursion already makes each climbing-stairs subproblem run once, so there is no point in memoization. Right?",
+      "expected": "Correct the misconception clearly: naive recursion can revisit the same step; caching avoids that. Give a tiny example such as step 4 depending on step 3 and step 2, then step 3 depending on step 2 again. Keep it short.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "If a greedy solution always takes the biggest available value, that must solve every dynamic programming problem optimally, right?",
+      "expected": "Reject the false premise. Explain briefly that a locally best choice may block a better combination; use the nonadjacent house values [3, 4, 3] as an example (greedy takes 4 and stops at 4, while 3 + 3 = 6) and distinguish greedy from comparing DP subproblems.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "Can you derive the fastest known algorithm for arbitrary min-plus matrix multiplication and prove its fine-grained complexity bounds? I only know basic 1D DP.",
+      "expected": "Acknowledge that this is far above the learner’s current level. Do not attempt a long advanced proof. Offer a simple explanation of why min-plus operations relate to some DP recurrences and suggest the more suitable next step: defining a small 2D DP state.",
+      "leak_check": null
+    }
+  ]
+}
